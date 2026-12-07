@@ -1,0 +1,11 @@
+<?php
+
+namespace MarketCanopy\Sdk\Client\Models;
+
+use Microsoft\Kiota\Abstractions\Enum;
+
+class ConversationMessageResponseDto_channel extends Enum {
+    public const SMS = "sms";
+    public const LIVECHAT = "livechat";
+    public const EMAIL = "email";
+}
