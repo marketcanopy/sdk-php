@@ -39,6 +39,7 @@ class LinkRequestBuilder extends BaseRequestBuilder
     public function get(?LinkRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [FormLinkResponse::class, 'createFromDiscriminatorValue'], $errorMappings);

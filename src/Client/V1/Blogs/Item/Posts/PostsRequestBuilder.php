@@ -52,7 +52,13 @@ class PostsRequestBuilder extends BaseRequestBuilder
     */
     public function get(?PostsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogPostsListResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogPostsListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -66,6 +72,10 @@ class PostsRequestBuilder extends BaseRequestBuilder
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [BlogPostGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

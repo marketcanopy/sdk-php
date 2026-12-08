@@ -4,6 +4,7 @@ namespace MarketCanopy\Sdk\Client\V1\Conversations\Item\Messages\Item\Translatio
 
 use Exception;
 use Http\Promise\Promise;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\TranslateConversationMessageDto;
 use MarketCanopy\Sdk\Client\Models\TranslateConversationMessageResponseDto;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -39,7 +40,13 @@ class TranslationRequestBuilder extends BaseRequestBuilder
     */
     public function post(TranslateConversationMessageDto $body, ?TranslationRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [TranslateConversationMessageResponseDto::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [TranslateConversationMessageResponseDto::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

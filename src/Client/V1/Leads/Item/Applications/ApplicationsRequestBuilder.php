@@ -4,11 +4,12 @@ namespace MarketCanopy\Sdk\Client\V1\Leads\Item\Applications;
 
 use Exception;
 use Http\Promise\Promise;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
+use MarketCanopy\Sdk\Client\Models\LeadApplicationsListResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
-use Psr\Http\Message\StreamInterface;
 
 /**
  * Builds and executes requests for operations under /v1/leads/{id}/applications
@@ -32,14 +33,17 @@ class ApplicationsRequestBuilder extends BaseRequestBuilder
     /**
      * Lists every application created from this lead, oldest first. The path id is a lead id, and the response contains applications rather than leads.Requires the API key permission `leads.get`.
      * @param ApplicationsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<StreamInterface|null>
+     * @return Promise<LeadApplicationsListResponse|null>
      * @throws Exception
     */
     public function get(?ApplicationsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        /** @var Promise<StreamInterface|null> $result */
-        $result = $this->requestAdapter->sendPrimitiveAsync($requestInfo, StreamInterface::class, null);
-        return $result;
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [LeadApplicationsListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -56,6 +60,7 @@ class ApplicationsRequestBuilder extends BaseRequestBuilder
             $requestInfo->addHeaders($requestConfiguration->headers);
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
+        $requestInfo->tryAddHeader('Accept', "application/json");
         return $requestInfo;
     }
 

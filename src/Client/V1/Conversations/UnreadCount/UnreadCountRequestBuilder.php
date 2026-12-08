@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Conversations\UnreadCount;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\ConversationUnreadCountResponse;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -37,7 +38,12 @@ class UnreadCountRequestBuilder extends BaseRequestBuilder
     */
     public function get(?UnreadCountRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [ConversationUnreadCountResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [ConversationUnreadCountResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

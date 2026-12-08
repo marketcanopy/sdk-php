@@ -144,7 +144,10 @@ class ConversationItemRequestBuilder extends BaseRequestBuilder
     public function delete(?ConversationItemRequestBuilderDeleteRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toDeleteRequestInformation($requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [ConversationResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
@@ -158,7 +161,10 @@ class ConversationItemRequestBuilder extends BaseRequestBuilder
     public function get(?ConversationItemRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [ConversationResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
@@ -172,7 +178,13 @@ class ConversationItemRequestBuilder extends BaseRequestBuilder
     */
     public function patch(UpdateConversationDto $body, ?ConversationItemRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPatchRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [ConversationResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [ConversationResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

@@ -57,6 +57,9 @@ class PipelinesItemRequestBuilder extends BaseRequestBuilder
     public function delete(?PipelinesItemRequestBuilderDeleteRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toDeleteRequestInformation($requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [DeletePipelineResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
@@ -71,6 +74,8 @@ class PipelinesItemRequestBuilder extends BaseRequestBuilder
     public function get(?PipelinesItemRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [PipelineGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
@@ -86,7 +91,10 @@ class PipelinesItemRequestBuilder extends BaseRequestBuilder
     public function patch(UpdatePipelineDto $body, ?PipelinesItemRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPatchRequestInformation($body, $requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [PipelineGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

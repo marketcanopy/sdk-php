@@ -4,6 +4,7 @@ namespace MarketCanopy\Sdk\Client\V1\Pipelines\Item\Stages\Item\Presentation;
 
 use Exception;
 use Http\Promise\Promise;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\StagePresentationOverrideDto;
 use MarketCanopy\Sdk\Client\Models\StagePresentationOverrideEnvelope;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -39,7 +40,13 @@ class PresentationRequestBuilder extends BaseRequestBuilder
     */
     public function patch(StagePresentationOverrideDto $body, ?PresentationRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPatchRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [StagePresentationOverrideEnvelope::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [StagePresentationOverrideEnvelope::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

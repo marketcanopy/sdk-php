@@ -42,7 +42,9 @@ class MergeRequestBuilder extends BaseRequestBuilder
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [ContactResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Forms;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\CreateForm;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\FormGetResponse;
 use MarketCanopy\Sdk\Client\Models\FormsListResponse;
 use MarketCanopy\Sdk\Client\V1\Forms\Item\FormsItemRequestBuilder;
@@ -51,7 +52,12 @@ class FormsRequestBuilder extends BaseRequestBuilder
     */
     public function get(?FormsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [FormsListResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [FormsListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -63,7 +69,12 @@ class FormsRequestBuilder extends BaseRequestBuilder
     */
     public function post(CreateForm $body, ?FormsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [FormGetResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [FormGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

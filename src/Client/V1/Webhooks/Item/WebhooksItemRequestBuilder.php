@@ -77,6 +77,7 @@ class WebhooksItemRequestBuilder extends BaseRequestBuilder
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [WebhookGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

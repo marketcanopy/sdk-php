@@ -7,6 +7,7 @@ use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\BlogRedirectGetResponse;
 use MarketCanopy\Sdk\Client\Models\BlogRedirectsListResponse;
 use MarketCanopy\Sdk\Client\Models\CreateBlogRedirect;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\V1\Blogs\Item\Redirects\Item\RedirectsItemRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -51,7 +52,13 @@ class RedirectsRequestBuilder extends BaseRequestBuilder
     */
     public function get(?RedirectsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogRedirectsListResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogRedirectsListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -63,7 +70,13 @@ class RedirectsRequestBuilder extends BaseRequestBuilder
     */
     public function post(CreateBlogRedirect $body, ?RedirectsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogRedirectGetResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogRedirectGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

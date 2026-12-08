@@ -41,6 +41,7 @@ class WithTagItemRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendNoContentAsync($requestInfo, $errorMappings);
     }

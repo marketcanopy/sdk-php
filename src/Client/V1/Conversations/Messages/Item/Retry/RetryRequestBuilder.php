@@ -4,6 +4,7 @@ namespace MarketCanopy\Sdk\Client\V1\Conversations\Messages\Item\Retry;
 
 use Exception;
 use Http\Promise\Promise;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\SendConversationMessageResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -37,7 +38,12 @@ class RetryRequestBuilder extends BaseRequestBuilder
     */
     public function post(?RetryRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [SendConversationMessageResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [SendConversationMessageResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

@@ -1,0 +1,11 @@
+<?php
+
+namespace MarketCanopy\Sdk\Client\Models;
+
+use Microsoft\Kiota\Abstractions\Enum;
+
+class InsuranceProduct_pricingStrategy extends Enum {
+    public const LOWEST = "lowest";
+    public const HIGHEST = "highest";
+    public const PREFERRED = "preferred";
+}

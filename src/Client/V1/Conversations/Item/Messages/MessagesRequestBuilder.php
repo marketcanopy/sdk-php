@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Conversations\Item\Messages;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\ConversationMessagesListResponse;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Messages\Item\WithMessageItemRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -49,7 +50,13 @@ class MessagesRequestBuilder extends BaseRequestBuilder
     */
     public function get(?MessagesRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [ConversationMessagesListResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [ConversationMessagesListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

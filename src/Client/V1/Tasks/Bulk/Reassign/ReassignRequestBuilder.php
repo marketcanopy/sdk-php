@@ -6,6 +6,7 @@ use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\BulkReassignResponse;
 use MarketCanopy\Sdk\Client\Models\BulkReassignTasksDto;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -39,7 +40,12 @@ class ReassignRequestBuilder extends BaseRequestBuilder
     */
     public function post(BulkReassignTasksDto $body, ?ReassignRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BulkReassignResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BulkReassignResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

@@ -64,6 +64,7 @@ class TagsRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [TagsListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
@@ -81,6 +82,7 @@ class TagsRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [TagGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

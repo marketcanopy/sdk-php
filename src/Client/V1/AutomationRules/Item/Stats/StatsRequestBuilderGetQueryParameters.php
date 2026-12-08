@@ -1,0 +1,44 @@
+<?php
+
+namespace MarketCanopy\Sdk\Client\V1\AutomationRules\Item\Stats;
+
+/**
+ * Requires the API key permission `automation_rules.stats`.
+*/
+class StatsRequestBuilderGetQueryParameters 
+{
+    /**
+     * @var string|null $endDate Inclusive end (ISO date)
+    */
+    public ?string $endDate = null;
+    
+    /**
+     * @var GetGroupByQueryParameterType|null $groupBy 
+    */
+    public ?GetGroupByQueryParameterType $groupBy = null;
+    
+    /**
+     * @var string|null $startDate Inclusive start (ISO date)
+    */
+    public ?string $startDate = null;
+    
+    /**
+     * @var string|null $timezone IANA timezone for date bucketing (e.g. America/New_York). Defaults to UTC.
+    */
+    public ?string $timezone = null;
+    
+    /**
+     * Instantiates a new StatsRequestBuilderGetQueryParameters and sets the default values.
+     * @param string|null $endDate Inclusive end (ISO date)
+     * @param GetGroupByQueryParameterType|null $groupBy 
+     * @param string|null $startDate Inclusive start (ISO date)
+     * @param string|null $timezone IANA timezone for date bucketing (e.g. America/New_York). Defaults to UTC.
+    */
+    public function __construct(?string $endDate = null, ?GetGroupByQueryParameterType $groupBy = null, ?string $startDate = null, ?string $timezone = null) {
+        $this->endDate = $endDate;
+        $this->groupBy = $groupBy;
+        $this->startDate = $startDate;
+        $this->timezone = $timezone;
+    }
+
+}

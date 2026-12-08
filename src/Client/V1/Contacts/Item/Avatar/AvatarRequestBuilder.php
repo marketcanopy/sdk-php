@@ -41,6 +41,7 @@ class AvatarRequestBuilder extends BaseRequestBuilder
         $errorMappings = [
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [AvatarImageUrlResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

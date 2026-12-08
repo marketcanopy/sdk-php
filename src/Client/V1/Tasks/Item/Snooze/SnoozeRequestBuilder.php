@@ -4,6 +4,7 @@ namespace MarketCanopy\Sdk\Client\V1\Tasks\Item\Snooze;
 
 use Exception;
 use Http\Promise\Promise;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\SnoozeTaskDto;
 use MarketCanopy\Sdk\Client\Models\TaskGetResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -39,7 +40,13 @@ class SnoozeRequestBuilder extends BaseRequestBuilder
     */
     public function patch(SnoozeTaskDto $body, ?SnoozeRequestBuilderPatchRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPatchRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [TaskGetResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [TaskGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

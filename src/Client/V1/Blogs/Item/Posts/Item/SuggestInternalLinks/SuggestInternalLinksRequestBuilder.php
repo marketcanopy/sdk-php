@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Blogs\Item\Posts\Item\SuggestInternalLinks;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\BlogInternalLinkSuggestionsResponseDto;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\SuggestBlogInternalLinks;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -39,7 +40,13 @@ class SuggestInternalLinksRequestBuilder extends BaseRequestBuilder
     */
     public function post(SuggestBlogInternalLinks $body, ?SuggestInternalLinksRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogInternalLinkSuggestionsResponseDto::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogInternalLinkSuggestionsResponseDto::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

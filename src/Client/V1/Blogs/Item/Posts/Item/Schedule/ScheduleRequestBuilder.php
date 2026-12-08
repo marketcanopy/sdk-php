@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Blogs\Item\Posts\Item\Schedule;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\BlogPostGetResponse;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\ScheduleBlogPost;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -39,7 +40,13 @@ class ScheduleRequestBuilder extends BaseRequestBuilder
     */
     public function post(ScheduleBlogPost $body, ?ScheduleRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogPostGetResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogPostGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

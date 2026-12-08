@@ -15,6 +15,11 @@ class SiteBrandSocialResponse implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $bbb BBB business profile; when set, checkout shows the BBB Accredited Business seal linking to it
+    */
+    private ?string $bbb = null;
+    
+    /**
      * @var string|null $facebook The facebook property
     */
     private ?string $facebook = null;
@@ -59,6 +64,14 @@ class SiteBrandSocialResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the bbb property value. BBB business profile; when set, checkout shows the BBB Accredited Business seal linking to it
+     * @return string|null
+    */
+    public function getBbb(): ?string {
+        return $this->bbb;
+    }
+
+    /**
      * Gets the facebook property value. The facebook property
      * @return string|null
     */
@@ -73,6 +86,7 @@ class SiteBrandSocialResponse implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'bbb' => fn(ParseNode $n) => $o->setBbb($n->getStringValue()),
             'facebook' => fn(ParseNode $n) => $o->setFacebook($n->getStringValue()),
             'instagram' => fn(ParseNode $n) => $o->setInstagram($n->getStringValue()),
             'linkedin' => fn(ParseNode $n) => $o->setLinkedin($n->getStringValue()),
@@ -109,6 +123,7 @@ class SiteBrandSocialResponse implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('bbb', $this->getBbb());
         $writer->writeStringValue('facebook', $this->getFacebook());
         $writer->writeStringValue('instagram', $this->getInstagram());
         $writer->writeStringValue('linkedin', $this->getLinkedin());
@@ -122,6 +137,14 @@ class SiteBrandSocialResponse implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the bbb property value. BBB business profile; when set, checkout shows the BBB Accredited Business seal linking to it
+     * @param string|null $value Value to set for the bbb property.
+    */
+    public function setBbb(?string $value): void {
+        $this->bbb = $value;
     }
 
     /**

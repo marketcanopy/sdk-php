@@ -4,6 +4,7 @@ namespace MarketCanopy\Sdk\Client\V1\Conversations\Item\EmailReply;
 
 use Exception;
 use Http\Promise\Promise;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\SendConversationEmailReply;
 use MarketCanopy\Sdk\Client\Models\SendConversationMessageResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -39,7 +40,13 @@ class EmailReplyRequestBuilder extends BaseRequestBuilder
     */
     public function post(SendConversationEmailReply $body, ?EmailReplyRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [SendConversationMessageResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [SendConversationMessageResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

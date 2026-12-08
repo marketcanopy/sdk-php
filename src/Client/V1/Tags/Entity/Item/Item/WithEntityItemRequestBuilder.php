@@ -56,6 +56,8 @@ class WithEntityItemRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [EntityTagsPaginatedListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
@@ -74,6 +76,7 @@ class WithEntityItemRequestBuilder extends BaseRequestBuilder
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [EntityTagsListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

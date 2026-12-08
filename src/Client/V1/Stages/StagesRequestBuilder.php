@@ -64,6 +64,7 @@ class StagesRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [StagesListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
@@ -82,6 +83,7 @@ class StagesRequestBuilder extends BaseRequestBuilder
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '409' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [StageGetResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

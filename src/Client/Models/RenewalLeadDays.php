@@ -1,0 +1,113 @@
+<?php
+
+namespace MarketCanopy\Sdk\Client\Models;
+
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
+use Microsoft\Kiota\Abstractions\Serialization\Parsable;
+use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+
+class RenewalLeadDays implements AdditionalDataHolder, Parsable 
+{
+    /**
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var float|null $billingLeadDays Days before the policy expiration date that the renewal is charged. Unset inherits from the template, then the organization.
+    */
+    private ?float $billingLeadDays = null;
+    
+    /**
+     * @var float|null $noticeLeadDays Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
+    */
+    private ?float $noticeLeadDays = null;
+    
+    /**
+     * Instantiates a new RenewalLeadDays and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
+     * @return RenewalLeadDays
+    */
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): RenewalLeadDays {
+        return new RenewalLeadDays();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
+    }
+
+    /**
+     * Gets the billingLeadDays property value. Days before the policy expiration date that the renewal is charged. Unset inherits from the template, then the organization.
+     * @return float|null
+    */
+    public function getBillingLeadDays(): ?float {
+        return $this->billingLeadDays;
+    }
+
+    /**
+     * The deserialization information for the current model
+     * @return array<string, callable(ParseNode): void>
+    */
+    public function getFieldDeserializers(): array {
+        $o = $this;
+        return  [
+            'billingLeadDays' => fn(ParseNode $n) => $o->setBillingLeadDays($n->getFloatValue()),
+            'noticeLeadDays' => fn(ParseNode $n) => $o->setNoticeLeadDays($n->getFloatValue()),
+        ];
+    }
+
+    /**
+     * Gets the noticeLeadDays property value. Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
+     * @return float|null
+    */
+    public function getNoticeLeadDays(): ?float {
+        return $this->noticeLeadDays;
+    }
+
+    /**
+     * Serializes information the current object
+     * @param SerializationWriter $writer Serialization writer to use to serialize this model
+    */
+    public function serialize(SerializationWriter $writer): void {
+        $writer->writeFloatValue('billingLeadDays', $this->getBillingLeadDays());
+        $writer->writeFloatValue('noticeLeadDays', $this->getNoticeLeadDays());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the billingLeadDays property value. Days before the policy expiration date that the renewal is charged. Unset inherits from the template, then the organization.
+     * @param float|null $value Value to set for the billingLeadDays property.
+    */
+    public function setBillingLeadDays(?float $value): void {
+        $this->billingLeadDays = $value;
+    }
+
+    /**
+     * Sets the noticeLeadDays property value. Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
+     * @param float|null $value Value to set for the noticeLeadDays property.
+    */
+    public function setNoticeLeadDays(?float $value): void {
+        $this->noticeLeadDays = $value;
+    }
+
+}

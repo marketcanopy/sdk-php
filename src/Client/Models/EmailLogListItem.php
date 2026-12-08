@@ -46,9 +46,9 @@ class EmailLogListItem implements AdditionalDataHolder, Parsable
     private ?string $messageId = null;
     
     /**
-     * @var string|null $provider The provider property
+     * @var EmailLogListItem_provider|null $provider The provider property
     */
-    private ?string $provider = null;
+    private ?EmailLogListItem_provider $provider = null;
     
     /**
      * @var string|null $recipientEmail The recipientEmail property
@@ -139,7 +139,7 @@ class EmailLogListItem implements AdditionalDataHolder, Parsable
             'deliveredAt' => fn(ParseNode $n) => $o->setDeliveredAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'messageId' => fn(ParseNode $n) => $o->setMessageId($n->getStringValue()),
-            'provider' => fn(ParseNode $n) => $o->setProvider($n->getStringValue()),
+            'provider' => fn(ParseNode $n) => $o->setProvider($n->getObjectValue([EmailLogListItem_provider::class, 'createFromDiscriminatorValue'])),
             'recipientEmail' => fn(ParseNode $n) => $o->setRecipientEmail($n->getStringValue()),
             'sentAt' => fn(ParseNode $n) => $o->setSentAt($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(EmailLogListItem_status::class)),
@@ -165,9 +165,9 @@ class EmailLogListItem implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the provider property value. The provider property
-     * @return string|null
+     * @return EmailLogListItem_provider|null
     */
-    public function getProvider(): ?string {
+    public function getProvider(): ?EmailLogListItem_provider {
         return $this->provider;
     }
 
@@ -214,7 +214,7 @@ class EmailLogListItem implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('deliveredAt', $this->getDeliveredAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('messageId', $this->getMessageId());
-        $writer->writeStringValue('provider', $this->getProvider());
+        $writer->writeObjectValue('provider', $this->getProvider());
         $writer->writeStringValue('recipientEmail', $this->getRecipientEmail());
         $writer->writeDateTimeValue('sentAt', $this->getSentAt());
         $writer->writeEnumValue('status', $this->getStatus());
@@ -280,9 +280,9 @@ class EmailLogListItem implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the provider property value. The provider property
-     * @param string|null $value Value to set for the provider property.
+     * @param EmailLogListItem_provider|null $value Value to set for the provider property.
     */
-    public function setProvider(?string $value): void {
+    public function setProvider(?EmailLogListItem_provider $value): void {
         $this->provider = $value;
     }
 

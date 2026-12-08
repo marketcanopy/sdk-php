@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Blogs\Item\Posts\Item\Revisions;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\BlogPostRevisionsResponse;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\V1\Blogs\Item\Posts\Item\Revisions\Item\WithRevisionItemRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -49,7 +50,12 @@ class RevisionsRequestBuilder extends BaseRequestBuilder
     */
     public function get(?RevisionsRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogPostRevisionsResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogPostRevisionsResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

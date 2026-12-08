@@ -5,6 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\Blogs\Item\Posts\Item\SeoCheck;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\BlogSeoCheckResponse;
+use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -37,7 +38,12 @@ class SeoCheckRequestBuilder extends BaseRequestBuilder
     */
     public function post(?SeoCheckRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($requestConfiguration);
-        return $this->requestAdapter->sendAsync($requestInfo, [BlogSeoCheckResponse::class, 'createFromDiscriminatorValue'], null);
+        $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+        ];
+        return $this->requestAdapter->sendAsync($requestInfo, [BlogSeoCheckResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

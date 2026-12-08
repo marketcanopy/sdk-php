@@ -42,6 +42,7 @@ class BoardCountsRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [TaskBoardCountsResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }

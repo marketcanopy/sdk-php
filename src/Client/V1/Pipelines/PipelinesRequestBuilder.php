@@ -63,6 +63,7 @@ class PipelinesRequestBuilder extends BaseRequestBuilder
         $errorMappings = [
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
         return $this->requestAdapter->sendAsync($requestInfo, [PipelinesListResponse::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
@@ -77,6 +78,8 @@ class PipelinesRequestBuilder extends BaseRequestBuilder
     public function post(CreatePipelineDto $body, ?PipelinesRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
+                '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
+                '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '409' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
