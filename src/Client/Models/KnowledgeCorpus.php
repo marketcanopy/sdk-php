@@ -121,6 +121,11 @@ class KnowledgeCorpus implements AdditionalDataHolder, Parsable
     private ?DateTime $updatedAt = null;
     
     /**
+     * @var KnowledgeCorpusWebsite|null $website Set for a website library: the sites it reads.
+    */
+    private ?KnowledgeCorpusWebsite $website = null;
+    
+    /**
      * Instantiates a new KnowledgeCorpus and sets the default values.
     */
     public function __construct() {
@@ -244,6 +249,7 @@ class KnowledgeCorpus implements AdditionalDataHolder, Parsable
             'topK' => fn(ParseNode $n) => $o->setTopK($n->getFloatValue()),
             'totalBytes' => fn(ParseNode $n) => $o->setTotalBytes($n->getFloatValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
+            'website' => fn(ParseNode $n) => $o->setWebsite($n->getObjectValue([KnowledgeCorpusWebsite::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -344,6 +350,14 @@ class KnowledgeCorpus implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the website property value. Set for a website library: the sites it reads.
+     * @return KnowledgeCorpusWebsite|null
+    */
+    public function getWebsite(): ?KnowledgeCorpusWebsite {
+        return $this->website;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -369,6 +383,7 @@ class KnowledgeCorpus implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('topK', $this->getTopK());
         $writer->writeFloatValue('totalBytes', $this->getTotalBytes());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeObjectValue('website', $this->getWebsite());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -546,6 +561,14 @@ class KnowledgeCorpus implements AdditionalDataHolder, Parsable
     */
     public function setUpdatedAt(?DateTime $value): void {
         $this->updatedAt = $value;
+    }
+
+    /**
+     * Sets the website property value. Set for a website library: the sites it reads.
+     * @param KnowledgeCorpusWebsite|null $value Value to set for the website property.
+    */
+    public function setWebsite(?KnowledgeCorpusWebsite $value): void {
+        $this->website = $value;
     }
 
 }

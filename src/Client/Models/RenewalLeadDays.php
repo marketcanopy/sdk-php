@@ -25,6 +25,11 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     private ?float $noticeLeadDays = null;
     
     /**
+     * @var float|null $payByLeadDays Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
+    */
+    private ?float $payByLeadDays = null;
+    
+    /**
      * Instantiates a new RenewalLeadDays and sets the default values.
     */
     public function __construct() {
@@ -65,6 +70,7 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
         return  [
             'billingLeadDays' => fn(ParseNode $n) => $o->setBillingLeadDays($n->getFloatValue()),
             'noticeLeadDays' => fn(ParseNode $n) => $o->setNoticeLeadDays($n->getFloatValue()),
+            'payByLeadDays' => fn(ParseNode $n) => $o->setPayByLeadDays($n->getFloatValue()),
         ];
     }
 
@@ -77,12 +83,21 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the payByLeadDays property value. Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
+     * @return float|null
+    */
+    public function getPayByLeadDays(): ?float {
+        return $this->payByLeadDays;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('billingLeadDays', $this->getBillingLeadDays());
         $writer->writeFloatValue('noticeLeadDays', $this->getNoticeLeadDays());
+        $writer->writeFloatValue('payByLeadDays', $this->getPayByLeadDays());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -108,6 +123,14 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     */
     public function setNoticeLeadDays(?float $value): void {
         $this->noticeLeadDays = $value;
+    }
+
+    /**
+     * Sets the payByLeadDays property value. Days before the policy expiration date that a customer with no card on file is asked to pay by, in the renewal reminder. Unset inherits from the template, then uses the charge day (billingLeadDays).
+     * @param float|null $value Value to set for the payByLeadDays property.
+    */
+    public function setPayByLeadDays(?float $value): void {
+        $this->payByLeadDays = $value;
     }
 
 }

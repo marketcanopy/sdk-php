@@ -116,6 +116,11 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
     private ?PolicyRenewalStateDto $renewalState = null;
     
     /**
+     * @var PolicyRenewalWork|null $renewalWork Renewal work tracked by staff: stage, owner and follow-up. Stage is not_started until someone sets it.
+    */
+    private ?PolicyRenewalWork $renewalWork = null;
+    
+    /**
      * @var PolicyStatus|null $status The status property
     */
     private ?PolicyStatus $status = null;
@@ -240,6 +245,7 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
             'reinstatement' => fn(ParseNode $n) => $o->setReinstatement($n->getObjectValue([PolicyReinstatementDto::class, 'createFromDiscriminatorValue'])),
             'renewalEligibility' => fn(ParseNode $n) => $o->setRenewalEligibility($n->getObjectValue([PolicyRenewalEligibility::class, 'createFromDiscriminatorValue'])),
             'renewalState' => fn(ParseNode $n) => $o->setRenewalState($n->getObjectValue([PolicyRenewalStateDto::class, 'createFromDiscriminatorValue'])),
+            'renewalWork' => fn(ParseNode $n) => $o->setRenewalWork($n->getObjectValue([PolicyRenewalWork::class, 'createFromDiscriminatorValue'])),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(PolicyStatus::class)),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
         ];
@@ -342,6 +348,14 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the renewalWork property value. Renewal work tracked by staff: stage, owner and follow-up. Stage is not_started until someone sets it.
+     * @return PolicyRenewalWork|null
+    */
+    public function getRenewalWork(): ?PolicyRenewalWork {
+        return $this->renewalWork;
+    }
+
+    /**
      * Gets the status property value. The status property
      * @return PolicyStatus|null
     */
@@ -382,6 +396,7 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('reinstatement', $this->getReinstatement());
         $writer->writeObjectValue('renewalEligibility', $this->getRenewalEligibility());
         $writer->writeObjectValue('renewalState', $this->getRenewalState());
+        $writer->writeObjectValue('renewalWork', $this->getRenewalWork());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -553,6 +568,14 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
     */
     public function setRenewalState(?PolicyRenewalStateDto $value): void {
         $this->renewalState = $value;
+    }
+
+    /**
+     * Sets the renewalWork property value. Renewal work tracked by staff: stage, owner and follow-up. Stage is not_started until someone sets it.
+     * @param PolicyRenewalWork|null $value Value to set for the renewalWork property.
+    */
+    public function setRenewalWork(?PolicyRenewalWork $value): void {
+        $this->renewalWork = $value;
     }
 
     /**

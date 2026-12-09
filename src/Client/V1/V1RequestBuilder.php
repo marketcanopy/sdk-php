@@ -32,6 +32,7 @@ use MarketCanopy\Sdk\Client\V1\Pipelines\PipelinesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Policies\PoliciesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Reports\ReportsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Scheduling\SchedulingRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\SlaPolicies\SlaPoliciesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Sms\SmsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Stages\StagesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Tags\TagsRequestBuilder;
@@ -259,6 +260,13 @@ class V1RequestBuilder extends BaseRequestBuilder
     */
     public function scheduling(): SchedulingRequestBuilder {
         return new SchedulingRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The slaPolicies property
+    */
+    public function slaPolicies(): SlaPoliciesRequestBuilder {
+        return new SlaPoliciesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

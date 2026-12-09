@@ -20,6 +20,11 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
     private ?OrganizationConversationsCopilot $copilot = null;
     
     /**
+     * @var OrganizationConversationsSatisfaction|null $satisfaction Customer satisfaction survey and AI conversation score (ADR 0681).
+    */
+    private ?OrganizationConversationsSatisfaction $satisfaction = null;
+    
+    /**
      * @var string|null $ticketEmailTemplateId Email template used to wrap outbound ticket-update emails (ref: EmailTemplate). Points at a system template (or the org override of one). When unset, the system default ticket template is used.
     */
     private ?string $ticketEmailTemplateId = null;
@@ -64,8 +69,17 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
         $o = $this;
         return  [
             'copilot' => fn(ParseNode $n) => $o->setCopilot($n->getObjectValue([OrganizationConversationsCopilot::class, 'createFromDiscriminatorValue'])),
+            'satisfaction' => fn(ParseNode $n) => $o->setSatisfaction($n->getObjectValue([OrganizationConversationsSatisfaction::class, 'createFromDiscriminatorValue'])),
             'ticketEmailTemplateId' => fn(ParseNode $n) => $o->setTicketEmailTemplateId($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the satisfaction property value. Customer satisfaction survey and AI conversation score (ADR 0681).
+     * @return OrganizationConversationsSatisfaction|null
+    */
+    public function getSatisfaction(): ?OrganizationConversationsSatisfaction {
+        return $this->satisfaction;
     }
 
     /**
@@ -82,6 +96,7 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('copilot', $this->getCopilot());
+        $writer->writeObjectValue('satisfaction', $this->getSatisfaction());
         $writer->writeStringValue('ticketEmailTemplateId', $this->getTicketEmailTemplateId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -100,6 +115,14 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
     */
     public function setCopilot(?OrganizationConversationsCopilot $value): void {
         $this->copilot = $value;
+    }
+
+    /**
+     * Sets the satisfaction property value. Customer satisfaction survey and AI conversation score (ADR 0681).
+     * @param OrganizationConversationsSatisfaction|null $value Value to set for the satisfaction property.
+    */
+    public function setSatisfaction(?OrganizationConversationsSatisfaction $value): void {
+        $this->satisfaction = $value;
     }
 
     /**

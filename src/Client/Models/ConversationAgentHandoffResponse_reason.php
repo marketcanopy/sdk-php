@@ -11,4 +11,5 @@ class ConversationAgentHandoffResponse_reason extends Enum {
     public const OPTED_OUT = "opted_out";
     public const SENDER_UNREGISTERED = "sender_unregistered";
     public const APPROVAL_EXPIRED = "approval_expired";
+    public const SEND_FAILED = "send_failed";
 }

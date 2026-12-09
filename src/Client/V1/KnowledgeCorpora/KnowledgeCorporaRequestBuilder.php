@@ -61,7 +61,7 @@ class KnowledgeCorporaRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The library key is slugified from the name and is immutable — it is the grant token a profile holds.Requires the API key permission `knowledge_libraries.create`.
+     * The library key is slugified from the name and is immutable — it is the grant token a profile holds. With `website`, the library reads those sites now and every day, filing each page as a document.Requires the API key permission `knowledge_libraries.create`.
      * @param CreateKnowledgeCorpus $body The request body
      * @param KnowledgeCorporaRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<KnowledgeCorpusGetResponse|null>
@@ -99,7 +99,7 @@ class KnowledgeCorporaRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * The library key is slugified from the name and is immutable — it is the grant token a profile holds.Requires the API key permission `knowledge_libraries.create`.
+     * The library key is slugified from the name and is immutable — it is the grant token a profile holds. With `website`, the library reads those sites now and every day, filing each page as a document.Requires the API key permission `knowledge_libraries.create`.
      * @param CreateKnowledgeCorpus $body The request body
      * @param KnowledgeCorporaRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

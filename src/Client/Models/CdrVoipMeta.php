@@ -92,6 +92,11 @@ class CdrVoipMeta implements AdditionalDataHolder, Parsable
     private ?bool $costSettled = null;
     
     /**
+     * @var float|null $csat The caller's answer to the queue's keypad survey after the agent hung up, 1 to 5 (ADR 0676 decision 4). Absent when no survey was answered.
+    */
+    private ?float $csat = null;
+    
+    /**
      * @var string|null $destinationType Resolved routing destination type (VoipDestination.type)
     */
     private ?string $destinationType = null;
@@ -386,6 +391,14 @@ class CdrVoipMeta implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the csat property value. The caller's answer to the queue's keypad survey after the agent hung up, 1 to 5 (ADR 0676 decision 4). Absent when no survey was answered.
+     * @return float|null
+    */
+    public function getCsat(): ?float {
+        return $this->csat;
+    }
+
+    /**
      * Gets the destinationType property value. Resolved routing destination type (VoipDestination.type)
      * @return string|null
     */
@@ -447,6 +460,7 @@ class CdrVoipMeta implements AdditionalDataHolder, Parsable
             'cnam' => fn(ParseNode $n) => $o->setCnam($n->getObjectValue([CdrCnamMeta::class, 'createFromDiscriminatorValue'])),
             'correlationRole' => fn(ParseNode $n) => $o->setCorrelationRole($n->getEnumValue(CdrVoipMeta_correlationRole::class)),
             'costSettled' => fn(ParseNode $n) => $o->setCostSettled($n->getBooleanValue()),
+            'csat' => fn(ParseNode $n) => $o->setCsat($n->getFloatValue()),
             'destinationType' => fn(ParseNode $n) => $o->setDestinationType($n->getStringValue()),
             'destinationUserRef' => fn(ParseNode $n) => $o->setDestinationUserRef($n->getStringValue()),
             'emergencyCall' => fn(ParseNode $n) => $o->setEmergencyCall($n->getBooleanValue()),
@@ -707,6 +721,7 @@ class CdrVoipMeta implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('cnam', $this->getCnam());
         $writer->writeEnumValue('correlationRole', $this->getCorrelationRole());
         $writer->writeBooleanValue('costSettled', $this->getCostSettled());
+        $writer->writeFloatValue('csat', $this->getCsat());
         $writer->writeStringValue('destinationType', $this->getDestinationType());
         $writer->writeStringValue('destinationUserRef', $this->getDestinationUserRef());
         $writer->writeBooleanValue('emergencyCall', $this->getEmergencyCall());
@@ -866,6 +881,14 @@ class CdrVoipMeta implements AdditionalDataHolder, Parsable
     */
     public function setCostSettled(?bool $value): void {
         $this->costSettled = $value;
+    }
+
+    /**
+     * Sets the csat property value. The caller's answer to the queue's keypad survey after the agent hung up, 1 to 5 (ADR 0676 decision 4). Absent when no survey was answered.
+     * @param float|null $value Value to set for the csat property.
+    */
+    public function setCsat(?float $value): void {
+        $this->csat = $value;
     }
 
     /**

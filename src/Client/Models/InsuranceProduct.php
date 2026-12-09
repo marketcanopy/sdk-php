@@ -87,6 +87,11 @@ class InsuranceProduct implements AdditionalDataHolder, Parsable
     private ?DocumentSettings $documentSettings = null;
     
     /**
+     * @var ProductEmailContent|null $emailContent Optional override of the ProductTemplate email content; each empty section inherits from the template.
+    */
+    private ?ProductEmailContent $emailContent = null;
+    
+    /**
      * @var InsuranceProduct_fieldSet|null $fieldSet Populated FieldSet (only when requested via ?populate=fieldSetId). Uses the same shape as public forms fieldSet.
     */
     private ?InsuranceProduct_fieldSet $fieldSet = null;
@@ -373,6 +378,14 @@ class InsuranceProduct implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the emailContent property value. Optional override of the ProductTemplate email content; each empty section inherits from the template.
+     * @return ProductEmailContent|null
+    */
+    public function getEmailContent(): ?ProductEmailContent {
+        return $this->emailContent;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -393,6 +406,7 @@ class InsuranceProduct implements AdditionalDataHolder, Parsable
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'displaySettings' => fn(ParseNode $n) => $o->setDisplaySettings($n->getObjectValue([DisplaySettings::class, 'createFromDiscriminatorValue'])),
             'documentSettings' => fn(ParseNode $n) => $o->setDocumentSettings($n->getObjectValue([DocumentSettings::class, 'createFromDiscriminatorValue'])),
+            'emailContent' => fn(ParseNode $n) => $o->setEmailContent($n->getObjectValue([ProductEmailContent::class, 'createFromDiscriminatorValue'])),
             'fieldSet' => fn(ParseNode $n) => $o->setFieldSet($n->getObjectValue([InsuranceProduct_fieldSet::class, 'createFromDiscriminatorValue'])),
             'fieldSetId' => fn(ParseNode $n) => $o->setFieldSetId($n->getStringValue()),
             'fulfillmentProfileId' => fn(ParseNode $n) => $o->setFulfillmentProfileId($n->getStringValue()),
@@ -683,6 +697,7 @@ class InsuranceProduct implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeObjectValue('displaySettings', $this->getDisplaySettings());
         $writer->writeObjectValue('documentSettings', $this->getDocumentSettings());
+        $writer->writeObjectValue('emailContent', $this->getEmailContent());
         $writer->writeObjectValue('fieldSet', $this->getFieldSet());
         $writer->writeStringValue('fieldSetId', $this->getFieldSetId());
         $writer->writeStringValue('fulfillmentProfileId', $this->getFulfillmentProfileId());
@@ -833,6 +848,14 @@ class InsuranceProduct implements AdditionalDataHolder, Parsable
     */
     public function setDocumentSettings(?DocumentSettings $value): void {
         $this->documentSettings = $value;
+    }
+
+    /**
+     * Sets the emailContent property value. Optional override of the ProductTemplate email content; each empty section inherits from the template.
+     * @param ProductEmailContent|null $value Value to set for the emailContent property.
+    */
+    public function setEmailContent(?ProductEmailContent $value): void {
+        $this->emailContent = $value;
     }
 
     /**

@@ -45,6 +45,11 @@ class CreateKnowledgeCorpus implements AdditionalDataHolder, Parsable
     private ?KnowledgeCorpusRetrievalSettings $retrieval = null;
     
     /**
+     * @var KnowledgeCorpusWebsiteSettings|null $website The website property
+    */
+    private ?KnowledgeCorpusWebsiteSettings $website = null;
+    
+    /**
      * Instantiates a new CreateKnowledgeCorpus and sets the default values.
     */
     public function __construct() {
@@ -105,6 +110,7 @@ class CreateKnowledgeCorpus implements AdditionalDataHolder, Parsable
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'ownerProfileId' => fn(ParseNode $n) => $o->setOwnerProfileId($n->getStringValue()),
             'retrieval' => fn(ParseNode $n) => $o->setRetrieval($n->getObjectValue([KnowledgeCorpusRetrievalSettings::class, 'createFromDiscriminatorValue'])),
+            'website' => fn(ParseNode $n) => $o->setWebsite($n->getObjectValue([KnowledgeCorpusWebsiteSettings::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -133,6 +139,14 @@ class CreateKnowledgeCorpus implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the website property value. The website property
+     * @return KnowledgeCorpusWebsiteSettings|null
+    */
+    public function getWebsite(): ?KnowledgeCorpusWebsiteSettings {
+        return $this->website;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -143,6 +157,7 @@ class CreateKnowledgeCorpus implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('ownerProfileId', $this->getOwnerProfileId());
         $writer->writeObjectValue('retrieval', $this->getRetrieval());
+        $writer->writeObjectValue('website', $this->getWebsite());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -200,6 +215,14 @@ class CreateKnowledgeCorpus implements AdditionalDataHolder, Parsable
     */
     public function setRetrieval(?KnowledgeCorpusRetrievalSettings $value): void {
         $this->retrieval = $value;
+    }
+
+    /**
+     * Sets the website property value. The website property
+     * @param KnowledgeCorpusWebsiteSettings|null $value Value to set for the website property.
+    */
+    public function setWebsite(?KnowledgeCorpusWebsiteSettings $value): void {
+        $this->website = $value;
     }
 
 }

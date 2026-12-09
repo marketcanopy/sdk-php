@@ -56,6 +56,11 @@ class ProductTemplate implements AdditionalDataHolder, Parsable
     private ?DocumentSettings $documentSettings = null;
     
     /**
+     * @var ProductEmailContent|null $emailContent Product-specific text for customer emails (renewal reminders, carrier non-renewal) for products built from this template; each section may be overridden per Product.
+    */
+    private ?ProductEmailContent $emailContent = null;
+    
+    /**
      * @var string|null $fieldSetId Single FieldSet reference (stages handled via FieldSetItem.requiredAtStageId)
     */
     private ?string $fieldSetId = null;
@@ -215,6 +220,14 @@ class ProductTemplate implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the emailContent property value. Product-specific text for customer emails (renewal reminders, carrier non-renewal) for products built from this template; each section may be overridden per Product.
+     * @return ProductEmailContent|null
+    */
+    public function getEmailContent(): ?ProductEmailContent {
+        return $this->emailContent;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -229,6 +242,7 @@ class ProductTemplate implements AdditionalDataHolder, Parsable
             'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'documentSettings' => fn(ParseNode $n) => $o->setDocumentSettings($n->getObjectValue([DocumentSettings::class, 'createFromDiscriminatorValue'])),
+            'emailContent' => fn(ParseNode $n) => $o->setEmailContent($n->getObjectValue([ProductEmailContent::class, 'createFromDiscriminatorValue'])),
             'fieldSetId' => fn(ParseNode $n) => $o->setFieldSetId($n->getStringValue()),
             'fulfillmentProfileId' => fn(ParseNode $n) => $o->setFulfillmentProfileId($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -371,6 +385,7 @@ class ProductTemplate implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('createdBy', $this->getCreatedBy());
         $writer->writeStringValue('description', $this->getDescription());
         $writer->writeObjectValue('documentSettings', $this->getDocumentSettings());
+        $writer->writeObjectValue('emailContent', $this->getEmailContent());
         $writer->writeStringValue('fieldSetId', $this->getFieldSetId());
         $writer->writeStringValue('fulfillmentProfileId', $this->getFulfillmentProfileId());
         $writer->writeStringValue('id', $this->getId());
@@ -458,6 +473,14 @@ class ProductTemplate implements AdditionalDataHolder, Parsable
     */
     public function setDocumentSettings(?DocumentSettings $value): void {
         $this->documentSettings = $value;
+    }
+
+    /**
+     * Sets the emailContent property value. Product-specific text for customer emails (renewal reminders, carrier non-renewal) for products built from this template; each section may be overridden per Product.
+     * @param ProductEmailContent|null $value Value to set for the emailContent property.
+    */
+    public function setEmailContent(?ProductEmailContent $value): void {
+        $this->emailContent = $value;
     }
 
     /**

@@ -15,6 +15,11 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var ConversationAiScoreFactsDto|null $aiScore The AI satisfaction estimate, never mixed with csat
+    */
+    private ?ConversationAiScoreFactsDto $aiScore = null;
+    
+    /**
      * @var float|null $botAuthoredReplies The botAuthoredReplies property
     */
     private ?float $botAuthoredReplies = null;
@@ -28,6 +33,11 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
      * @var float|null $closed The closed property
     */
     private ?float $closed = null;
+    
+    /**
+     * @var ConversationCsatFactsDto|null $csat The customers' own ratings (ADR 0681)
+    */
+    private ?ConversationCsatFactsDto $csat = null;
     
     /**
      * @var DistributionSummaryDto|null $firstResponse The firstResponse property
@@ -89,6 +99,14 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the aiScore property value. The AI satisfaction estimate, never mixed with csat
+     * @return ConversationAiScoreFactsDto|null
+    */
+    public function getAiScore(): ?ConversationAiScoreFactsDto {
+        return $this->aiScore;
+    }
+
+    /**
      * Gets the botAuthoredReplies property value. The botAuthoredReplies property
      * @return float|null
     */
@@ -113,15 +131,25 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the csat property value. The customers' own ratings (ADR 0681)
+     * @return ConversationCsatFactsDto|null
+    */
+    public function getCsat(): ?ConversationCsatFactsDto {
+        return $this->csat;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'aiScore' => fn(ParseNode $n) => $o->setAiScore($n->getObjectValue([ConversationAiScoreFactsDto::class, 'createFromDiscriminatorValue'])),
             'botAuthoredReplies' => fn(ParseNode $n) => $o->setBotAuthoredReplies($n->getFloatValue()),
             'channel' => fn(ParseNode $n) => $o->setChannel($n->getStringValue()),
             'closed' => fn(ParseNode $n) => $o->setClosed($n->getFloatValue()),
+            'csat' => fn(ParseNode $n) => $o->setCsat($n->getObjectValue([ConversationCsatFactsDto::class, 'createFromDiscriminatorValue'])),
             'firstResponse' => fn(ParseNode $n) => $o->setFirstResponse($n->getObjectValue([DistributionSummaryDto::class, 'createFromDiscriminatorValue'])),
             'firstResponseBusinessHours' => fn(ParseNode $n) => $o->setFirstResponseBusinessHours($n->getObjectValue([ConversationChannelFactsDto_firstResponseBusinessHours::class, 'createFromDiscriminatorValue'])),
             'handoffRate' => fn(ParseNode $n) => $o->setHandoffRate($n->getObjectValue([RateDto::class, 'createFromDiscriminatorValue'])),
@@ -193,9 +221,11 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('aiScore', $this->getAiScore());
         $writer->writeFloatValue('botAuthoredReplies', $this->getBotAuthoredReplies());
         $writer->writeStringValue('channel', $this->getChannel());
         $writer->writeFloatValue('closed', $this->getClosed());
+        $writer->writeObjectValue('csat', $this->getCsat());
         $writer->writeObjectValue('firstResponse', $this->getFirstResponse());
         $writer->writeObjectValue('firstResponseBusinessHours', $this->getFirstResponseBusinessHours());
         $writer->writeObjectValue('handoffRate', $this->getHandoffRate());
@@ -212,6 +242,14 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the aiScore property value. The AI satisfaction estimate, never mixed with csat
+     * @param ConversationAiScoreFactsDto|null $value Value to set for the aiScore property.
+    */
+    public function setAiScore(?ConversationAiScoreFactsDto $value): void {
+        $this->aiScore = $value;
     }
 
     /**
@@ -236,6 +274,14 @@ class ConversationChannelFactsDto implements AdditionalDataHolder, Parsable
     */
     public function setClosed(?float $value): void {
         $this->closed = $value;
+    }
+
+    /**
+     * Sets the csat property value. The customers' own ratings (ADR 0681)
+     * @param ConversationCsatFactsDto|null $value Value to set for the csat property.
+    */
+    public function setCsat(?ConversationCsatFactsDto $value): void {
+        $this->csat = $value;
     }
 
     /**

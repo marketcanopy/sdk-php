@@ -146,6 +146,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?float $messageCount = null;
     
     /**
+     * @var string|null $messagingChannelId Messaging channel of a messaging thread (ADR 0682)
+    */
+    private ?string $messagingChannelId = null;
+    
+    /**
      * @var string|null $organizationId The organizationId property
     */
     private ?string $organizationId = null;
@@ -179,6 +184,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
      * @var ConversationResponse_refType|null $refType The refType property
     */
     private ?ConversationResponse_refType $refType = null;
+    
+    /**
+     * @var ConversationSatisfaction|null $satisfaction The satisfaction property
+    */
+    private ?ConversationSatisfaction $satisfaction = null;
     
     /**
      * @var string|null $status The status property
@@ -410,6 +420,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'lastMessagePreview' => fn(ParseNode $n) => $o->setLastMessagePreview($n->getStringValue()),
             'lastReadAt' => fn(ParseNode $n) => $o->setLastReadAt($n->getDateTimeValue()),
             'messageCount' => fn(ParseNode $n) => $o->setMessageCount($n->getFloatValue()),
+            'messagingChannelId' => fn(ParseNode $n) => $o->setMessagingChannelId($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'orgPhoneE164' => fn(ParseNode $n) => $o->setOrgPhoneE164($n->getStringValue()),
             'pinned' => fn(ParseNode $n) => $o->setPinned($n->getBooleanValue()),
@@ -417,6 +428,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'priority' => fn(ParseNode $n) => $o->setPriority($n->getEnumValue(ConversationResponse_priority::class)),
             'refId' => fn(ParseNode $n) => $o->setRefId($n->getStringValue()),
             'refType' => fn(ParseNode $n) => $o->setRefType($n->getEnumValue(ConversationResponse_refType::class)),
+            'satisfaction' => fn(ParseNode $n) => $o->setSatisfaction($n->getObjectValue([ConversationSatisfaction::class, 'createFromDiscriminatorValue'])),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'subject' => fn(ParseNode $n) => $o->setSubject($n->getStringValue()),
             'summaryTitle' => fn(ParseNode $n) => $o->setSummaryTitle($n->getStringValue()),
@@ -510,6 +522,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the messagingChannelId property value. Messaging channel of a messaging thread (ADR 0682)
+     * @return string|null
+    */
+    public function getMessagingChannelId(): ?string {
+        return $this->messagingChannelId;
+    }
+
+    /**
      * Gets the organizationId property value. The organizationId property
      * @return string|null
     */
@@ -563,6 +583,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function getRefType(): ?ConversationResponse_refType {
         return $this->refType;
+    }
+
+    /**
+     * Gets the satisfaction property value. The satisfaction property
+     * @return ConversationSatisfaction|null
+    */
+    public function getSatisfaction(): ?ConversationSatisfaction {
+        return $this->satisfaction;
     }
 
     /**
@@ -668,6 +696,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('lastMessagePreview', $this->getLastMessagePreview());
         $writer->writeDateTimeValue('lastReadAt', $this->getLastReadAt());
         $writer->writeFloatValue('messageCount', $this->getMessageCount());
+        $writer->writeStringValue('messagingChannelId', $this->getMessagingChannelId());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeStringValue('orgPhoneE164', $this->getOrgPhoneE164());
         $writer->writeBooleanValue('pinned', $this->getPinned());
@@ -675,6 +704,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeEnumValue('priority', $this->getPriority());
         $writer->writeStringValue('refId', $this->getRefId());
         $writer->writeEnumValue('refType', $this->getRefType());
+        $writer->writeObjectValue('satisfaction', $this->getSatisfaction());
         $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('subject', $this->getSubject());
         $writer->writeStringValue('summaryTitle', $this->getSummaryTitle());
@@ -904,6 +934,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the messagingChannelId property value. Messaging channel of a messaging thread (ADR 0682)
+     * @param string|null $value Value to set for the messagingChannelId property.
+    */
+    public function setMessagingChannelId(?string $value): void {
+        $this->messagingChannelId = $value;
+    }
+
+    /**
      * Sets the organizationId property value. The organizationId property
      * @param string|null $value Value to set for the organizationId property.
     */
@@ -957,6 +995,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setRefType(?ConversationResponse_refType $value): void {
         $this->refType = $value;
+    }
+
+    /**
+     * Sets the satisfaction property value. The satisfaction property
+     * @param ConversationSatisfaction|null $value Value to set for the satisfaction property.
+    */
+    public function setSatisfaction(?ConversationSatisfaction $value): void {
+        $this->satisfaction = $value;
     }
 
     /**

@@ -7,6 +7,7 @@ use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\ConversationFactsEnvelopeDto;
 use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\V1\Reports\Conversations\Export\ExportRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Reports\Conversations\Satisfaction\SatisfactionRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -22,6 +23,13 @@ class ConversationsRequestBuilder extends BaseRequestBuilder
     */
     public function export(): ExportRequestBuilder {
         return new ExportRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The satisfaction property
+    */
+    public function satisfaction(): SatisfactionRequestBuilder {
+        return new SatisfactionRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

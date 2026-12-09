@@ -62,6 +62,11 @@ class Cdr implements AdditionalDataHolder, Parsable
     private ?string $createdBy = null;
     
     /**
+     * @var array<CdrCrmLogEntry>|null $crmLog The crmLog property
+    */
+    private ?array $crmLog = null;
+    
+    /**
      * @var bool|null $deleted Whether this record is deleted
     */
     private ?bool $deleted = null;
@@ -388,6 +393,14 @@ class Cdr implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the crmLog property value. The crmLog property
+     * @return array<CdrCrmLogEntry>|null
+    */
+    public function getCrmLog(): ?array {
+        return $this->crmLog;
+    }
+
+    /**
      * Gets the deleted property value. Whether this record is deleted
      * @return bool|null
     */
@@ -491,6 +504,7 @@ class Cdr implements AdditionalDataHolder, Parsable
             'countTowardConcurrency' => fn(ParseNode $n) => $o->setCountTowardConcurrency($n->getBooleanValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getStringValue()),
+            'crmLog' => fn(ParseNode $n) => $o->setCrmLog($n->getCollectionOfObjectValues([CdrCrmLogEntry::class, 'createFromDiscriminatorValue'])),
             'deleted' => fn(ParseNode $n) => $o->setDeleted($n->getBooleanValue()),
             'deletedAt' => fn(ParseNode $n) => $o->setDeletedAt($n->getDateTimeValue()),
             'deletedBy' => fn(ParseNode $n) => $o->setDeletedBy($n->getStringValue()),
@@ -832,6 +846,7 @@ class Cdr implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('countTowardConcurrency', $this->getCountTowardConcurrency());
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('createdBy', $this->getCreatedBy());
+        $writer->writeCollectionOfObjectValues('crmLog', $this->getCrmLog());
         $writer->writeBooleanValue('deleted', $this->getDeleted());
         $writer->writeDateTimeValue('deletedAt', $this->getDeletedAt());
         $writer->writeStringValue('deletedBy', $this->getDeletedBy());
@@ -958,6 +973,14 @@ class Cdr implements AdditionalDataHolder, Parsable
     */
     public function setCreatedBy(?string $value): void {
         $this->createdBy = $value;
+    }
+
+    /**
+     * Sets the crmLog property value. The crmLog property
+     * @param array<CdrCrmLogEntry>|null $value Value to set for the crmLog property.
+    */
+    public function setCrmLog(?array $value): void {
+        $this->crmLog = $value;
     }
 
     /**

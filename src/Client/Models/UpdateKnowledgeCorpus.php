@@ -45,6 +45,11 @@ class UpdateKnowledgeCorpus implements AdditionalDataHolder, Parsable
     private ?UpdateKnowledgeCorpus_status $status = null;
     
     /**
+     * @var UpdateKnowledgeCorpus_website|null $website The website property
+    */
+    private ?UpdateKnowledgeCorpus_website $website = null;
+    
+    /**
      * Instantiates a new UpdateKnowledgeCorpus and sets the default values.
     */
     public function __construct() {
@@ -97,6 +102,7 @@ class UpdateKnowledgeCorpus implements AdditionalDataHolder, Parsable
             'retrieval' => fn(ParseNode $n) => $o->setRetrieval($n->getObjectValue([KnowledgeCorpusRetrievalSettings::class, 'createFromDiscriminatorValue'])),
             'shared' => fn(ParseNode $n) => $o->setShared($n->getBooleanValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(UpdateKnowledgeCorpus_status::class)),
+            'website' => fn(ParseNode $n) => $o->setWebsite($n->getObjectValue([UpdateKnowledgeCorpus_website::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -133,6 +139,14 @@ class UpdateKnowledgeCorpus implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the website property value. The website property
+     * @return UpdateKnowledgeCorpus_website|null
+    */
+    public function getWebsite(): ?UpdateKnowledgeCorpus_website {
+        return $this->website;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -143,6 +157,7 @@ class UpdateKnowledgeCorpus implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('retrieval', $this->getRetrieval());
         $writer->writeBooleanValue('shared', $this->getShared());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeObjectValue('website', $this->getWebsite());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -200,6 +215,14 @@ class UpdateKnowledgeCorpus implements AdditionalDataHolder, Parsable
     */
     public function setStatus(?UpdateKnowledgeCorpus_status $value): void {
         $this->status = $value;
+    }
+
+    /**
+     * Sets the website property value. The website property
+     * @param UpdateKnowledgeCorpus_website|null $value Value to set for the website property.
+    */
+    public function setWebsite(?UpdateKnowledgeCorpus_website $value): void {
+        $this->website = $value;
     }
 
 }

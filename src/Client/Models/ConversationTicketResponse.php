@@ -57,6 +57,11 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
     private ?DateTime $resolvedAt = null;
     
     /**
+     * @var TicketSlaResponse|null $sla The sla property
+    */
+    private ?TicketSlaResponse $sla = null;
+    
+    /**
      * @var array<string>|null $tags The tags property
     */
     private ?array $tags = null;
@@ -143,6 +148,7 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
             'number' => fn(ParseNode $n) => $o->setNumber($n->getFloatValue()),
             'requesterContactId' => fn(ParseNode $n) => $o->setRequesterContactId($n->getStringValue()),
             'resolvedAt' => fn(ParseNode $n) => $o->setResolvedAt($n->getDateTimeValue()),
+            'sla' => fn(ParseNode $n) => $o->setSla($n->getObjectValue([TicketSlaResponse::class, 'createFromDiscriminatorValue'])),
             'tags' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -196,6 +202,14 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the sla property value. The sla property
+     * @return TicketSlaResponse|null
+    */
+    public function getSla(): ?TicketSlaResponse {
+        return $this->sla;
+    }
+
+    /**
      * Gets the tags property value. The tags property
      * @return array<string>|null
     */
@@ -224,6 +238,7 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('number', $this->getNumber());
         $writer->writeStringValue('requesterContactId', $this->getRequesterContactId());
         $writer->writeDateTimeValue('resolvedAt', $this->getResolvedAt());
+        $writer->writeObjectValue('sla', $this->getSla());
         $writer->writeCollectionOfPrimitiveValues('tags', $this->getTags());
         $writer->writeEnumValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -299,6 +314,14 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
     */
     public function setResolvedAt(?DateTime $value): void {
         $this->resolvedAt = $value;
+    }
+
+    /**
+     * Sets the sla property value. The sla property
+     * @param TicketSlaResponse|null $value Value to set for the sla property.
+    */
+    public function setSla(?TicketSlaResponse $value): void {
+        $this->sla = $value;
     }
 
     /**

@@ -1,0 +1,15 @@
+<?php
+
+namespace MarketCanopy\Sdk\Client\Models;
+
+use Microsoft\Kiota\Abstractions\Enum;
+
+class PolicyRenewalWorkStage extends Enum {
+    public const NOT_STARTED = "not_started";
+    public const IN_PROGRESS = "in_progress";
+    public const REMARKETING = "remarketing";
+    public const WAITING_ON_CLIENT = "waiting_on_client";
+    public const RENEWED = "renewed";
+    public const LOST = "lost";
+    public const NOT_RENEWING = "not_renewing";
+}

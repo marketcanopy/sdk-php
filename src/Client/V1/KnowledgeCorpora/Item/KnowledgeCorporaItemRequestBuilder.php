@@ -8,6 +8,7 @@ use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\KnowledgeCorpusGetResponse;
 use MarketCanopy\Sdk\Client\Models\UpdateKnowledgeCorpus;
 use MarketCanopy\Sdk\Client\V1\KnowledgeCorpora\Item\Search\SearchRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\KnowledgeCorpora\Item\Sync\SyncRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -23,6 +24,13 @@ class KnowledgeCorporaItemRequestBuilder extends BaseRequestBuilder
     */
     public function search(): SearchRequestBuilder {
         return new SearchRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The sync property
+    */
+    public function sync(): SyncRequestBuilder {
+        return new SyncRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
@@ -72,7 +80,7 @@ class KnowledgeCorporaItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Name, description, status, digest and retrieval settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion.Requires the API key permission `knowledge_libraries.patch`.
+     * Name, description, status, digest, retrieval and website settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion. A changed `website` is read at once; `website: null` stops reading the sites.Requires the API key permission `knowledge_libraries.patch`.
      * @param UpdateKnowledgeCorpus $body The request body
      * @param KnowledgeCorporaItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<KnowledgeCorpusGetResponse|null>
@@ -126,7 +134,7 @@ class KnowledgeCorporaItemRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Name, description, status, digest and retrieval settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion.Requires the API key permission `knowledge_libraries.patch`.
+     * Name, description, status, digest, retrieval and website settings. Set `shared: true` to clear the owning profile and make an agent-owned library a shared one; the embeddings are reused, so it costs no re-ingestion. A changed `website` is read at once; `website: null` stops reading the sites.Requires the API key permission `knowledge_libraries.patch`.
      * @param UpdateKnowledgeCorpus $body The request body
      * @param KnowledgeCorporaItemRequestBuilderPatchRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
