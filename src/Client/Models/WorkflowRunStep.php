@@ -90,6 +90,11 @@ class WorkflowRunStep implements AdditionalDataHolder, Parsable
     private ?WorkflowRunStep_outputData $outputData = null;
     
     /**
+     * @var bool|null $pinned True when the node was pinned in a test run: outputData is its pinned output and the node did not run
+    */
+    private ?bool $pinned = null;
+    
+    /**
      * @var WorkflowRunStep_resolvedConfig|null $resolvedConfig Node config after {{expressions}} were interpolated (opaque JSON). Only present when includePayloads=true.
     */
     private ?WorkflowRunStep_resolvedConfig $resolvedConfig = null;
@@ -211,6 +216,7 @@ class WorkflowRunStep implements AdditionalDataHolder, Parsable
             'nodeLabel' => fn(ParseNode $n) => $o->setNodeLabel($n->getStringValue()),
             'nodeType' => fn(ParseNode $n) => $o->setNodeType($n->getStringValue()),
             'outputData' => fn(ParseNode $n) => $o->setOutputData($n->getObjectValue([WorkflowRunStep_outputData::class, 'createFromDiscriminatorValue'])),
+            'pinned' => fn(ParseNode $n) => $o->setPinned($n->getBooleanValue()),
             'resolvedConfig' => fn(ParseNode $n) => $o->setResolvedConfig($n->getObjectValue([WorkflowRunStep_resolvedConfig::class, 'createFromDiscriminatorValue'])),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(WorkflowRunStep_status::class)),
@@ -283,6 +289,14 @@ class WorkflowRunStep implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the pinned property value. True when the node was pinned in a test run: outputData is its pinned output and the node did not run
+     * @return bool|null
+    */
+    public function getPinned(): ?bool {
+        return $this->pinned;
+    }
+
+    /**
      * Gets the resolvedConfig property value. Node config after {{expressions}} were interpolated (opaque JSON). Only present when includePayloads=true.
      * @return WorkflowRunStep_resolvedConfig|null
     */
@@ -334,6 +348,7 @@ class WorkflowRunStep implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('nodeLabel', $this->getNodeLabel());
         $writer->writeStringValue('nodeType', $this->getNodeType());
         $writer->writeObjectValue('outputData', $this->getOutputData());
+        $writer->writeBooleanValue('pinned', $this->getPinned());
         $writer->writeObjectValue('resolvedConfig', $this->getResolvedConfig());
         $writer->writeStringValue('startedAt', $this->getStartedAt());
         $writer->writeEnumValue('status', $this->getStatus());
@@ -467,6 +482,14 @@ class WorkflowRunStep implements AdditionalDataHolder, Parsable
     */
     public function setOutputData(?WorkflowRunStep_outputData $value): void {
         $this->outputData = $value;
+    }
+
+    /**
+     * Sets the pinned property value. True when the node was pinned in a test run: outputData is its pinned output and the node did not run
+     * @param bool|null $value Value to set for the pinned property.
+    */
+    public function setPinned(?bool $value): void {
+        $this->pinned = $value;
     }
 
     /**

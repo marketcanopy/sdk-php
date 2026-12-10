@@ -25,6 +25,11 @@ class WorkflowNodeData implements AdditionalDataHolder, Parsable
     private ?string $label = null;
     
     /**
+     * @var WorkflowNodeData_pinnedOutput|null $pinnedOutput Output pinned to the node: test runs and single steps use it instead of running the node; live runs ignore it. Absent or null means not pinned. Not allowed on triggers, conditions, switches or End, and at most 256 KB as JSON.
+    */
+    private ?WorkflowNodeData_pinnedOutput $pinnedOutput = null;
+    
+    /**
      * Instantiates a new WorkflowNodeData and sets the default values.
     */
     public function __construct() {
@@ -65,6 +70,7 @@ class WorkflowNodeData implements AdditionalDataHolder, Parsable
         return  [
             'config' => fn(ParseNode $n) => $o->setConfig($n->getObjectValue([WorkflowNodeData_config::class, 'createFromDiscriminatorValue'])),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
+            'pinnedOutput' => fn(ParseNode $n) => $o->setPinnedOutput($n->getObjectValue([WorkflowNodeData_pinnedOutput::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -77,12 +83,21 @@ class WorkflowNodeData implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the pinnedOutput property value. Output pinned to the node: test runs and single steps use it instead of running the node; live runs ignore it. Absent or null means not pinned. Not allowed on triggers, conditions, switches or End, and at most 256 KB as JSON.
+     * @return WorkflowNodeData_pinnedOutput|null
+    */
+    public function getPinnedOutput(): ?WorkflowNodeData_pinnedOutput {
+        return $this->pinnedOutput;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('config', $this->getConfig());
         $writer->writeStringValue('label', $this->getLabel());
+        $writer->writeObjectValue('pinnedOutput', $this->getPinnedOutput());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -108,6 +123,14 @@ class WorkflowNodeData implements AdditionalDataHolder, Parsable
     */
     public function setLabel(?string $value): void {
         $this->label = $value;
+    }
+
+    /**
+     * Sets the pinnedOutput property value. Output pinned to the node: test runs and single steps use it instead of running the node; live runs ignore it. Absent or null means not pinned. Not allowed on triggers, conditions, switches or End, and at most 256 KB as JSON.
+     * @param WorkflowNodeData_pinnedOutput|null $value Value to set for the pinnedOutput property.
+    */
+    public function setPinnedOutput(?WorkflowNodeData_pinnedOutput $value): void {
+        $this->pinnedOutput = $value;
     }
 
 }
