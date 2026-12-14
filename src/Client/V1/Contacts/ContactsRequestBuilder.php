@@ -8,9 +8,13 @@ use MarketCanopy\Sdk\Client\Models\ContactResponse;
 use MarketCanopy\Sdk\Client\Models\ContactsListResponse;
 use MarketCanopy\Sdk\Client\Models\CreateContact;
 use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
+use MarketCanopy\Sdk\Client\V1\Contacts\Bulk\BulkRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\ByApplication\ByApplicationRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\ByLead\ByLeadRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Contacts\Duplicates\DuplicatesRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Contacts\Export\ExportRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\Item\ContactsItemRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Contacts\Jobs\JobsRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -21,6 +25,13 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 */
 class ContactsRequestBuilder extends BaseRequestBuilder 
 {
+    /**
+     * The bulk property
+    */
+    public function bulk(): BulkRequestBuilder {
+        return new BulkRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
     /**
      * The byApplication property
     */
@@ -33,6 +44,27 @@ class ContactsRequestBuilder extends BaseRequestBuilder
     */
     public function byLead(): ByLeadRequestBuilder {
         return new ByLeadRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The duplicates property
+    */
+    public function duplicates(): DuplicatesRequestBuilder {
+        return new DuplicatesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The export property
+    */
+    public function export(): ExportRequestBuilder {
+        return new ExportRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The jobs property
+    */
+    public function jobs(): JobsRequestBuilder {
+        return new JobsRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
@@ -52,7 +84,7 @@ class ContactsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,limit*,page*,search*,sortBy*,sortOrder*}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,filterId*,limit*,ownerUserId*,page*,search*,sortBy*,sortOrder*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {

@@ -4,7 +4,7 @@ namespace MarketCanopy\Sdk\Client\Models;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class LeadImportPreviewError_category extends Enum {
+class RecordImportPreviewError_category extends Enum {
     public const DUPLICATE = "duplicate";
     public const INVALID = "invalid";
     public const CONFIGURATION = "configuration";

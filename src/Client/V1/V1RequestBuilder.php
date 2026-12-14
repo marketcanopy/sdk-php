@@ -9,7 +9,9 @@ use MarketCanopy\Sdk\Client\V1\AutomationRules\AutomationRulesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Blogs\BlogsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\CannedMessages\CannedMessagesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Cdrs\CdrsRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\ContactImports\ContactImportsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\ContactsRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\ContactSources\ContactSourcesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\ConversationsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\EmailTemplates\EmailTemplatesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\ErrorCodes\ErrorCodesRequestBuilder;
@@ -102,10 +104,24 @@ class V1RequestBuilder extends BaseRequestBuilder
     }
     
     /**
+     * The contactImports property
+    */
+    public function contactImports(): ContactImportsRequestBuilder {
+        return new ContactImportsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
      * The contacts property
     */
     public function contacts(): ContactsRequestBuilder {
         return new ContactsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The contactSources property
+    */
+    public function contactSources(): ContactSourcesRequestBuilder {
+        return new ContactSourcesRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

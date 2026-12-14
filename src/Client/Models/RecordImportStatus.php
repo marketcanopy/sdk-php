@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
-class LeadImportPreview implements AdditionalDataHolder, Parsable 
+class RecordImportStatus implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -67,11 +67,6 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var array<LeadImportPreviewError>|null $previewErrors The previewErrors property
-    */
-    private ?array $previewErrors = null;
-    
-    /**
      * @var float|null $previewInvalidRows The previewInvalidRows property
     */
     private ?float $previewInvalidRows = null;
@@ -102,9 +97,14 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     private ?DateTime $startedAt = null;
     
     /**
-     * @var LeadImportPreview_status|null $status The status property
+     * @var RecordImportStatus_status|null $status The status property
     */
-    private ?LeadImportPreview_status $status = null;
+    private ?RecordImportStatus_status $status = null;
+    
+    /**
+     * @var RecordImportStatus_target|null $target The target property
+    */
+    private ?RecordImportStatus_target $target = null;
     
     /**
      * @var float|null $totalRows The totalRows property
@@ -112,12 +112,27 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     private ?float $totalRows = null;
     
     /**
+     * @var DateTime|null $undoneAt The undoneAt property
+    */
+    private ?DateTime $undoneAt = null;
+    
+    /**
+     * @var float|null $undoneRows The undoneRows property
+    */
+    private ?float $undoneRows = null;
+    
+    /**
      * @var DateTime|null $updatedAt The updatedAt property
     */
     private ?DateTime $updatedAt = null;
     
     /**
-     * Instantiates a new LeadImportPreview and sets the default values.
+     * @var float|null $updatedRows Rows that matched and updated a record
+    */
+    private ?float $updatedRows = null;
+    
+    /**
+     * Instantiates a new RecordImportStatus and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -126,10 +141,10 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return LeadImportPreview
+     * @return RecordImportStatus
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): LeadImportPreview {
-        return new LeadImportPreview();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): RecordImportStatus {
+        return new RecordImportStatus();
     }
 
     /**
@@ -204,16 +219,19 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
                 $this->setHeaders($val);
             },
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'previewErrors' => fn(ParseNode $n) => $o->setPreviewErrors($n->getCollectionOfObjectValues([LeadImportPreviewError::class, 'createFromDiscriminatorValue'])),
             'previewInvalidRows' => fn(ParseNode $n) => $o->setPreviewInvalidRows($n->getFloatValue()),
             'previewValidRows' => fn(ParseNode $n) => $o->setPreviewValidRows($n->getFloatValue()),
             'processedRows' => fn(ParseNode $n) => $o->setProcessedRows($n->getFloatValue()),
             'queuedAt' => fn(ParseNode $n) => $o->setQueuedAt($n->getDateTimeValue()),
             'skippedRows' => fn(ParseNode $n) => $o->setSkippedRows($n->getFloatValue()),
             'startedAt' => fn(ParseNode $n) => $o->setStartedAt($n->getDateTimeValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(LeadImportPreview_status::class)),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(RecordImportStatus_status::class)),
+            'target' => fn(ParseNode $n) => $o->setTarget($n->getEnumValue(RecordImportStatus_target::class)),
             'totalRows' => fn(ParseNode $n) => $o->setTotalRows($n->getFloatValue()),
+            'undoneAt' => fn(ParseNode $n) => $o->setUndoneAt($n->getDateTimeValue()),
+            'undoneRows' => fn(ParseNode $n) => $o->setUndoneRows($n->getFloatValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
+            'updatedRows' => fn(ParseNode $n) => $o->setUpdatedRows($n->getFloatValue()),
         ];
     }
 
@@ -255,14 +273,6 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
-    }
-
-    /**
-     * Gets the previewErrors property value. The previewErrors property
-     * @return array<LeadImportPreviewError>|null
-    */
-    public function getPreviewErrors(): ?array {
-        return $this->previewErrors;
     }
 
     /**
@@ -315,10 +325,18 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the status property value. The status property
-     * @return LeadImportPreview_status|null
+     * @return RecordImportStatus_status|null
     */
-    public function getStatus(): ?LeadImportPreview_status {
+    public function getStatus(): ?RecordImportStatus_status {
         return $this->status;
+    }
+
+    /**
+     * Gets the target property value. The target property
+     * @return RecordImportStatus_target|null
+    */
+    public function getTarget(): ?RecordImportStatus_target {
+        return $this->target;
     }
 
     /**
@@ -330,11 +348,35 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the undoneAt property value. The undoneAt property
+     * @return DateTime|null
+    */
+    public function getUndoneAt(): ?DateTime {
+        return $this->undoneAt;
+    }
+
+    /**
+     * Gets the undoneRows property value. The undoneRows property
+     * @return float|null
+    */
+    public function getUndoneRows(): ?float {
+        return $this->undoneRows;
+    }
+
+    /**
      * Gets the updatedAt property value. The updatedAt property
      * @return DateTime|null
     */
     public function getUpdatedAt(): ?DateTime {
         return $this->updatedAt;
+    }
+
+    /**
+     * Gets the updatedRows property value. Rows that matched and updated a record
+     * @return float|null
+    */
+    public function getUpdatedRows(): ?float {
+        return $this->updatedRows;
     }
 
     /**
@@ -352,7 +394,6 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('finishedAt', $this->getFinishedAt());
         $writer->writeCollectionOfPrimitiveValues('headers', $this->getHeaders());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeCollectionOfObjectValues('previewErrors', $this->getPreviewErrors());
         $writer->writeFloatValue('previewInvalidRows', $this->getPreviewInvalidRows());
         $writer->writeFloatValue('previewValidRows', $this->getPreviewValidRows());
         $writer->writeFloatValue('processedRows', $this->getProcessedRows());
@@ -360,8 +401,12 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('skippedRows', $this->getSkippedRows());
         $writer->writeDateTimeValue('startedAt', $this->getStartedAt());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeEnumValue('target', $this->getTarget());
         $writer->writeFloatValue('totalRows', $this->getTotalRows());
+        $writer->writeDateTimeValue('undoneAt', $this->getUndoneAt());
+        $writer->writeFloatValue('undoneRows', $this->getUndoneRows());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeFloatValue('updatedRows', $this->getUpdatedRows());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -454,14 +499,6 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the previewErrors property value. The previewErrors property
-     * @param array<LeadImportPreviewError>|null $value Value to set for the previewErrors property.
-    */
-    public function setPreviewErrors(?array $value): void {
-        $this->previewErrors = $value;
-    }
-
-    /**
      * Sets the previewInvalidRows property value. The previewInvalidRows property
      * @param float|null $value Value to set for the previewInvalidRows property.
     */
@@ -511,10 +548,18 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the status property value. The status property
-     * @param LeadImportPreview_status|null $value Value to set for the status property.
+     * @param RecordImportStatus_status|null $value Value to set for the status property.
     */
-    public function setStatus(?LeadImportPreview_status $value): void {
+    public function setStatus(?RecordImportStatus_status $value): void {
         $this->status = $value;
+    }
+
+    /**
+     * Sets the target property value. The target property
+     * @param RecordImportStatus_target|null $value Value to set for the target property.
+    */
+    public function setTarget(?RecordImportStatus_target $value): void {
+        $this->target = $value;
     }
 
     /**
@@ -526,11 +571,35 @@ class LeadImportPreview implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the undoneAt property value. The undoneAt property
+     * @param DateTime|null $value Value to set for the undoneAt property.
+    */
+    public function setUndoneAt(?DateTime $value): void {
+        $this->undoneAt = $value;
+    }
+
+    /**
+     * Sets the undoneRows property value. The undoneRows property
+     * @param float|null $value Value to set for the undoneRows property.
+    */
+    public function setUndoneRows(?float $value): void {
+        $this->undoneRows = $value;
+    }
+
+    /**
      * Sets the updatedAt property value. The updatedAt property
      * @param DateTime|null $value Value to set for the updatedAt property.
     */
     public function setUpdatedAt(?DateTime $value): void {
         $this->updatedAt = $value;
+    }
+
+    /**
+     * Sets the updatedRows property value. Rows that matched and updated a record
+     * @param float|null $value Value to set for the updatedRows property.
+    */
+    public function setUpdatedRows(?float $value): void {
+        $this->updatedRows = $value;
     }
 
 }

@@ -12,6 +12,7 @@ use MarketCanopy\Sdk\Client\V1\Contacts\Item\Block\BlockRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\Item\Conversations\ConversationsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\Item\Emails\EmailsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\Item\Merge\MergeRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Contacts\Item\Timeline\TimelineRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Contacts\Item\Unblock\UnblockRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -56,6 +57,13 @@ class ContactsItemRequestBuilder extends BaseRequestBuilder
     */
     public function merge(): MergeRequestBuilder {
         return new MergeRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The timeline property
+    */
+    public function timeline(): TimelineRequestBuilder {
+        return new TimelineRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

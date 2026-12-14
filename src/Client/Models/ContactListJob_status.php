@@ -4,11 +4,9 @@ namespace MarketCanopy\Sdk\Client\Models;
 
 use Microsoft\Kiota\Abstractions\Enum;
 
-class LeadImportStatus_status extends Enum {
-    public const PREVIEWED = "previewed";
+class ContactListJob_status extends Enum {
     public const QUEUED = "queued";
     public const RUNNING = "running";
     public const COMPLETED = "completed";
-    public const COMPLETED_WITH_ERRORS = "completed-with-errors";
     public const FAILED = "failed";
 }

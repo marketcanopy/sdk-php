@@ -5,7 +5,7 @@ namespace MarketCanopy\Sdk\Client\V1\LeadImports\Item\Enqueue;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
-use MarketCanopy\Sdk\Client\Models\LeadImportStatus;
+use MarketCanopy\Sdk\Client\Models\RecordImportStatus;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -33,7 +33,7 @@ class EnqueueRequestBuilder extends BaseRequestBuilder
     /**
      * Requires the API key permission `leads.create`.
      * @param EnqueueRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<LeadImportStatus|null>
+     * @return Promise<RecordImportStatus|null>
      * @throws Exception
     */
     public function post(?EnqueueRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -43,7 +43,7 @@ class EnqueueRequestBuilder extends BaseRequestBuilder
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [LeadImportStatus::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [RecordImportStatus::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

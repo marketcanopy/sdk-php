@@ -55,6 +55,11 @@ class CreateTenDlcBrand implements AdditionalDataHolder, Parsable
     private ?TenDlcPaymentInput $payment = null;
     
     /**
+     * @var string|null $phone The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+    */
+    private ?string $phone = null;
+    
+    /**
      * @var string|null $state The state property
     */
     private ?string $state = null;
@@ -153,6 +158,7 @@ class CreateTenDlcBrand implements AdditionalDataHolder, Parsable
             'mock' => fn(ParseNode $n) => $o->setMock($n->getBooleanValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([TenDlcPaymentInput::class, 'createFromDiscriminatorValue'])),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'state' => fn(ParseNode $n) => $o->setState($n->getStringValue()),
             'stockExchange' => fn(ParseNode $n) => $o->setStockExchange($n->getStringValue()),
             'stockSymbol' => fn(ParseNode $n) => $o->setStockSymbol($n->getStringValue()),
@@ -201,6 +207,14 @@ class CreateTenDlcBrand implements AdditionalDataHolder, Parsable
     */
     public function getPayment(): ?TenDlcPaymentInput {
         return $this->payment;
+    }
+
+    /**
+     * Gets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+     * @return string|null
+    */
+    public function getPhone(): ?string {
+        return $this->phone;
     }
 
     /**
@@ -272,6 +286,7 @@ class CreateTenDlcBrand implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('mock', $this->getMock());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeObjectValue('payment', $this->getPayment());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeStringValue('state', $this->getState());
         $writer->writeStringValue('stockExchange', $this->getStockExchange());
         $writer->writeStringValue('stockSymbol', $this->getStockSymbol());
@@ -352,6 +367,14 @@ class CreateTenDlcBrand implements AdditionalDataHolder, Parsable
     */
     public function setPayment(?TenDlcPaymentInput $value): void {
         $this->payment = $value;
+    }
+
+    /**
+     * Sets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+     * @param string|null $value Value to set for the phone property.
+    */
+    public function setPhone(?string $value): void {
+        $this->phone = $value;
     }
 
     /**

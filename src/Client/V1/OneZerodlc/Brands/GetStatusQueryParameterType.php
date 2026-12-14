@@ -7,6 +7,7 @@ use Microsoft\Kiota\Abstractions\Enum;
 class GetStatusQueryParameterType extends Enum {
     public const DRAFT = "draft";
     public const PENDING = "pending";
+    public const REGISTRY = "registry";
     public const CHANGES = "changes";
     public const FAILED = "failed";
     public const REGISTERED = "registered";

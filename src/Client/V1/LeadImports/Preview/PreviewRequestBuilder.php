@@ -5,8 +5,8 @@ namespace MarketCanopy\Sdk\Client\V1\LeadImports\Preview;
 use Exception;
 use Http\Promise\Promise;
 use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
-use MarketCanopy\Sdk\Client\Models\LeadImportPreview;
 use MarketCanopy\Sdk\Client\Models\PreviewLeadImport;
+use MarketCanopy\Sdk\Client\Models\RecordImportPreview;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
@@ -35,7 +35,7 @@ class PreviewRequestBuilder extends BaseRequestBuilder
      * Requires the API key permission `leads.create`.
      * @param PreviewLeadImport $body The request body
      * @param PreviewRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<LeadImportPreview|null>
+     * @return Promise<RecordImportPreview|null>
      * @throws Exception
     */
     public function post(PreviewLeadImport $body, ?PreviewRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -45,7 +45,7 @@ class PreviewRequestBuilder extends BaseRequestBuilder
                 '403' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
                 '422' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [LeadImportPreview::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [RecordImportPreview::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

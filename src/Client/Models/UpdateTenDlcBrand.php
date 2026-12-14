@@ -40,6 +40,11 @@ class UpdateTenDlcBrand implements AdditionalDataHolder, Parsable
     private ?string $legalName = null;
     
     /**
+     * @var string|null $phone The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+    */
+    private ?string $phone = null;
+    
+    /**
      * @var string|null $state The state property
     */
     private ?string $state = null;
@@ -134,6 +139,7 @@ class UpdateTenDlcBrand implements AdditionalDataHolder, Parsable
             'ein' => fn(ParseNode $n) => $o->setEin($n->getStringValue()),
             'legalForm' => fn(ParseNode $n) => $o->setLegalForm($n->getEnumValue(UpdateTenDlcBrand_legalForm::class)),
             'legalName' => fn(ParseNode $n) => $o->setLegalName($n->getStringValue()),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
             'state' => fn(ParseNode $n) => $o->setState($n->getStringValue()),
             'stockExchange' => fn(ParseNode $n) => $o->setStockExchange($n->getStringValue()),
             'stockSymbol' => fn(ParseNode $n) => $o->setStockSymbol($n->getStringValue()),
@@ -158,6 +164,14 @@ class UpdateTenDlcBrand implements AdditionalDataHolder, Parsable
     */
     public function getLegalName(): ?string {
         return $this->legalName;
+    }
+
+    /**
+     * Gets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+     * @return string|null
+    */
+    public function getPhone(): ?string {
+        return $this->phone;
     }
 
     /**
@@ -226,6 +240,7 @@ class UpdateTenDlcBrand implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('ein', $this->getEin());
         $writer->writeEnumValue('legalForm', $this->getLegalForm());
         $writer->writeStringValue('legalName', $this->getLegalName());
+        $writer->writeStringValue('phone', $this->getPhone());
         $writer->writeStringValue('state', $this->getState());
         $writer->writeStringValue('stockExchange', $this->getStockExchange());
         $writer->writeStringValue('stockSymbol', $this->getStockSymbol());
@@ -282,6 +297,14 @@ class UpdateTenDlcBrand implements AdditionalDataHolder, Parsable
     */
     public function setLegalName(?string $value): void {
         $this->legalName = $value;
+    }
+
+    /**
+     * Sets the phone property value. The brand's support phone, filed with the registry. Defaults to the creator's profile phone.
+     * @param string|null $value Value to set for the phone property.
+    */
+    public function setPhone(?string $value): void {
+        $this->phone = $value;
     }
 
     /**

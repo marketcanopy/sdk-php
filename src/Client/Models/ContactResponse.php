@@ -86,6 +86,16 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
+     * @var DateTime|null $lastContactedAt Last inbound or outbound interaction (ADR 0693)
+    */
+    private ?DateTime $lastContactedAt = null;
+    
+    /**
+     * @var DateTime|null $lastInboundAt Last interaction the contact started (ADR 0693)
+    */
+    private ?DateTime $lastInboundAt = null;
+    
+    /**
      * @var string|null $lastName The lastName property
     */
     private ?string $lastName = null;
@@ -116,6 +126,11 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var string|null $ownerUserId Owner (ADR 0694 decision 1); absent when the contact has no owner or its owner is no longer a member
+    */
+    private ?string $ownerUserId = null;
+    
+    /**
      * @var string|null $primaryEmail The primaryEmail property
     */
     private ?string $primaryEmail = null;
@@ -124,6 +139,11 @@ class ContactResponse implements AdditionalDataHolder, Parsable
      * @var string|null $primaryPhoneE164 The primaryPhoneE164 property
     */
     private ?string $primaryPhoneE164 = null;
+    
+    /**
+     * @var array<ContactTagResponse>|null $tags The contact tags, sorted by name; set on the list only
+    */
+    private ?array $tags = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -263,14 +283,18 @@ class ContactResponse implements AdditionalDataHolder, Parsable
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'firstSeenAt' => fn(ParseNode $n) => $o->setFirstSeenAt($n->getDateTimeValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'lastContactedAt' => fn(ParseNode $n) => $o->setLastContactedAt($n->getDateTimeValue()),
+            'lastInboundAt' => fn(ParseNode $n) => $o->setLastInboundAt($n->getDateTimeValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
             'lastSeenAt' => fn(ParseNode $n) => $o->setLastSeenAt($n->getDateTimeValue()),
             'links' => fn(ParseNode $n) => $o->setLinks($n->getObjectValue([ContactLinksResponse::class, 'createFromDiscriminatorValue'])),
             'mergedIntoId' => fn(ParseNode $n) => $o->setMergedIntoId($n->getStringValue()),
             'middleName' => fn(ParseNode $n) => $o->setMiddleName($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'ownerUserId' => fn(ParseNode $n) => $o->setOwnerUserId($n->getStringValue()),
             'primaryEmail' => fn(ParseNode $n) => $o->setPrimaryEmail($n->getStringValue()),
             'primaryPhoneE164' => fn(ParseNode $n) => $o->setPrimaryPhoneE164($n->getStringValue()),
+            'tags' => fn(ParseNode $n) => $o->setTags($n->getCollectionOfObjectValues([ContactTagResponse::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -297,6 +321,22 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the lastContactedAt property value. Last inbound or outbound interaction (ADR 0693)
+     * @return DateTime|null
+    */
+    public function getLastContactedAt(): ?DateTime {
+        return $this->lastContactedAt;
+    }
+
+    /**
+     * Gets the lastInboundAt property value. Last interaction the contact started (ADR 0693)
+     * @return DateTime|null
+    */
+    public function getLastInboundAt(): ?DateTime {
+        return $this->lastInboundAt;
     }
 
     /**
@@ -348,6 +388,14 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the ownerUserId property value. Owner (ADR 0694 decision 1); absent when the contact has no owner or its owner is no longer a member
+     * @return string|null
+    */
+    public function getOwnerUserId(): ?string {
+        return $this->ownerUserId;
+    }
+
+    /**
      * Gets the primaryEmail property value. The primaryEmail property
      * @return string|null
     */
@@ -361,6 +409,14 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     */
     public function getPrimaryPhoneE164(): ?string {
         return $this->primaryPhoneE164;
+    }
+
+    /**
+     * Gets the tags property value. The contact tags, sorted by name; set on the list only
+     * @return array<ContactTagResponse>|null
+    */
+    public function getTags(): ?array {
+        return $this->tags;
     }
 
     /**
@@ -390,14 +446,18 @@ class ContactResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeDateTimeValue('firstSeenAt', $this->getFirstSeenAt());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeDateTimeValue('lastContactedAt', $this->getLastContactedAt());
+        $writer->writeDateTimeValue('lastInboundAt', $this->getLastInboundAt());
         $writer->writeStringValue('lastName', $this->getLastName());
         $writer->writeDateTimeValue('lastSeenAt', $this->getLastSeenAt());
         $writer->writeObjectValue('links', $this->getLinks());
         $writer->writeStringValue('mergedIntoId', $this->getMergedIntoId());
         $writer->writeStringValue('middleName', $this->getMiddleName());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeStringValue('ownerUserId', $this->getOwnerUserId());
         $writer->writeStringValue('primaryEmail', $this->getPrimaryEmail());
         $writer->writeStringValue('primaryPhoneE164', $this->getPrimaryPhoneE164());
+        $writer->writeCollectionOfObjectValues('tags', $this->getTags());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -523,6 +583,22 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the lastContactedAt property value. Last inbound or outbound interaction (ADR 0693)
+     * @param DateTime|null $value Value to set for the lastContactedAt property.
+    */
+    public function setLastContactedAt(?DateTime $value): void {
+        $this->lastContactedAt = $value;
+    }
+
+    /**
+     * Sets the lastInboundAt property value. Last interaction the contact started (ADR 0693)
+     * @param DateTime|null $value Value to set for the lastInboundAt property.
+    */
+    public function setLastInboundAt(?DateTime $value): void {
+        $this->lastInboundAt = $value;
+    }
+
+    /**
      * Sets the lastName property value. The lastName property
      * @param string|null $value Value to set for the lastName property.
     */
@@ -571,6 +647,14 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the ownerUserId property value. Owner (ADR 0694 decision 1); absent when the contact has no owner or its owner is no longer a member
+     * @param string|null $value Value to set for the ownerUserId property.
+    */
+    public function setOwnerUserId(?string $value): void {
+        $this->ownerUserId = $value;
+    }
+
+    /**
      * Sets the primaryEmail property value. The primaryEmail property
      * @param string|null $value Value to set for the primaryEmail property.
     */
@@ -584,6 +668,14 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     */
     public function setPrimaryPhoneE164(?string $value): void {
         $this->primaryPhoneE164 = $value;
+    }
+
+    /**
+     * Sets the tags property value. The contact tags, sorted by name; set on the list only
+     * @param array<ContactTagResponse>|null $value Value to set for the tags property.
+    */
+    public function setTags(?array $value): void {
+        $this->tags = $value;
     }
 
     /**

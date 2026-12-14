@@ -295,4 +295,5 @@ class AdminAuditEvent_action extends Enum {
     public const SITE_HOSTING_HOSTNAMES_RELEASED = "site.hosting.hostnames_released";
     public const SITE_HOSTING_CONTENT_DELETED = "site.hosting.content_deleted";
     public const SITE_HOSTING_CHANGED = "site.hosting.changed";
+    public const CONTACT_EXPORTED = "contact.exported";
 }

@@ -100,6 +100,16 @@ class TenDlcBrand implements AdditionalDataHolder, Parsable
     private ?TenDlcBrand_payment $payment = null;
     
     /**
+     * @var string|null $phone The phone property
+    */
+    private ?string $phone = null;
+    
+    /**
+     * @var TenDlcBrand_registration|null $registration Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+    */
+    private ?TenDlcBrand_registration $registration = null;
+    
+    /**
      * @var TenDlcBrand_rejection|null $rejection The rejection property
     */
     private ?TenDlcBrand_rejection $rejection = null;
@@ -276,6 +286,8 @@ class TenDlcBrand implements AdditionalDataHolder, Parsable
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'organizationName' => fn(ParseNode $n) => $o->setOrganizationName($n->getStringValue()),
             'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([TenDlcBrand_payment::class, 'createFromDiscriminatorValue'])),
+            'phone' => fn(ParseNode $n) => $o->setPhone($n->getStringValue()),
+            'registration' => fn(ParseNode $n) => $o->setRegistration($n->getObjectValue([TenDlcBrand_registration::class, 'createFromDiscriminatorValue'])),
             'rejection' => fn(ParseNode $n) => $o->setRejection($n->getObjectValue([TenDlcBrand_rejection::class, 'createFromDiscriminatorValue'])),
             'state' => fn(ParseNode $n) => $o->setState($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(TenDlcBrand_status::class)),
@@ -362,6 +374,22 @@ class TenDlcBrand implements AdditionalDataHolder, Parsable
     */
     public function getPayment(): ?TenDlcBrand_payment {
         return $this->payment;
+    }
+
+    /**
+     * Gets the phone property value. The phone property
+     * @return string|null
+    */
+    public function getPhone(): ?string {
+        return $this->phone;
+    }
+
+    /**
+     * Gets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+     * @return TenDlcBrand_registration|null
+    */
+    public function getRegistration(): ?TenDlcBrand_registration {
+        return $this->registration;
     }
 
     /**
@@ -490,6 +518,8 @@ class TenDlcBrand implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeStringValue('organizationName', $this->getOrganizationName());
         $writer->writeObjectValue('payment', $this->getPayment());
+        $writer->writeStringValue('phone', $this->getPhone());
+        $writer->writeObjectValue('registration', $this->getRegistration());
         $writer->writeObjectValue('rejection', $this->getRejection());
         $writer->writeStringValue('state', $this->getState());
         $writer->writeEnumValue('status', $this->getStatus());
@@ -648,6 +678,22 @@ class TenDlcBrand implements AdditionalDataHolder, Parsable
     */
     public function setPayment(?TenDlcBrand_payment $value): void {
         $this->payment = $value;
+    }
+
+    /**
+     * Sets the phone property value. The phone property
+     * @param string|null $value Value to set for the phone property.
+    */
+    public function setPhone(?string $value): void {
+        $this->phone = $value;
+    }
+
+    /**
+     * Sets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+     * @param TenDlcBrand_registration|null $value Value to set for the registration property.
+    */
+    public function setRegistration(?TenDlcBrand_registration $value): void {
+        $this->registration = $value;
     }
 
     /**

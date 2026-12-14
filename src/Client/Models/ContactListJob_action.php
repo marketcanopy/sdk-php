@@ -1,0 +1,12 @@
+<?php
+
+namespace MarketCanopy\Sdk\Client\Models;
+
+use Microsoft\Kiota\Abstractions\Enum;
+
+class ContactListJob_action extends Enum {
+    public const ADD_TAGS = "add_tags";
+    public const REMOVE_TAGS = "remove_tags";
+    public const ASSIGN_OWNER = "assign_owner";
+    public const DELETE = "delete";
+}

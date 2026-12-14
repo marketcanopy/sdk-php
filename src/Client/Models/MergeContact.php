@@ -15,6 +15,11 @@ class MergeContact implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var array<MergeContact_keepFromMergee>|null $keepFromMergee Fields whose value comes from the mergee instead of the base (ADR 0694 decision 2's side-by-side merge). Other fields keep the base's value and fill its blanks from the mergee.
+    */
+    private ?array $keepFromMergee = null;
+    
+    /**
      * @var string|null $mergeeId Contact to merge into the base (tombstoned afterwards)
     */
     private ?string $mergeeId = null;
@@ -55,9 +60,18 @@ class MergeContact implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'keepFromMergee' => fn(ParseNode $n) => $o->setKeepFromMergee($n->getCollectionOfEnumValues(MergeContact_keepFromMergee::class)),
             'mergeeId' => fn(ParseNode $n) => $o->setMergeeId($n->getStringValue()),
             'overwrite' => fn(ParseNode $n) => $o->setOverwrite($n->getObjectValue([MergeContactOverwrite::class, 'createFromDiscriminatorValue'])),
         ];
+    }
+
+    /**
+     * Gets the keepFromMergee property value. Fields whose value comes from the mergee instead of the base (ADR 0694 decision 2's side-by-side merge). Other fields keep the base's value and fill its blanks from the mergee.
+     * @return array<MergeContact_keepFromMergee>|null
+    */
+    public function getKeepFromMergee(): ?array {
+        return $this->keepFromMergee;
     }
 
     /**
@@ -81,6 +95,7 @@ class MergeContact implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeCollectionOfEnumValues('keepFromMergee', $this->getKeepFromMergee());
         $writer->writeStringValue('mergeeId', $this->getMergeeId());
         $writer->writeObjectValue('overwrite', $this->getOverwrite());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -92,6 +107,14 @@ class MergeContact implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the keepFromMergee property value. Fields whose value comes from the mergee instead of the base (ADR 0694 decision 2's side-by-side merge). Other fields keep the base's value and fill its blanks from the mergee.
+     * @param array<MergeContact_keepFromMergee>|null $value Value to set for the keepFromMergee property.
+    */
+    public function setKeepFromMergee(?array $value): void {
+        $this->keepFromMergee = $value;
     }
 
     /**

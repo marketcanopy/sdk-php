@@ -33,15 +33,17 @@ class ContactsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param string|null $dateFrom Filter by created date (inclusive start)
      * @param string|null $dateTo Filter by created date (inclusive end)
      * @param string|null $faxPhone Exact E.164 match against the contact fax number (ADR 0406 decision 11).
+     * @param string|null $filterId Saved contact view to apply (ADR 0694 decision 3): a saved view id of refType `contact`
      * @param float|null $limit Items per page
+     * @param string|null $ownerUserId Owner filter (ADR 0694 decision 1): a member id, `me` for the caller, or `none` for contacts with no owner
      * @param float|null $page Page number (1-indexed)
      * @param string|null $search Search query
      * @param string|null $sortBy Sort field
      * @param GetSortOrderQueryParameterType|null $sortOrder Sort order
      * @return ContactsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $contactPhone = null, ?string $createdBy = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $faxPhone = null, ?float $limit = null, ?float $page = null, ?string $search = null, ?string $sortBy = null, ?GetSortOrderQueryParameterType $sortOrder = null): ContactsRequestBuilderGetQueryParameters {
-        return new ContactsRequestBuilderGetQueryParameters($contactPhone, $createdBy, $dateFrom, $dateTo, $faxPhone, $limit, $page, $search, $sortBy, $sortOrder);
+    public static function createQueryParameters(?string $contactPhone = null, ?string $createdBy = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $faxPhone = null, ?string $filterId = null, ?float $limit = null, ?string $ownerUserId = null, ?float $page = null, ?string $search = null, ?string $sortBy = null, ?GetSortOrderQueryParameterType $sortOrder = null): ContactsRequestBuilderGetQueryParameters {
+        return new ContactsRequestBuilderGetQueryParameters($contactPhone, $createdBy, $dateFrom, $dateTo, $faxPhone, $filterId, $limit, $ownerUserId, $page, $search, $sortBy, $sortOrder);
     }
 
 }

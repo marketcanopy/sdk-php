@@ -161,6 +161,11 @@ class TenDlcCampaign implements AdditionalDataHolder, Parsable
     private ?string $privacyPolicyUrl = null;
     
     /**
+     * @var TenDlcCampaign_registration|null $registration Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+    */
+    private ?TenDlcCampaign_registration $registration = null;
+    
+    /**
      * @var TenDlcCampaign_rejection|null $rejection The rejection property
     */
     private ?TenDlcCampaign_rejection $rejection = null;
@@ -348,6 +353,7 @@ class TenDlcCampaign implements AdditionalDataHolder, Parsable
             'organizationName' => fn(ParseNode $n) => $o->setOrganizationName($n->getStringValue()),
             'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([TenDlcCampaign_payment::class, 'createFromDiscriminatorValue'])),
             'privacyPolicyUrl' => fn(ParseNode $n) => $o->setPrivacyPolicyUrl($n->getStringValue()),
+            'registration' => fn(ParseNode $n) => $o->setRegistration($n->getObjectValue([TenDlcCampaign_registration::class, 'createFromDiscriminatorValue'])),
             'rejection' => fn(ParseNode $n) => $o->setRejection($n->getObjectValue([TenDlcCampaign_rejection::class, 'createFromDiscriminatorValue'])),
             'sampleMessages' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
@@ -511,6 +517,14 @@ class TenDlcCampaign implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+     * @return TenDlcCampaign_registration|null
+    */
+    public function getRegistration(): ?TenDlcCampaign_registration {
+        return $this->registration;
+    }
+
+    /**
      * Gets the rejection property value. The rejection property
      * @return TenDlcCampaign_rejection|null
     */
@@ -608,6 +622,7 @@ class TenDlcCampaign implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('organizationName', $this->getOrganizationName());
         $writer->writeObjectValue('payment', $this->getPayment());
         $writer->writeStringValue('privacyPolicyUrl', $this->getPrivacyPolicyUrl());
+        $writer->writeObjectValue('registration', $this->getRegistration());
         $writer->writeObjectValue('rejection', $this->getRejection());
         $writer->writeCollectionOfPrimitiveValues('sampleMessages', $this->getSampleMessages());
         $writer->writeEnumValue('status', $this->getStatus());
@@ -857,6 +872,14 @@ class TenDlcCampaign implements AdditionalDataHolder, Parsable
     */
     public function setPrivacyPolicyUrl(?string $value): void {
         $this->privacyPolicyUrl = $value;
+    }
+
+    /**
+     * Sets the registration property value. Where the record stands with the messaging provider (ADR 0695). Reviewers only: absent for customers.
+     * @param TenDlcCampaign_registration|null $value Value to set for the registration property.
+    */
+    public function setRegistration(?TenDlcCampaign_registration $value): void {
+        $this->registration = $value;
     }
 
     /**

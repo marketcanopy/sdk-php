@@ -55,6 +55,11 @@ class CreateContact implements AdditionalDataHolder, Parsable
     private ?string $middleName = null;
     
     /**
+     * @var string|null $ownerUserId Owner: an active member of the organization (ADR 0694 decision 1). Defaults to the member creating the contact.
+    */
+    private ?string $ownerUserId = null;
+    
+    /**
      * @var string|null $primaryEmail The primaryEmail property
     */
     private ?string $primaryEmail = null;
@@ -143,6 +148,7 @@ class CreateContact implements AdditionalDataHolder, Parsable
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
             'middleName' => fn(ParseNode $n) => $o->setMiddleName($n->getStringValue()),
+            'ownerUserId' => fn(ParseNode $n) => $o->setOwnerUserId($n->getStringValue()),
             'primaryEmail' => fn(ParseNode $n) => $o->setPrimaryEmail($n->getStringValue()),
             'primaryPhoneE164' => fn(ParseNode $n) => $o->setPrimaryPhoneE164($n->getStringValue()),
         ];
@@ -170,6 +176,14 @@ class CreateContact implements AdditionalDataHolder, Parsable
     */
     public function getMiddleName(): ?string {
         return $this->middleName;
+    }
+
+    /**
+     * Gets the ownerUserId property value. Owner: an active member of the organization (ADR 0694 decision 1). Defaults to the member creating the contact.
+     * @return string|null
+    */
+    public function getOwnerUserId(): ?string {
+        return $this->ownerUserId;
     }
 
     /**
@@ -201,6 +215,7 @@ class CreateContact implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeStringValue('lastName', $this->getLastName());
         $writer->writeStringValue('middleName', $this->getMiddleName());
+        $writer->writeStringValue('ownerUserId', $this->getOwnerUserId());
         $writer->writeStringValue('primaryEmail', $this->getPrimaryEmail());
         $writer->writeStringValue('primaryPhoneE164', $this->getPrimaryPhoneE164());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -276,6 +291,14 @@ class CreateContact implements AdditionalDataHolder, Parsable
     */
     public function setMiddleName(?string $value): void {
         $this->middleName = $value;
+    }
+
+    /**
+     * Sets the ownerUserId property value. Owner: an active member of the organization (ADR 0694 decision 1). Defaults to the member creating the contact.
+     * @param string|null $value Value to set for the ownerUserId property.
+    */
+    public function setOwnerUserId(?string $value): void {
+        $this->ownerUserId = $value;
     }
 
     /**

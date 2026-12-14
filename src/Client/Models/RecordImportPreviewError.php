@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class LeadImportPreviewError implements AdditionalDataHolder, Parsable 
+class RecordImportPreviewError implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,9 +15,9 @@ class LeadImportPreviewError implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var LeadImportPreviewError_category|null $category The category property
+     * @var RecordImportPreviewError_category|null $category The category property
     */
-    private ?LeadImportPreviewError_category $category = null;
+    private ?RecordImportPreviewError_category $category = null;
     
     /**
      * @var string|null $code The code property
@@ -50,7 +50,7 @@ class LeadImportPreviewError implements AdditionalDataHolder, Parsable
     private ?string $value = null;
     
     /**
-     * Instantiates a new LeadImportPreviewError and sets the default values.
+     * Instantiates a new RecordImportPreviewError and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -59,10 +59,10 @@ class LeadImportPreviewError implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return LeadImportPreviewError
+     * @return RecordImportPreviewError
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): LeadImportPreviewError {
-        return new LeadImportPreviewError();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): RecordImportPreviewError {
+        return new RecordImportPreviewError();
     }
 
     /**
@@ -75,9 +75,9 @@ class LeadImportPreviewError implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the category property value. The category property
-     * @return LeadImportPreviewError_category|null
+     * @return RecordImportPreviewError_category|null
     */
-    public function getCategory(): ?LeadImportPreviewError_category {
+    public function getCategory(): ?RecordImportPreviewError_category {
         return $this->category;
     }
 
@@ -104,7 +104,7 @@ class LeadImportPreviewError implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'category' => fn(ParseNode $n) => $o->setCategory($n->getEnumValue(LeadImportPreviewError_category::class)),
+            'category' => fn(ParseNode $n) => $o->setCategory($n->getEnumValue(RecordImportPreviewError_category::class)),
             'code' => fn(ParseNode $n) => $o->setCode($n->getStringValue()),
             'field' => fn(ParseNode $n) => $o->setField($n->getStringValue()),
             'message' => fn(ParseNode $n) => $o->setMessage($n->getStringValue()),
@@ -171,9 +171,9 @@ class LeadImportPreviewError implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the category property value. The category property
-     * @param LeadImportPreviewError_category|null $value Value to set for the category property.
+     * @param RecordImportPreviewError_category|null $value Value to set for the category property.
     */
-    public function setCategory(?LeadImportPreviewError_category $value): void {
+    public function setCategory(?RecordImportPreviewError_category $value): void {
         $this->category = $value;
     }
 
