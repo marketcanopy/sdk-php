@@ -36,6 +36,11 @@ class ContactImportOptions implements AdditionalDataHolder, Parsable
     private ?ContactImportOptions_source $source = null;
     
     /**
+     * @var ContactImportSubscribeOptions|null $subscribe Subscribe every row with an email to a subscription type, with consent you attest to. Needs email_preferences.patch.
+    */
+    private ?ContactImportSubscribeOptions $subscribe = null;
+    
+    /**
      * @var array<string>|null $tags Tag names added to every imported contact
     */
     private ?array $tags = null;
@@ -85,6 +90,7 @@ class ContactImportOptions implements AdditionalDataHolder, Parsable
             'matchOn' => fn(ParseNode $n) => $o->setMatchOn($n->getCollectionOfEnumValues(ContactImportOptions_matchOn::class)),
             'overwrite' => fn(ParseNode $n) => $o->setOverwrite($n->getCollectionOfEnumValues(ContactImportOptions_overwrite::class)),
             'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(ContactImportOptions_source::class)),
+            'subscribe' => fn(ParseNode $n) => $o->setSubscribe($n->getObjectValue([ContactImportSubscribeOptions::class, 'createFromDiscriminatorValue'])),
             'tags' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -121,6 +127,14 @@ class ContactImportOptions implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the subscribe property value. Subscribe every row with an email to a subscription type, with consent you attest to. Needs email_preferences.patch.
+     * @return ContactImportSubscribeOptions|null
+    */
+    public function getSubscribe(): ?ContactImportSubscribeOptions {
+        return $this->subscribe;
+    }
+
+    /**
      * Gets the tags property value. Tag names added to every imported contact
      * @return array<string>|null
     */
@@ -137,6 +151,7 @@ class ContactImportOptions implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfEnumValues('matchOn', $this->getMatchOn());
         $writer->writeCollectionOfEnumValues('overwrite', $this->getOverwrite());
         $writer->writeEnumValue('source', $this->getSource());
+        $writer->writeObjectValue('subscribe', $this->getSubscribe());
         $writer->writeCollectionOfPrimitiveValues('tags', $this->getTags());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -179,6 +194,14 @@ class ContactImportOptions implements AdditionalDataHolder, Parsable
     */
     public function setSource(?ContactImportOptions_source $value): void {
         $this->source = $value;
+    }
+
+    /**
+     * Sets the subscribe property value. Subscribe every row with an email to a subscription type, with consent you attest to. Needs email_preferences.patch.
+     * @param ContactImportSubscribeOptions|null $value Value to set for the subscribe property.
+    */
+    public function setSubscribe(?ContactImportSubscribeOptions $value): void {
+        $this->subscribe = $value;
     }
 
     /**

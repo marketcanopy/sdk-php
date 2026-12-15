@@ -11,4 +11,5 @@ class RunWorkflow_entityType extends Enum {
     public const POLICIES = "policies";
     public const ACTIVITIES = "activities";
     public const USERS = "users";
+    public const CONTACTS = "contacts";
 }

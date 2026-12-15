@@ -32,7 +32,7 @@ class BulkRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Adds tags, removes tags, assigns an owner or deletes the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed.
+     * Adds tags, removes tags, assigns an owner, deletes, sets an email subscription, or enrolls in a contact-triggered workflow (once per contact; needs `workflows.execute`) the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed. `set_email_subscription` also needs `email_preferences.patch`, and subscribing needs `consentSource` with `consentAttested: true`.
      * @param ContactBulkAction $body The request body
      * @param BulkRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<ContactListJobEnvelope|null>
@@ -49,7 +49,7 @@ class BulkRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Adds tags, removes tags, assigns an owner or deletes the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed.
+     * Adds tags, removes tags, assigns an owner, deletes, sets an email subscription, or enrolls in a contact-triggered workflow (once per contact; needs `workflows.execute`) the selected contacts: the ids given, or every contact the list shows for a saved view, search and owner filter. Up to 500 contacts run now; more run in the background, and `GET /contacts/jobs/{jobId}` reports progress. Deleting needs `contacts.delete`, the rest `contacts.update`; without it, only contacts you created are changed. `set_email_subscription` also needs `email_preferences.patch`, and subscribing needs `consentSource` with `consentAttested: true`.
      * @param ContactBulkAction $body The request body
      * @param BulkRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
