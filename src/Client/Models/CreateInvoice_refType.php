@@ -37,4 +37,5 @@ class CreateInvoice_refType extends Enum {
     public const DESIGN = "Design";
     public const SERVICE_NOTICE = "ServiceNotice";
     public const EMAIL_CAMPAIGN = "EmailCampaign";
+    public const EMAIL_SEQUENCE = "EmailSequence";
 }

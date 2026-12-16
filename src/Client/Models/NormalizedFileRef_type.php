@@ -37,4 +37,5 @@ class NormalizedFileRef_type extends Enum {
     public const DESIGN = "Design";
     public const SERVICE_NOTICE = "ServiceNotice";
     public const EMAIL_CAMPAIGN = "EmailCampaign";
+    public const EMAIL_SEQUENCE = "EmailSequence";
 }

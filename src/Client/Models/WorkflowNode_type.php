@@ -12,6 +12,7 @@ class WorkflowNode_type extends Enum {
     public const CONDITION_SWITCH = "condition_switch";
     public const ACTION_SEND_EMAIL = "action_send_email";
     public const ACTION_SEND_SMS = "action_send_sms";
+    public const ACTION_SEND_MARKETING_EMAIL = "action_send_marketing_email";
     public const ACTION_QUEUE_EMAIL_DRAFT = "action_queue_email_draft";
     public const ACTION_QUEUE_SMS_DRAFT = "action_queue_sms_draft";
     public const ACTION_SEND_QUOTE_EMAIL = "action_send_quote_email";

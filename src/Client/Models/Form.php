@@ -91,6 +91,11 @@ class Form implements AdditionalDataHolder, Parsable
     private ?Form_status $status = null;
     
     /**
+     * @var FormSubscribe|null $subscribe The subscribe property
+    */
+    private ?FormSubscribe $subscribe = null;
+    
+    /**
      * @var FormUiConfig|null $ui The ui property
     */
     private ?FormUiConfig $ui = null;
@@ -195,6 +200,7 @@ class Form implements AdditionalDataHolder, Parsable
             'scheduling' => fn(ParseNode $n) => $o->setScheduling($n->getObjectValue([FormScheduling::class, 'createFromDiscriminatorValue'])),
             'slug' => fn(ParseNode $n) => $o->setSlug($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(Form_status::class)),
+            'subscribe' => fn(ParseNode $n) => $o->setSubscribe($n->getObjectValue([FormSubscribe::class, 'createFromDiscriminatorValue'])),
             'ui' => fn(ParseNode $n) => $o->setUi($n->getObjectValue([FormUiConfig::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
         ];
@@ -273,6 +279,14 @@ class Form implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the subscribe property value. The subscribe property
+     * @return FormSubscribe|null
+    */
+    public function getSubscribe(): ?FormSubscribe {
+        return $this->subscribe;
+    }
+
+    /**
      * Gets the ui property value. The ui property
      * @return FormUiConfig|null
     */
@@ -308,6 +322,7 @@ class Form implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('scheduling', $this->getScheduling());
         $writer->writeStringValue('slug', $this->getSlug());
         $writer->writeEnumValue('status', $this->getStatus());
+        $writer->writeObjectValue('subscribe', $this->getSubscribe());
         $writer->writeObjectValue('ui', $this->getUi());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -439,6 +454,14 @@ class Form implements AdditionalDataHolder, Parsable
     */
     public function setStatus(?Form_status $value): void {
         $this->status = $value;
+    }
+
+    /**
+     * Sets the subscribe property value. The subscribe property
+     * @param FormSubscribe|null $value Value to set for the subscribe property.
+    */
+    public function setSubscribe(?FormSubscribe $value): void {
+        $this->subscribe = $value;
     }
 
     /**
