@@ -20,9 +20,19 @@ class UpdatePhoneNumber implements AdditionalDataHolder, Parsable
     private ?string $label = null;
     
     /**
+     * @var UpdatePhoneNumber_outboundCallers|null $outboundCallers Who may present this number as their outbound caller ID in "Call as", whatever its inbound routing (ADR 0702). Pass null to remove the setting; omit to leave it unchanged.
+    */
+    private ?UpdatePhoneNumber_outboundCallers $outboundCallers = null;
+    
+    /**
      * @var UpdatePhoneNumber_smsAgent|null $smsAgent The agent that answers inbound SMS to this number (ADR 0423). Pass null to remove it; omit to leave unchanged. Refused unless the number receives SMS and can send it.
     */
     private ?UpdatePhoneNumber_smsAgent $smsAgent = null;
+    
+    /**
+     * @var UpdatePhoneNumber_smsVisibility|null $smsVisibility When this number is a member's work number: who reads new text threads on it. `private` (the default when unset): the member and admins; `team`: everyone with the SMS inbox (ADR 0704).
+    */
+    private ?UpdatePhoneNumber_smsVisibility $smsVisibility = null;
     
     /**
      * @var UpdatePhoneNumber_voipDestination|null $voipDestination VoIP routing destination for inbound calls. Pass null to clear routing; omit to leave unchanged.
@@ -61,7 +71,9 @@ class UpdatePhoneNumber implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
+            'outboundCallers' => fn(ParseNode $n) => $o->setOutboundCallers($n->getObjectValue([UpdatePhoneNumber_outboundCallers::class, 'createFromDiscriminatorValue'])),
             'smsAgent' => fn(ParseNode $n) => $o->setSmsAgent($n->getObjectValue([UpdatePhoneNumber_smsAgent::class, 'createFromDiscriminatorValue'])),
+            'smsVisibility' => fn(ParseNode $n) => $o->setSmsVisibility($n->getEnumValue(UpdatePhoneNumber_smsVisibility::class)),
             'voipDestination' => fn(ParseNode $n) => $o->setVoipDestination($n->getObjectValue([UpdatePhoneNumber_voipDestination::class, 'createFromDiscriminatorValue'])),
         ];
     }
@@ -75,11 +87,27 @@ class UpdatePhoneNumber implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the outboundCallers property value. Who may present this number as their outbound caller ID in "Call as", whatever its inbound routing (ADR 0702). Pass null to remove the setting; omit to leave it unchanged.
+     * @return UpdatePhoneNumber_outboundCallers|null
+    */
+    public function getOutboundCallers(): ?UpdatePhoneNumber_outboundCallers {
+        return $this->outboundCallers;
+    }
+
+    /**
      * Gets the smsAgent property value. The agent that answers inbound SMS to this number (ADR 0423). Pass null to remove it; omit to leave unchanged. Refused unless the number receives SMS and can send it.
      * @return UpdatePhoneNumber_smsAgent|null
     */
     public function getSmsAgent(): ?UpdatePhoneNumber_smsAgent {
         return $this->smsAgent;
+    }
+
+    /**
+     * Gets the smsVisibility property value. When this number is a member's work number: who reads new text threads on it. `private` (the default when unset): the member and admins; `team`: everyone with the SMS inbox (ADR 0704).
+     * @return UpdatePhoneNumber_smsVisibility|null
+    */
+    public function getSmsVisibility(): ?UpdatePhoneNumber_smsVisibility {
+        return $this->smsVisibility;
     }
 
     /**
@@ -96,7 +124,9 @@ class UpdatePhoneNumber implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('label', $this->getLabel());
+        $writer->writeObjectValue('outboundCallers', $this->getOutboundCallers());
         $writer->writeObjectValue('smsAgent', $this->getSmsAgent());
+        $writer->writeEnumValue('smsVisibility', $this->getSmsVisibility());
         $writer->writeObjectValue('voipDestination', $this->getVoipDestination());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -118,11 +148,27 @@ class UpdatePhoneNumber implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the outboundCallers property value. Who may present this number as their outbound caller ID in "Call as", whatever its inbound routing (ADR 0702). Pass null to remove the setting; omit to leave it unchanged.
+     * @param UpdatePhoneNumber_outboundCallers|null $value Value to set for the outboundCallers property.
+    */
+    public function setOutboundCallers(?UpdatePhoneNumber_outboundCallers $value): void {
+        $this->outboundCallers = $value;
+    }
+
+    /**
      * Sets the smsAgent property value. The agent that answers inbound SMS to this number (ADR 0423). Pass null to remove it; omit to leave unchanged. Refused unless the number receives SMS and can send it.
      * @param UpdatePhoneNumber_smsAgent|null $value Value to set for the smsAgent property.
     */
     public function setSmsAgent(?UpdatePhoneNumber_smsAgent $value): void {
         $this->smsAgent = $value;
+    }
+
+    /**
+     * Sets the smsVisibility property value. When this number is a member's work number: who reads new text threads on it. `private` (the default when unset): the member and admins; `team`: everyone with the SMS inbox (ADR 0704).
+     * @param UpdatePhoneNumber_smsVisibility|null $value Value to set for the smsVisibility property.
+    */
+    public function setSmsVisibility(?UpdatePhoneNumber_smsVisibility $value): void {
+        $this->smsVisibility = $value;
     }
 
     /**

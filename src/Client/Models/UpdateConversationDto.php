@@ -51,6 +51,11 @@ class UpdateConversationDto implements AdditionalDataHolder, Parsable
     private ?UpdateConversationDto_type $type = null;
     
     /**
+     * @var UpdateConversationDto_visibility|null $visibility Who reads the thread: private (its assignee, and admins) or team (everyone with the channel)
+    */
+    private ?UpdateConversationDto_visibility $visibility = null;
+    
+    /**
      * Instantiates a new UpdateConversationDto and sets the default values.
     */
     public function __construct() {
@@ -111,6 +116,7 @@ class UpdateConversationDto implements AdditionalDataHolder, Parsable
             },
             'ticketStatus' => fn(ParseNode $n) => $o->setTicketStatus($n->getEnumValue(UpdateConversationDto_ticketStatus::class)),
             'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(UpdateConversationDto_type::class)),
+            'visibility' => fn(ParseNode $n) => $o->setVisibility($n->getEnumValue(UpdateConversationDto_visibility::class)),
         ];
     }
 
@@ -155,6 +161,14 @@ class UpdateConversationDto implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the visibility property value. Who reads the thread: private (its assignee, and admins) or team (everyone with the channel)
+     * @return UpdateConversationDto_visibility|null
+    */
+    public function getVisibility(): ?UpdateConversationDto_visibility {
+        return $this->visibility;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -166,6 +180,7 @@ class UpdateConversationDto implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfPrimitiveValues('tags', $this->getTags());
         $writer->writeEnumValue('ticketStatus', $this->getTicketStatus());
         $writer->writeEnumValue('type', $this->getType());
+        $writer->writeEnumValue('visibility', $this->getVisibility());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -231,6 +246,14 @@ class UpdateConversationDto implements AdditionalDataHolder, Parsable
     */
     public function setType(?UpdateConversationDto_type $value): void {
         $this->type = $value;
+    }
+
+    /**
+     * Sets the visibility property value. Who reads the thread: private (its assignee, and admins) or team (everyone with the channel)
+     * @param UpdateConversationDto_visibility|null $value Value to set for the visibility property.
+    */
+    public function setVisibility(?UpdateConversationDto_visibility $value): void {
+        $this->visibility = $value;
     }
 
 }

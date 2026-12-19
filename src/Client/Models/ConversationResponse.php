@@ -226,6 +226,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?string $updatedAt = null;
     
     /**
+     * @var ConversationResponse_visibility|null $visibility The visibility property
+    */
+    private ?ConversationResponse_visibility $visibility = null;
+    
+    /**
      * @var DateTime|null $visitorLastReadMessageAt createdAt of the newest message the visitor has read.
     */
     private ?DateTime $visitorLastReadMessageAt = null;
@@ -436,6 +441,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'ticketStatus' => fn(ParseNode $n) => $o->setTicketStatus($n->getEnumValue(ConversationResponse_ticketStatus::class)),
             'unreadCount' => fn(ParseNode $n) => $o->setUnreadCount($n->getFloatValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
+            'visibility' => fn(ParseNode $n) => $o->setVisibility($n->getEnumValue(ConversationResponse_visibility::class)),
             'visitorLastReadMessageAt' => fn(ParseNode $n) => $o->setVisitorLastReadMessageAt($n->getDateTimeValue()),
             'visitorLastSeenAt' => fn(ParseNode $n) => $o->setVisitorLastSeenAt($n->getDateTimeValue()),
         ];
@@ -650,6 +656,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the visibility property value. The visibility property
+     * @return ConversationResponse_visibility|null
+    */
+    public function getVisibility(): ?ConversationResponse_visibility {
+        return $this->visibility;
+    }
+
+    /**
      * Gets the visitorLastReadMessageAt property value. createdAt of the newest message the visitor has read.
      * @return DateTime|null
     */
@@ -712,6 +726,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeEnumValue('ticketStatus', $this->getTicketStatus());
         $writer->writeFloatValue('unreadCount', $this->getUnreadCount());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
+        $writer->writeEnumValue('visibility', $this->getVisibility());
         $writer->writeDateTimeValue('visitorLastReadMessageAt', $this->getVisitorLastReadMessageAt());
         $writer->writeDateTimeValue('visitorLastSeenAt', $this->getVisitorLastSeenAt());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -1059,6 +1074,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setUpdatedAt(?string $value): void {
         $this->updatedAt = $value;
+    }
+
+    /**
+     * Sets the visibility property value. The visibility property
+     * @param ConversationResponse_visibility|null $value Value to set for the visibility property.
+    */
+    public function setVisibility(?ConversationResponse_visibility $value): void {
+        $this->visibility = $value;
     }
 
     /**

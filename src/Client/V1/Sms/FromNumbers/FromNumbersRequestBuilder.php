@@ -31,7 +31,7 @@ class FromNumbersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Requires the API key permission `phone_numbers.get`.
+     * Another member's work number is left out unless the caller may view private conversations (ADR 0704): texts on it are that member's.Requires the API key permission `phone_numbers.get`.
      * @param FromNumbersRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SmsFromNumbersResponse|null>
      * @throws Exception
@@ -46,7 +46,7 @@ class FromNumbersRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Requires the API key permission `phone_numbers.get`.
+     * Another member's work number is left out unless the caller may view private conversations (ADR 0704): texts on it are that member's.Requires the API key permission `phone_numbers.get`.
      * @param FromNumbersRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

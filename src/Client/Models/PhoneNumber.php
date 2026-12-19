@@ -81,6 +81,11 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var PhoneNumberOutboundCallers|null $outboundCallers Who may present this number as their outbound caller ID, whatever its inbound routing (ADR 0702). Absent = only the people its routing reaches.
+    */
+    private ?PhoneNumberOutboundCallers $outboundCallers = null;
+    
+    /**
      * @var string|null $providerId Provider catalog ID
     */
     private ?string $providerId = null;
@@ -114,6 +119,11 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
      * @var bool|null $smsOutboundP2p Can send person-to-person SMS
     */
     private ?bool $smsOutboundP2p = null;
+    
+    /**
+     * @var PhoneNumber_smsVisibility|null $smsVisibility Who reads new text threads on this number when it is a member's work number (ADR 0704). Absent = private.
+    */
+    private ?PhoneNumber_smsVisibility $smsVisibility = null;
     
     /**
      * @var PhoneNumber_status|null $status The status property
@@ -242,6 +252,7 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
             'messagingProviderId' => fn(ParseNode $n) => $o->setMessagingProviderId($n->getStringValue()),
             'mms' => fn(ParseNode $n) => $o->setMms($n->getBooleanValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'outboundCallers' => fn(ParseNode $n) => $o->setOutboundCallers($n->getObjectValue([PhoneNumberOutboundCallers::class, 'createFromDiscriminatorValue'])),
             'providerId' => fn(ParseNode $n) => $o->setProviderId($n->getStringValue()),
             'providerName' => fn(ParseNode $n) => $o->setProviderName($n->getStringValue()),
             'providerOrderId' => fn(ParseNode $n) => $o->setProviderOrderId($n->getStringValue()),
@@ -249,6 +260,7 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
             'smsInbound' => fn(ParseNode $n) => $o->setSmsInbound($n->getBooleanValue()),
             'smsOutboundA2p' => fn(ParseNode $n) => $o->setSmsOutboundA2p($n->getBooleanValue()),
             'smsOutboundP2p' => fn(ParseNode $n) => $o->setSmsOutboundP2p($n->getBooleanValue()),
+            'smsVisibility' => fn(ParseNode $n) => $o->setSmsVisibility($n->getEnumValue(PhoneNumber_smsVisibility::class)),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(PhoneNumber_status::class)),
             'tollFree' => fn(ParseNode $n) => $o->setTollFree($n->getBooleanValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getEnumValue(PhoneNumber_type::class)),
@@ -316,6 +328,14 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the outboundCallers property value. Who may present this number as their outbound caller ID, whatever its inbound routing (ADR 0702). Absent = only the people its routing reaches.
+     * @return PhoneNumberOutboundCallers|null
+    */
+    public function getOutboundCallers(): ?PhoneNumberOutboundCallers {
+        return $this->outboundCallers;
+    }
+
+    /**
      * Gets the providerId property value. Provider catalog ID
      * @return string|null
     */
@@ -369,6 +389,14 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
     */
     public function getSmsOutboundP2p(): ?bool {
         return $this->smsOutboundP2p;
+    }
+
+    /**
+     * Gets the smsVisibility property value. Who reads new text threads on this number when it is a member's work number (ADR 0704). Absent = private.
+     * @return PhoneNumber_smsVisibility|null
+    */
+    public function getSmsVisibility(): ?PhoneNumber_smsVisibility {
+        return $this->smsVisibility;
     }
 
     /**
@@ -445,6 +473,7 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('messagingProviderId', $this->getMessagingProviderId());
         $writer->writeBooleanValue('mms', $this->getMms());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeObjectValue('outboundCallers', $this->getOutboundCallers());
         $writer->writeStringValue('providerId', $this->getProviderId());
         $writer->writeStringValue('providerName', $this->getProviderName());
         $writer->writeStringValue('providerOrderId', $this->getProviderOrderId());
@@ -452,6 +481,7 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('smsInbound', $this->getSmsInbound());
         $writer->writeBooleanValue('smsOutboundA2p', $this->getSmsOutboundA2p());
         $writer->writeBooleanValue('smsOutboundP2p', $this->getSmsOutboundP2p());
+        $writer->writeEnumValue('smsVisibility', $this->getSmsVisibility());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeBooleanValue('tollFree', $this->getTollFree());
         $writer->writeEnumValue('type', $this->getType());
@@ -575,6 +605,14 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the outboundCallers property value. Who may present this number as their outbound caller ID, whatever its inbound routing (ADR 0702). Absent = only the people its routing reaches.
+     * @param PhoneNumberOutboundCallers|null $value Value to set for the outboundCallers property.
+    */
+    public function setOutboundCallers(?PhoneNumberOutboundCallers $value): void {
+        $this->outboundCallers = $value;
+    }
+
+    /**
      * Sets the providerId property value. Provider catalog ID
      * @param string|null $value Value to set for the providerId property.
     */
@@ -628,6 +666,14 @@ class PhoneNumber implements AdditionalDataHolder, Parsable
     */
     public function setSmsOutboundP2p(?bool $value): void {
         $this->smsOutboundP2p = $value;
+    }
+
+    /**
+     * Sets the smsVisibility property value. Who reads new text threads on this number when it is a member's work number (ADR 0704). Absent = private.
+     * @param PhoneNumber_smsVisibility|null $value Value to set for the smsVisibility property.
+    */
+    public function setSmsVisibility(?PhoneNumber_smsVisibility $value): void {
+        $this->smsVisibility = $value;
     }
 
     /**

@@ -10,6 +10,7 @@ use MarketCanopy\Sdk\Client\V1\Conversations\Counts\CountsRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Email\EmailRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\ConversationItemRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Messages\MessagesRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\MyNumber\MyNumberRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\UnreadCount\UnreadCountRequestBuilder;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
@@ -40,6 +41,13 @@ class ConversationsRequestBuilder extends BaseRequestBuilder
     */
     public function messages(): MessagesRequestBuilder {
         return new MessagesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The myNumber property
+    */
+    public function myNumber(): MyNumberRequestBuilder {
+        return new MyNumberRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**
