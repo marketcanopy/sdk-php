@@ -10,4 +10,5 @@ class PaymentTransaction_refType extends Enum {
     public const POLICY = "policy";
     public const PAYMENT_PLAN = "payment_plan";
     public const INVOICE = "invoice";
+    public const SITE_CHECKOUT = "site_checkout";
 }
