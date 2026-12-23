@@ -55,6 +55,11 @@ class CreateForm implements AdditionalDataHolder, Parsable
     private ?string $name = null;
     
     /**
+     * @var CreateForm_payment|null $payment What a visitor pays when they send the form. Written whole; null asks for nothing.
+    */
+    private ?CreateForm_payment $payment = null;
+    
+    /**
      * @var FormPostSubmit|null $postSubmit The postSubmit property
     */
     private ?FormPostSubmit $postSubmit = null;
@@ -164,6 +169,7 @@ class CreateForm implements AdditionalDataHolder, Parsable
             'fieldSetId' => fn(ParseNode $n) => $o->setFieldSetId($n->getStringValue()),
             'legal' => fn(ParseNode $n) => $o->setLegal($n->getObjectValue([FormLegalInput::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
+            'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([CreateForm_payment::class, 'createFromDiscriminatorValue'])),
             'postSubmit' => fn(ParseNode $n) => $o->setPostSubmit($n->getObjectValue([FormPostSubmit::class, 'createFromDiscriminatorValue'])),
             'scheduling' => fn(ParseNode $n) => $o->setScheduling($n->getObjectValue([FormScheduling::class, 'createFromDiscriminatorValue'])),
             'slug' => fn(ParseNode $n) => $o->setSlug($n->getStringValue()),
@@ -195,6 +201,14 @@ class CreateForm implements AdditionalDataHolder, Parsable
     */
     public function getName(): ?string {
         return $this->name;
+    }
+
+    /**
+     * Gets the payment property value. What a visitor pays when they send the form. Written whole; null asks for nothing.
+     * @return CreateForm_payment|null
+    */
+    public function getPayment(): ?CreateForm_payment {
+        return $this->payment;
     }
 
     /**
@@ -258,6 +272,7 @@ class CreateForm implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('fieldSetId', $this->getFieldSetId());
         $writer->writeObjectValue('legal', $this->getLegal());
         $writer->writeStringValue('name', $this->getName());
+        $writer->writeObjectValue('payment', $this->getPayment());
         $writer->writeObjectValue('postSubmit', $this->getPostSubmit());
         $writer->writeObjectValue('scheduling', $this->getScheduling());
         $writer->writeStringValue('slug', $this->getSlug());
@@ -337,6 +352,14 @@ class CreateForm implements AdditionalDataHolder, Parsable
     */
     public function setName(?string $value): void {
         $this->name = $value;
+    }
+
+    /**
+     * Sets the payment property value. What a visitor pays when they send the form. Written whole; null asks for nothing.
+     * @param CreateForm_payment|null $value Value to set for the payment property.
+    */
+    public function setPayment(?CreateForm_payment $value): void {
+        $this->payment = $value;
     }
 
     /**

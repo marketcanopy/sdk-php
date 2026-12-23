@@ -22,7 +22,7 @@ class CountsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/v1/conversations/counts{?aggregateFor*,aggregateId*,assignedUserId*,contactEmail*,contactFirstName*,contactLastName*,contactPhone*,createdAfter*,createdBefore*,customerOrganizationId*,customerPhoneE164*,dateFrom*,dateTo*,email*,evaluatorKey*,evaluatorOutcome*,handoverState*,hasTicket*,hasUnread*,limit*,liveChat*,needsFollowUp*,page*,populateCustomerOrganization*,priority*,refId*,refType*,search*,sortBy*,sortOrder*,status*,tag*,ticketStatus*,type*,unassigned*,updatedAfter*,updatedBefore*}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/v1/conversations/counts{?aggregateFor*,aggregateId*,assignedUserId*,commentPostId*,comments*,contactEmail*,contactFirstName*,contactLastName*,contactPhone*,createdAfter*,createdBefore*,customerOrganizationId*,customerPhoneE164*,dateFrom*,dateTo*,email*,evaluatorKey*,evaluatorOutcome*,handoverState*,hasTicket*,hasUnread*,limit*,liveChat*,needsFollowUp*,page*,populateCustomerOrganization*,priority*,refId*,refType*,search*,sortBy*,sortOrder*,status*,tag*,ticketStatus*,type*,unassigned*,updatedAfter*,updatedBefore*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {

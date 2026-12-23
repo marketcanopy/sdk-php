@@ -141,6 +141,16 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     private ?string $primaryPhoneE164 = null;
     
     /**
+     * @var ContactScore|null $score How likely the person is to buy, from 0 to 100, with the reasons (ADR 0736). Absent while a new contact is being scored and for a blocked one. It says who to contact first; it is never an input to a price, a quote or eligibility.
+    */
+    private ?ContactScore $score = null;
+    
+    /**
+     * @var DateTime|null $scoringStoppedAt When the person was taken off scoring and follow-ups because they asked; absent for everyone else
+    */
+    private ?DateTime $scoringStoppedAt = null;
+    
+    /**
      * @var array<ContactTagResponse>|null $tags The contact tags, sorted by name; set on the list only
     */
     private ?array $tags = null;
@@ -294,6 +304,8 @@ class ContactResponse implements AdditionalDataHolder, Parsable
             'ownerUserId' => fn(ParseNode $n) => $o->setOwnerUserId($n->getStringValue()),
             'primaryEmail' => fn(ParseNode $n) => $o->setPrimaryEmail($n->getStringValue()),
             'primaryPhoneE164' => fn(ParseNode $n) => $o->setPrimaryPhoneE164($n->getStringValue()),
+            'score' => fn(ParseNode $n) => $o->setScore($n->getObjectValue([ContactScore::class, 'createFromDiscriminatorValue'])),
+            'scoringStoppedAt' => fn(ParseNode $n) => $o->setScoringStoppedAt($n->getDateTimeValue()),
             'tags' => fn(ParseNode $n) => $o->setTags($n->getCollectionOfObjectValues([ContactTagResponse::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
@@ -412,6 +424,22 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the score property value. How likely the person is to buy, from 0 to 100, with the reasons (ADR 0736). Absent while a new contact is being scored and for a blocked one. It says who to contact first; it is never an input to a price, a quote or eligibility.
+     * @return ContactScore|null
+    */
+    public function getScore(): ?ContactScore {
+        return $this->score;
+    }
+
+    /**
+     * Gets the scoringStoppedAt property value. When the person was taken off scoring and follow-ups because they asked; absent for everyone else
+     * @return DateTime|null
+    */
+    public function getScoringStoppedAt(): ?DateTime {
+        return $this->scoringStoppedAt;
+    }
+
+    /**
      * Gets the tags property value. The contact tags, sorted by name; set on the list only
      * @return array<ContactTagResponse>|null
     */
@@ -457,6 +485,8 @@ class ContactResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('ownerUserId', $this->getOwnerUserId());
         $writer->writeStringValue('primaryEmail', $this->getPrimaryEmail());
         $writer->writeStringValue('primaryPhoneE164', $this->getPrimaryPhoneE164());
+        $writer->writeObjectValue('score', $this->getScore());
+        $writer->writeDateTimeValue('scoringStoppedAt', $this->getScoringStoppedAt());
         $writer->writeCollectionOfObjectValues('tags', $this->getTags());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -668,6 +698,22 @@ class ContactResponse implements AdditionalDataHolder, Parsable
     */
     public function setPrimaryPhoneE164(?string $value): void {
         $this->primaryPhoneE164 = $value;
+    }
+
+    /**
+     * Sets the score property value. How likely the person is to buy, from 0 to 100, with the reasons (ADR 0736). Absent while a new contact is being scored and for a blocked one. It says who to contact first; it is never an input to a price, a quote or eligibility.
+     * @param ContactScore|null $value Value to set for the score property.
+    */
+    public function setScore(?ContactScore $value): void {
+        $this->score = $value;
+    }
+
+    /**
+     * Sets the scoringStoppedAt property value. When the person was taken off scoring and follow-ups because they asked; absent for everyone else
+     * @param DateTime|null $value Value to set for the scoringStoppedAt property.
+    */
+    public function setScoringStoppedAt(?DateTime $value): void {
+        $this->scoringStoppedAt = $value;
     }
 
     /**

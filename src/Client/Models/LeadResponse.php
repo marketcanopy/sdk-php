@@ -136,6 +136,11 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var LeadPayment|null $payment Present on a submission of a form that takes payment
+    */
+    private ?LeadPayment $payment = null;
+    
+    /**
      * @var string|null $pipelineId Pipeline this lead belongs to (ADR 0243 decision 6). Denormalised from the stage and always written with it, so a client can tell whether a `stageId` change is a move within the pipeline or a move between pipelines — the latter must name `pipelineId` on the PATCH or it is refused with 422.
     */
     private ?string $pipelineId = null;
@@ -367,6 +372,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
             'lastSectionKey' => fn(ParseNode $n) => $o->setLastSectionKey($n->getStringValue()),
             'module' => fn(ParseNode $n) => $o->setModule($n->getEnumValue(LeadResponse_module::class)),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([LeadPayment::class, 'createFromDiscriminatorValue'])),
             'pipelineId' => fn(ParseNode $n) => $o->setPipelineId($n->getStringValue()),
             'productCategoryId' => fn(ParseNode $n) => $o->setProductCategoryId($n->getStringValue()),
             'site' => fn(ParseNode $n) => $o->setSite($n->getObjectValue([SiteResponse::class, 'createFromDiscriminatorValue'])),
@@ -451,6 +457,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     */
     public function getOrganizationId(): ?string {
         return $this->organizationId;
+    }
+
+    /**
+     * Gets the payment property value. Present on a submission of a form that takes payment
+     * @return LeadPayment|null
+    */
+    public function getPayment(): ?LeadPayment {
+        return $this->payment;
     }
 
     /**
@@ -570,6 +584,7 @@ class LeadResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('lastSectionKey', $this->getLastSectionKey());
         $writer->writeEnumValue('module', $this->getModule());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeObjectValue('payment', $this->getPayment());
         $writer->writeStringValue('pipelineId', $this->getPipelineId());
         $writer->writeStringValue('productCategoryId', $this->getProductCategoryId());
         $writer->writeObjectValue('site', $this->getSite());
@@ -782,6 +797,14 @@ class LeadResponse implements AdditionalDataHolder, Parsable
     */
     public function setOrganizationId(?string $value): void {
         $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the payment property value. Present on a submission of a form that takes payment
+     * @param LeadPayment|null $value Value to set for the payment property.
+    */
+    public function setPayment(?LeadPayment $value): void {
+        $this->payment = $value;
     }
 
     /**

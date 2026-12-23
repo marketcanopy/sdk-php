@@ -30,6 +30,16 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
     private ?string $ticketEmailTemplateId = null;
     
     /**
+     * @var OrganizationConversationsTopics|null $topics Topic insights across conversations (ADR 0725).
+    */
+    private ?OrganizationConversationsTopics $topics = null;
+    
+    /**
+     * @var OrganizationConversationsTriage|null $triage AI triage of new tickets (ADR 0102).
+    */
+    private ?OrganizationConversationsTriage $triage = null;
+    
+    /**
      * Instantiates a new OrganizationConversationsSettings and sets the default values.
     */
     public function __construct() {
@@ -71,6 +81,8 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
             'copilot' => fn(ParseNode $n) => $o->setCopilot($n->getObjectValue([OrganizationConversationsCopilot::class, 'createFromDiscriminatorValue'])),
             'satisfaction' => fn(ParseNode $n) => $o->setSatisfaction($n->getObjectValue([OrganizationConversationsSatisfaction::class, 'createFromDiscriminatorValue'])),
             'ticketEmailTemplateId' => fn(ParseNode $n) => $o->setTicketEmailTemplateId($n->getStringValue()),
+            'topics' => fn(ParseNode $n) => $o->setTopics($n->getObjectValue([OrganizationConversationsTopics::class, 'createFromDiscriminatorValue'])),
+            'triage' => fn(ParseNode $n) => $o->setTriage($n->getObjectValue([OrganizationConversationsTriage::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -91,6 +103,22 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
     }
 
     /**
+     * Gets the topics property value. Topic insights across conversations (ADR 0725).
+     * @return OrganizationConversationsTopics|null
+    */
+    public function getTopics(): ?OrganizationConversationsTopics {
+        return $this->topics;
+    }
+
+    /**
+     * Gets the triage property value. AI triage of new tickets (ADR 0102).
+     * @return OrganizationConversationsTriage|null
+    */
+    public function getTriage(): ?OrganizationConversationsTriage {
+        return $this->triage;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
@@ -98,6 +126,8 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
         $writer->writeObjectValue('copilot', $this->getCopilot());
         $writer->writeObjectValue('satisfaction', $this->getSatisfaction());
         $writer->writeStringValue('ticketEmailTemplateId', $this->getTicketEmailTemplateId());
+        $writer->writeObjectValue('topics', $this->getTopics());
+        $writer->writeObjectValue('triage', $this->getTriage());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -131,6 +161,22 @@ class OrganizationConversationsSettings implements AdditionalDataHolder, Parsabl
     */
     public function setTicketEmailTemplateId(?string $value): void {
         $this->ticketEmailTemplateId = $value;
+    }
+
+    /**
+     * Sets the topics property value. Topic insights across conversations (ADR 0725).
+     * @param OrganizationConversationsTopics|null $value Value to set for the topics property.
+    */
+    public function setTopics(?OrganizationConversationsTopics $value): void {
+        $this->topics = $value;
+    }
+
+    /**
+     * Sets the triage property value. AI triage of new tickets (ADR 0102).
+     * @param OrganizationConversationsTriage|null $value Value to set for the triage property.
+    */
+    public function setTriage(?OrganizationConversationsTriage $value): void {
+        $this->triage = $value;
     }
 
 }

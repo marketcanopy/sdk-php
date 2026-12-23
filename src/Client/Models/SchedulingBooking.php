@@ -26,6 +26,11 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     private ?string $attendeeName = null;
     
     /**
+     * @var string|null $attendeePhone The attendeePhone property
+    */
+    private ?string $attendeePhone = null;
+    
+    /**
      * @var array<SchedulingBookingPerson>|null $attendees The attendees property
     */
     private ?array $attendees = null;
@@ -79,6 +84,11 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
      * @var string|null $meetingUrl Conference URL for the meeting
     */
     private ?string $meetingUrl = null;
+    
+    /**
+     * @var SchedulingBookingPayment|null $payment The payment property
+    */
+    private ?SchedulingBookingPayment $payment = null;
     
     /**
      * @var string|null $start Start, ISO 8601 instant
@@ -141,6 +151,14 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the attendeePhone property value. The attendeePhone property
+     * @return string|null
+    */
+    public function getAttendeePhone(): ?string {
+        return $this->attendeePhone;
+    }
+
+    /**
      * Gets the attendees property value. The attendees property
      * @return array<SchedulingBookingPerson>|null
     */
@@ -189,6 +207,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
         return  [
             'attendeeEmail' => fn(ParseNode $n) => $o->setAttendeeEmail($n->getStringValue()),
             'attendeeName' => fn(ParseNode $n) => $o->setAttendeeName($n->getStringValue()),
+            'attendeePhone' => fn(ParseNode $n) => $o->setAttendeePhone($n->getStringValue()),
             'attendees' => fn(ParseNode $n) => $o->setAttendees($n->getCollectionOfObjectValues([SchedulingBookingPerson::class, 'createFromDiscriminatorValue'])),
             'attendeeTimeZone' => fn(ParseNode $n) => $o->setAttendeeTimeZone($n->getStringValue()),
             'conferencingProvider' => fn(ParseNode $n) => $o->setConferencingProvider($n->getEnumValue(SchedulingBooking_conferencingProvider::class)),
@@ -207,6 +226,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
             'hosts' => fn(ParseNode $n) => $o->setHosts($n->getCollectionOfObjectValues([SchedulingBookingPerson::class, 'createFromDiscriminatorValue'])),
             'location' => fn(ParseNode $n) => $o->setLocation($n->getStringValue()),
             'meetingUrl' => fn(ParseNode $n) => $o->setMeetingUrl($n->getStringValue()),
+            'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([SchedulingBookingPayment::class, 'createFromDiscriminatorValue'])),
             'start' => fn(ParseNode $n) => $o->setStart($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
@@ -263,6 +283,14 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the payment property value. The payment property
+     * @return SchedulingBookingPayment|null
+    */
+    public function getPayment(): ?SchedulingBookingPayment {
+        return $this->payment;
+    }
+
+    /**
      * Gets the start property value. Start, ISO 8601 instant
      * @return string|null
     */
@@ -301,6 +329,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('attendeeEmail', $this->getAttendeeEmail());
         $writer->writeStringValue('attendeeName', $this->getAttendeeName());
+        $writer->writeStringValue('attendeePhone', $this->getAttendeePhone());
         $writer->writeCollectionOfObjectValues('attendees', $this->getAttendees());
         $writer->writeStringValue('attendeeTimeZone', $this->getAttendeeTimeZone());
         $writer->writeEnumValue('conferencingProvider', $this->getConferencingProvider());
@@ -312,6 +341,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
         $writer->writeCollectionOfObjectValues('hosts', $this->getHosts());
         $writer->writeStringValue('location', $this->getLocation());
         $writer->writeStringValue('meetingUrl', $this->getMeetingUrl());
+        $writer->writeObjectValue('payment', $this->getPayment());
         $writer->writeStringValue('start', $this->getStart());
         $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('title', $this->getTitle());
@@ -341,6 +371,14 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     */
     public function setAttendeeName(?string $value): void {
         $this->attendeeName = $value;
+    }
+
+    /**
+     * Sets the attendeePhone property value. The attendeePhone property
+     * @param string|null $value Value to set for the attendeePhone property.
+    */
+    public function setAttendeePhone(?string $value): void {
+        $this->attendeePhone = $value;
     }
 
     /**
@@ -429,6 +467,14 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     */
     public function setMeetingUrl(?string $value): void {
         $this->meetingUrl = $value;
+    }
+
+    /**
+     * Sets the payment property value. The payment property
+     * @param SchedulingBookingPayment|null $value Value to set for the payment property.
+    */
+    public function setPayment(?SchedulingBookingPayment $value): void {
+        $this->payment = $value;
     }
 
     /**

@@ -9,4 +9,5 @@ class ConversationMessageResponseDto_channel extends Enum {
     public const LIVECHAT = "livechat";
     public const EMAIL = "email";
     public const MESSAGING = "messaging";
+    public const COMMENT = "comment";
 }

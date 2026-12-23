@@ -121,6 +121,11 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
     private ?PolicyRenewalWork $renewalWork = null;
     
     /**
+     * @var DateTime|null $scheduledCancellationDate Set while the policy is active with a cancellation recorded for a later date: the day it is canceled.
+    */
+    private ?DateTime $scheduledCancellationDate = null;
+    
+    /**
      * @var PolicyStatus|null $status The status property
     */
     private ?PolicyStatus $status = null;
@@ -246,6 +251,7 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
             'renewalEligibility' => fn(ParseNode $n) => $o->setRenewalEligibility($n->getObjectValue([PolicyRenewalEligibility::class, 'createFromDiscriminatorValue'])),
             'renewalState' => fn(ParseNode $n) => $o->setRenewalState($n->getObjectValue([PolicyRenewalStateDto::class, 'createFromDiscriminatorValue'])),
             'renewalWork' => fn(ParseNode $n) => $o->setRenewalWork($n->getObjectValue([PolicyRenewalWork::class, 'createFromDiscriminatorValue'])),
+            'scheduledCancellationDate' => fn(ParseNode $n) => $o->setScheduledCancellationDate($n->getDateTimeValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getEnumValue(PolicyStatus::class)),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
         ];
@@ -356,6 +362,14 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the scheduledCancellationDate property value. Set while the policy is active with a cancellation recorded for a later date: the day it is canceled.
+     * @return DateTime|null
+    */
+    public function getScheduledCancellationDate(): ?DateTime {
+        return $this->scheduledCancellationDate;
+    }
+
+    /**
      * Gets the status property value. The status property
      * @return PolicyStatus|null
     */
@@ -397,6 +411,7 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('renewalEligibility', $this->getRenewalEligibility());
         $writer->writeObjectValue('renewalState', $this->getRenewalState());
         $writer->writeObjectValue('renewalWork', $this->getRenewalWork());
+        $writer->writeDateTimeValue('scheduledCancellationDate', $this->getScheduledCancellationDate());
         $writer->writeEnumValue('status', $this->getStatus());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -576,6 +591,14 @@ class PolicyResponse implements AdditionalDataHolder, Parsable
     */
     public function setRenewalWork(?PolicyRenewalWork $value): void {
         $this->renewalWork = $value;
+    }
+
+    /**
+     * Sets the scheduledCancellationDate property value. Set while the policy is active with a cancellation recorded for a later date: the day it is canceled.
+     * @param DateTime|null $value Value to set for the scheduledCancellationDate property.
+    */
+    public function setScheduledCancellationDate(?DateTime $value): void {
+        $this->scheduledCancellationDate = $value;
     }
 
     /**

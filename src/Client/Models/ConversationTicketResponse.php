@@ -42,6 +42,16 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
     private ?array $followerUserIds = null;
     
     /**
+     * @var array<TicketLinkResponse>|null $links Merges and splits this ticket took part in, oldest first
+    */
+    private ?array $links = null;
+    
+    /**
+     * @var string|null $mergedIntoId The ticket this one was merged into (ADR 0731). Its messages are there, and it takes no replies.
+    */
+    private ?string $mergedIntoId = null;
+    
+    /**
      * @var float|null $number Org-sequential ticket number (rendered "#N")
     */
     private ?float $number = null;
@@ -145,6 +155,8 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
                 /** @var array<string>|null $val */
                 $this->setFollowerUserIds($val);
             },
+            'links' => fn(ParseNode $n) => $o->setLinks($n->getCollectionOfObjectValues([TicketLinkResponse::class, 'createFromDiscriminatorValue'])),
+            'mergedIntoId' => fn(ParseNode $n) => $o->setMergedIntoId($n->getStringValue()),
             'number' => fn(ParseNode $n) => $o->setNumber($n->getFloatValue()),
             'requesterContactId' => fn(ParseNode $n) => $o->setRequesterContactId($n->getStringValue()),
             'resolvedAt' => fn(ParseNode $n) => $o->setResolvedAt($n->getDateTimeValue()),
@@ -175,6 +187,22 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
     */
     public function getFollowerUserIds(): ?array {
         return $this->followerUserIds;
+    }
+
+    /**
+     * Gets the links property value. Merges and splits this ticket took part in, oldest first
+     * @return array<TicketLinkResponse>|null
+    */
+    public function getLinks(): ?array {
+        return $this->links;
+    }
+
+    /**
+     * Gets the mergedIntoId property value. The ticket this one was merged into (ADR 0731). Its messages are there, and it takes no replies.
+     * @return string|null
+    */
+    public function getMergedIntoId(): ?string {
+        return $this->mergedIntoId;
     }
 
     /**
@@ -235,6 +263,8 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('customFields', $this->getCustomFields());
         $writer->writeDateTimeValue('firstResponseAt', $this->getFirstResponseAt());
         $writer->writeCollectionOfPrimitiveValues('followerUserIds', $this->getFollowerUserIds());
+        $writer->writeCollectionOfObjectValues('links', $this->getLinks());
+        $writer->writeStringValue('mergedIntoId', $this->getMergedIntoId());
         $writer->writeFloatValue('number', $this->getNumber());
         $writer->writeStringValue('requesterContactId', $this->getRequesterContactId());
         $writer->writeDateTimeValue('resolvedAt', $this->getResolvedAt());
@@ -290,6 +320,22 @@ class ConversationTicketResponse implements AdditionalDataHolder, Parsable
     */
     public function setFollowerUserIds(?array $value): void {
         $this->followerUserIds = $value;
+    }
+
+    /**
+     * Sets the links property value. Merges and splits this ticket took part in, oldest first
+     * @param array<TicketLinkResponse>|null $value Value to set for the links property.
+    */
+    public function setLinks(?array $value): void {
+        $this->links = $value;
+    }
+
+    /**
+     * Sets the mergedIntoId property value. The ticket this one was merged into (ADR 0731). Its messages are there, and it takes no replies.
+     * @param string|null $value Value to set for the mergedIntoId property.
+    */
+    public function setMergedIntoId(?string $value): void {
+        $this->mergedIntoId = $value;
     }
 
     /**

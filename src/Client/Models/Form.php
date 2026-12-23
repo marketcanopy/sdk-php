@@ -71,6 +71,11 @@ class Form implements AdditionalDataHolder, Parsable
     private ?string $organizationId = null;
     
     /**
+     * @var FormPayment|null $payment What a visitor pays when they send the form
+    */
+    private ?FormPayment $payment = null;
+    
+    /**
      * @var FormPostSubmitConfig|null $postSubmit The postSubmit property
     */
     private ?FormPostSubmitConfig $postSubmit = null;
@@ -196,6 +201,7 @@ class Form implements AdditionalDataHolder, Parsable
             'legal' => fn(ParseNode $n) => $o->setLegal($n->getObjectValue([FormLegal::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
+            'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([FormPayment::class, 'createFromDiscriminatorValue'])),
             'postSubmit' => fn(ParseNode $n) => $o->setPostSubmit($n->getObjectValue([FormPostSubmitConfig::class, 'createFromDiscriminatorValue'])),
             'scheduling' => fn(ParseNode $n) => $o->setScheduling($n->getObjectValue([FormScheduling::class, 'createFromDiscriminatorValue'])),
             'slug' => fn(ParseNode $n) => $o->setSlug($n->getStringValue()),
@@ -244,6 +250,14 @@ class Form implements AdditionalDataHolder, Parsable
     */
     public function getOrganizationId(): ?string {
         return $this->organizationId;
+    }
+
+    /**
+     * Gets the payment property value. What a visitor pays when they send the form
+     * @return FormPayment|null
+    */
+    public function getPayment(): ?FormPayment {
+        return $this->payment;
     }
 
     /**
@@ -318,6 +332,7 @@ class Form implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('legal', $this->getLegal());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
+        $writer->writeObjectValue('payment', $this->getPayment());
         $writer->writeObjectValue('postSubmit', $this->getPostSubmit());
         $writer->writeObjectValue('scheduling', $this->getScheduling());
         $writer->writeStringValue('slug', $this->getSlug());
@@ -422,6 +437,14 @@ class Form implements AdditionalDataHolder, Parsable
     */
     public function setOrganizationId(?string $value): void {
         $this->organizationId = $value;
+    }
+
+    /**
+     * Sets the payment property value. What a visitor pays when they send the form
+     * @param FormPayment|null $value Value to set for the payment property.
+    */
+    public function setPayment(?FormPayment $value): void {
+        $this->payment = $value;
     }
 
     /**

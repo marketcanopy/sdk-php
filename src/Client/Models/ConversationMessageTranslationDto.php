@@ -15,6 +15,11 @@ class ConversationMessageTranslationDto implements AdditionalDataHolder, Parsabl
     private ?array $additionalData = null;
     
     /**
+     * @var bool|null $original True when `text` is what the sender typed and the message body is its translation (a reply sent in the customer's language).
+    */
+    private ?bool $original = null;
+    
+    /**
      * @var string|null $sourceLanguage Detected language (ISO 639-1), or `und` when unknown.
     */
     private ?string $sourceLanguage = null;
@@ -60,10 +65,19 @@ class ConversationMessageTranslationDto implements AdditionalDataHolder, Parsabl
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'original' => fn(ParseNode $n) => $o->setOriginal($n->getBooleanValue()),
             'sourceLanguage' => fn(ParseNode $n) => $o->setSourceLanguage($n->getStringValue()),
             'targetLanguage' => fn(ParseNode $n) => $o->setTargetLanguage($n->getStringValue()),
             'text' => fn(ParseNode $n) => $o->setText($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the original property value. True when `text` is what the sender typed and the message body is its translation (a reply sent in the customer's language).
+     * @return bool|null
+    */
+    public function getOriginal(): ?bool {
+        return $this->original;
     }
 
     /**
@@ -95,6 +109,7 @@ class ConversationMessageTranslationDto implements AdditionalDataHolder, Parsabl
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeBooleanValue('original', $this->getOriginal());
         $writer->writeStringValue('sourceLanguage', $this->getSourceLanguage());
         $writer->writeStringValue('targetLanguage', $this->getTargetLanguage());
         $writer->writeStringValue('text', $this->getText());
@@ -107,6 +122,14 @@ class ConversationMessageTranslationDto implements AdditionalDataHolder, Parsabl
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the original property value. True when `text` is what the sender typed and the message body is its translation (a reply sent in the customer's language).
+     * @param bool|null $value Value to set for the original property.
+    */
+    public function setOriginal(?bool $value): void {
+        $this->original = $value;
     }
 
     /**

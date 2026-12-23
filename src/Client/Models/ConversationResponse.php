@@ -46,6 +46,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?string $closedByUserId = null;
     
     /**
+     * @var ConversationCommentThread|null $commentThread The post a thread of public comments belongs to (ADR 0742)
+    */
+    private ?ConversationCommentThread $commentThread = null;
+    
+    /**
      * @var string|null $contactAvatarUrl Stable API path for the anchored Contact's avatar image, populated on the same read paths as the name fields. Absent when the contact has no avatar.
     */
     private ?string $contactAvatarUrl = null;
@@ -79,6 +84,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
      * @var string|null $createdAt The createdAt property
     */
     private ?string $createdAt = null;
+    
+    /**
+     * @var string|null $customerLanguage The language the live-chat customer is served in (ISO 639-1). A reply typed in another language is translated into it before it is sent.
+    */
+    private ?string $customerLanguage = null;
     
     /**
      * @var ConversationCustomerOrganizationSummary|null $customerOrganization The customerOrganization property
@@ -206,6 +216,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     private ?string $summaryTitle = null;
     
     /**
+     * @var array<ConversationTeammateQuestion>|null $teammateQuestions The teammateQuestions property
+    */
+    private ?array $teammateQuestions = null;
+    
+    /**
      * @var ConversationTicketResponse|null $ticket The ticket property
     */
     private ?ConversationTicketResponse $ticket = null;
@@ -214,6 +229,11 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
      * @var ConversationResponse_ticketStatus|null $ticketStatus The ticketStatus property
     */
     private ?ConversationResponse_ticketStatus $ticketStatus = null;
+    
+    /**
+     * @var ConversationTriage|null $triage The triage property
+    */
+    private ?ConversationTriage $triage = null;
     
     /**
      * @var float|null $unreadCount The unreadCount property
@@ -313,6 +333,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the commentThread property value. The post a thread of public comments belongs to (ADR 0742)
+     * @return ConversationCommentThread|null
+    */
+    public function getCommentThread(): ?ConversationCommentThread {
+        return $this->commentThread;
+    }
+
+    /**
      * Gets the contactAvatarUrl property value. Stable API path for the anchored Contact's avatar image, populated on the same read paths as the name fields. Absent when the contact has no avatar.
      * @return string|null
     */
@@ -369,6 +397,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the customerLanguage property value. The language the live-chat customer is served in (ISO 639-1). A reply typed in another language is translated into it before it is sent.
+     * @return string|null
+    */
+    public function getCustomerLanguage(): ?string {
+        return $this->customerLanguage;
+    }
+
+    /**
      * Gets the customerOrganization property value. The customerOrganization property
      * @return ConversationCustomerOrganizationSummary|null
     */
@@ -405,6 +441,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'blocked' => fn(ParseNode $n) => $o->setBlocked($n->getBooleanValue()),
             'closedAt' => fn(ParseNode $n) => $o->setClosedAt($n->getDateTimeValue()),
             'closedByUserId' => fn(ParseNode $n) => $o->setClosedByUserId($n->getStringValue()),
+            'commentThread' => fn(ParseNode $n) => $o->setCommentThread($n->getObjectValue([ConversationCommentThread::class, 'createFromDiscriminatorValue'])),
             'contactAvatarUrl' => fn(ParseNode $n) => $o->setContactAvatarUrl($n->getStringValue()),
             'contactDisplayName' => fn(ParseNode $n) => $o->setContactDisplayName($n->getStringValue()),
             'contactFirstName' => fn(ParseNode $n) => $o->setContactFirstName($n->getStringValue()),
@@ -412,6 +449,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'contactLastName' => fn(ParseNode $n) => $o->setContactLastName($n->getStringValue()),
             'copilot' => fn(ParseNode $n) => $o->setCopilot($n->getObjectValue([ConversationCopilot::class, 'createFromDiscriminatorValue'])),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
+            'customerLanguage' => fn(ParseNode $n) => $o->setCustomerLanguage($n->getStringValue()),
             'customerOrganization' => fn(ParseNode $n) => $o->setCustomerOrganization($n->getObjectValue([ConversationCustomerOrganizationSummary::class, 'createFromDiscriminatorValue'])),
             'customerOrganizationId' => fn(ParseNode $n) => $o->setCustomerOrganizationId($n->getStringValue()),
             'customerPhoneE164' => fn(ParseNode $n) => $o->setCustomerPhoneE164($n->getStringValue()),
@@ -437,8 +475,10 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'subject' => fn(ParseNode $n) => $o->setSubject($n->getStringValue()),
             'summaryTitle' => fn(ParseNode $n) => $o->setSummaryTitle($n->getStringValue()),
+            'teammateQuestions' => fn(ParseNode $n) => $o->setTeammateQuestions($n->getCollectionOfObjectValues([ConversationTeammateQuestion::class, 'createFromDiscriminatorValue'])),
             'ticket' => fn(ParseNode $n) => $o->setTicket($n->getObjectValue([ConversationTicketResponse::class, 'createFromDiscriminatorValue'])),
             'ticketStatus' => fn(ParseNode $n) => $o->setTicketStatus($n->getEnumValue(ConversationResponse_ticketStatus::class)),
+            'triage' => fn(ParseNode $n) => $o->setTriage($n->getObjectValue([ConversationTriage::class, 'createFromDiscriminatorValue'])),
             'unreadCount' => fn(ParseNode $n) => $o->setUnreadCount($n->getFloatValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'visibility' => fn(ParseNode $n) => $o->setVisibility($n->getEnumValue(ConversationResponse_visibility::class)),
@@ -624,6 +664,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the teammateQuestions property value. The teammateQuestions property
+     * @return array<ConversationTeammateQuestion>|null
+    */
+    public function getTeammateQuestions(): ?array {
+        return $this->teammateQuestions;
+    }
+
+    /**
      * Gets the ticket property value. The ticket property
      * @return ConversationTicketResponse|null
     */
@@ -637,6 +685,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function getTicketStatus(): ?ConversationResponse_ticketStatus {
         return $this->ticketStatus;
+    }
+
+    /**
+     * Gets the triage property value. The triage property
+     * @return ConversationTriage|null
+    */
+    public function getTriage(): ?ConversationTriage {
+        return $this->triage;
     }
 
     /**
@@ -690,6 +746,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('blocked', $this->getBlocked());
         $writer->writeDateTimeValue('closedAt', $this->getClosedAt());
         $writer->writeStringValue('closedByUserId', $this->getClosedByUserId());
+        $writer->writeObjectValue('commentThread', $this->getCommentThread());
         $writer->writeStringValue('contactAvatarUrl', $this->getContactAvatarUrl());
         $writer->writeStringValue('contactDisplayName', $this->getContactDisplayName());
         $writer->writeStringValue('contactFirstName', $this->getContactFirstName());
@@ -697,6 +754,7 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('contactLastName', $this->getContactLastName());
         $writer->writeObjectValue('copilot', $this->getCopilot());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
+        $writer->writeStringValue('customerLanguage', $this->getCustomerLanguage());
         $writer->writeObjectValue('customerOrganization', $this->getCustomerOrganization());
         $writer->writeStringValue('customerOrganizationId', $this->getCustomerOrganizationId());
         $writer->writeStringValue('customerPhoneE164', $this->getCustomerPhoneE164());
@@ -722,8 +780,10 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('subject', $this->getSubject());
         $writer->writeStringValue('summaryTitle', $this->getSummaryTitle());
+        $writer->writeCollectionOfObjectValues('teammateQuestions', $this->getTeammateQuestions());
         $writer->writeObjectValue('ticket', $this->getTicket());
         $writer->writeEnumValue('ticketStatus', $this->getTicketStatus());
+        $writer->writeObjectValue('triage', $this->getTriage());
         $writer->writeFloatValue('unreadCount', $this->getUnreadCount());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeEnumValue('visibility', $this->getVisibility());
@@ -789,6 +849,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the commentThread property value. The post a thread of public comments belongs to (ADR 0742)
+     * @param ConversationCommentThread|null $value Value to set for the commentThread property.
+    */
+    public function setCommentThread(?ConversationCommentThread $value): void {
+        $this->commentThread = $value;
+    }
+
+    /**
      * Sets the contactAvatarUrl property value. Stable API path for the anchored Contact's avatar image, populated on the same read paths as the name fields. Absent when the contact has no avatar.
      * @param string|null $value Value to set for the contactAvatarUrl property.
     */
@@ -842,6 +910,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setCreatedAt(?string $value): void {
         $this->createdAt = $value;
+    }
+
+    /**
+     * Sets the customerLanguage property value. The language the live-chat customer is served in (ISO 639-1). A reply typed in another language is translated into it before it is sent.
+     * @param string|null $value Value to set for the customerLanguage property.
+    */
+    public function setCustomerLanguage(?string $value): void {
+        $this->customerLanguage = $value;
     }
 
     /**
@@ -1045,6 +1121,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the teammateQuestions property value. The teammateQuestions property
+     * @param array<ConversationTeammateQuestion>|null $value Value to set for the teammateQuestions property.
+    */
+    public function setTeammateQuestions(?array $value): void {
+        $this->teammateQuestions = $value;
+    }
+
+    /**
      * Sets the ticket property value. The ticket property
      * @param ConversationTicketResponse|null $value Value to set for the ticket property.
     */
@@ -1058,6 +1142,14 @@ class ConversationResponse implements AdditionalDataHolder, Parsable
     */
     public function setTicketStatus(?ConversationResponse_ticketStatus $value): void {
         $this->ticketStatus = $value;
+    }
+
+    /**
+     * Sets the triage property value. The triage property
+     * @param ConversationTriage|null $value Value to set for the triage property.
+    */
+    public function setTriage(?ConversationTriage $value): void {
+        $this->triage = $value;
     }
 
     /**

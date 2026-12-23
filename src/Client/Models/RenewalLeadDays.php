@@ -20,6 +20,11 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     private ?float $billingLeadDays = null;
     
     /**
+     * @var float|null $carrierCancelNoticeDays Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
+    */
+    private ?float $carrierCancelNoticeDays = null;
+    
+    /**
      * @var float|null $noticeLeadDays Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
     */
     private ?float $noticeLeadDays = null;
@@ -62,6 +67,14 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the carrierCancelNoticeDays property value. Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
+     * @return float|null
+    */
+    public function getCarrierCancelNoticeDays(): ?float {
+        return $this->carrierCancelNoticeDays;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -69,6 +82,7 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'billingLeadDays' => fn(ParseNode $n) => $o->setBillingLeadDays($n->getFloatValue()),
+            'carrierCancelNoticeDays' => fn(ParseNode $n) => $o->setCarrierCancelNoticeDays($n->getFloatValue()),
             'noticeLeadDays' => fn(ParseNode $n) => $o->setNoticeLeadDays($n->getFloatValue()),
             'payByLeadDays' => fn(ParseNode $n) => $o->setPayByLeadDays($n->getFloatValue()),
         ];
@@ -96,6 +110,7 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('billingLeadDays', $this->getBillingLeadDays());
+        $writer->writeFloatValue('carrierCancelNoticeDays', $this->getCarrierCancelNoticeDays());
         $writer->writeFloatValue('noticeLeadDays', $this->getNoticeLeadDays());
         $writer->writeFloatValue('payByLeadDays', $this->getPayByLeadDays());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -115,6 +130,14 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     */
     public function setBillingLeadDays(?float $value): void {
         $this->billingLeadDays = $value;
+    }
+
+    /**
+     * Sets the carrierCancelNoticeDays property value. Days before the policy expiration date by which the carrier must be told to cancel a policy that is not renewing (its notice to the obligee). Unset inherits from the template; with neither, there is no such deadline.
+     * @param float|null $value Value to set for the carrierCancelNoticeDays property.
+    */
+    public function setCarrierCancelNoticeDays(?float $value): void {
+        $this->carrierCancelNoticeDays = $value;
     }
 
     /**

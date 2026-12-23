@@ -38,6 +38,16 @@ class ContactsRequestBuilderGetQueryParameters
     public ?string $filterId = null;
     
     /**
+     * @var bool|null $hotLeads The Hot leads list (ADR 0736): only contacts scored hot, highest score first. Customers are left out unless the scoring settings include them.
+    */
+    public ?bool $hotLeads = null;
+    
+    /**
+     * @var string|null $ids Only these contacts, as a comma-separated list of up to 100 ids: the scores of the people on a page of leads, applications or conversations
+    */
+    public ?string $ids = null;
+    
+    /**
      * @var float|null $limit Items per page
     */
     public ?float $limit = null;
@@ -75,6 +85,8 @@ class ContactsRequestBuilderGetQueryParameters
      * @param string|null $dateTo Filter by created date (inclusive end)
      * @param string|null $faxPhone Exact E.164 match against the contact fax number (ADR 0406 decision 11).
      * @param string|null $filterId Saved contact view to apply (ADR 0694 decision 3): a saved view id of refType `contact`
+     * @param bool|null $hotLeads The Hot leads list (ADR 0736): only contacts scored hot, highest score first. Customers are left out unless the scoring settings include them.
+     * @param string|null $ids Only these contacts, as a comma-separated list of up to 100 ids: the scores of the people on a page of leads, applications or conversations
      * @param float|null $limit Items per page
      * @param string|null $ownerUserId Owner filter (ADR 0694 decision 1): a member id, `me` for the caller, or `none` for contacts with no owner
      * @param float|null $page Page number (1-indexed)
@@ -82,13 +94,15 @@ class ContactsRequestBuilderGetQueryParameters
      * @param string|null $sortBy Sort field
      * @param GetSortOrderQueryParameterType|null $sortOrder Sort order
     */
-    public function __construct(?string $contactPhone = null, ?string $createdBy = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $faxPhone = null, ?string $filterId = null, ?float $limit = null, ?string $ownerUserId = null, ?float $page = null, ?string $search = null, ?string $sortBy = null, ?GetSortOrderQueryParameterType $sortOrder = null) {
+    public function __construct(?string $contactPhone = null, ?string $createdBy = null, ?string $dateFrom = null, ?string $dateTo = null, ?string $faxPhone = null, ?string $filterId = null, ?bool $hotLeads = null, ?string $ids = null, ?float $limit = null, ?string $ownerUserId = null, ?float $page = null, ?string $search = null, ?string $sortBy = null, ?GetSortOrderQueryParameterType $sortOrder = null) {
         $this->contactPhone = $contactPhone;
         $this->createdBy = $createdBy;
         $this->dateFrom = $dateFrom;
         $this->dateTo = $dateTo;
         $this->faxPhone = $faxPhone;
         $this->filterId = $filterId;
+        $this->hotLeads = $hotLeads;
+        $this->ids = $ids;
         $this->limit = $limit;
         $this->ownerUserId = $ownerUserId;
         $this->page = $page;

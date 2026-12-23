@@ -11,6 +11,11 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CannedMessage implements AdditionalDataHolder, Parsable 
 {
     /**
+     * @var CannedMessageActions|null $actions Ticket changes made in the same click (a macro). Absent on a plain text message.
+    */
+    private ?CannedMessageActions $actions = null;
+    
+    /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
     private ?array $additionalData = null;
@@ -26,7 +31,7 @@ class CannedMessage implements AdditionalDataHolder, Parsable
     private ?string $archivedBy = null;
     
     /**
-     * @var string|null $body Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+     * @var string|null $body Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim and filled in when the message is used on a conversation. Empty on a macro that only changes the ticket.
     */
     private ?string $body = null;
     
@@ -98,6 +103,14 @@ class CannedMessage implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the actions property value. Ticket changes made in the same click (a macro). Absent on a plain text message.
+     * @return CannedMessageActions|null
+    */
+    public function getActions(): ?CannedMessageActions {
+        return $this->actions;
+    }
+
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return array<string, mixed>|null
     */
@@ -122,7 +135,7 @@ class CannedMessage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+     * Gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim and filled in when the message is used on a conversation. Empty on a macro that only changes the ticket.
      * @return string|null
     */
     public function getBody(): ?string {
@@ -152,6 +165,7 @@ class CannedMessage implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'actions' => fn(ParseNode $n) => $o->setActions($n->getObjectValue([CannedMessageActions::class, 'createFromDiscriminatorValue'])),
             'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getDateTimeValue()),
             'archivedBy' => fn(ParseNode $n) => $o->setArchivedBy($n->getStringValue()),
             'body' => fn(ParseNode $n) => $o->setBody($n->getStringValue()),
@@ -237,6 +251,7 @@ class CannedMessage implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('actions', $this->getActions());
         $writer->writeDateTimeValue('archivedAt', $this->getArchivedAt());
         $writer->writeStringValue('archivedBy', $this->getArchivedBy());
         $writer->writeStringValue('body', $this->getBody());
@@ -251,6 +266,14 @@ class CannedMessage implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('updatedBy', $this->getUpdatedBy());
         $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the actions property value. Ticket changes made in the same click (a macro). Absent on a plain text message.
+     * @param CannedMessageActions|null $value Value to set for the actions property.
+    */
+    public function setActions(?CannedMessageActions $value): void {
+        $this->actions = $value;
     }
 
     /**
@@ -278,7 +301,7 @@ class CannedMessage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+     * Sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim and filled in when the message is used on a conversation. Empty on a macro that only changes the ticket.
      * @param string|null $value Value to set for the body property.
     */
     public function setBody(?string $value): void {

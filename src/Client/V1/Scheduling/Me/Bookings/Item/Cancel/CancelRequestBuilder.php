@@ -4,7 +4,7 @@ namespace MarketCanopy\Sdk\Client\V1\Scheduling\Me\Bookings\Item\Cancel;
 
 use Exception;
 use Http\Promise\Promise;
-use MarketCanopy\Sdk\Client\Models\CancelSchedulingBooking;
+use MarketCanopy\Sdk\Client\Models\CancelOwnSchedulingBooking;
 use MarketCanopy\Sdk\Client\Models\ErrorEnvelopeResponse;
 use MarketCanopy\Sdk\Client\Models\SchedulingBooking;
 use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
@@ -33,12 +33,12 @@ class CancelRequestBuilder extends BaseRequestBuilder
 
     /**
      * Cancel one of the current user's bookings
-     * @param CancelSchedulingBooking $body The request body
+     * @param CancelOwnSchedulingBooking $body The request body
      * @param CancelRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<SchedulingBooking|null>
      * @throws Exception
     */
-    public function post(CancelSchedulingBooking $body, ?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+    public function post(CancelOwnSchedulingBooking $body, ?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '401' => [ErrorEnvelopeResponse::class, 'createFromDiscriminatorValue'],
@@ -50,11 +50,11 @@ class CancelRequestBuilder extends BaseRequestBuilder
 
     /**
      * Cancel one of the current user's bookings
-     * @param CancelSchedulingBooking $body The request body
+     * @param CancelOwnSchedulingBooking $body The request body
      * @param CancelRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(CancelSchedulingBooking $body, ?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(CancelOwnSchedulingBooking $body, ?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

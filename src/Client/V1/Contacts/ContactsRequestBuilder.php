@@ -84,7 +84,7 @@ class ContactsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,filterId*,limit*,ownerUserId*,page*,search*,sortBy*,sortOrder*}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/v1/contacts{?contactPhone*,createdBy*,dateFrom*,dateTo*,faxPhone*,filterId*,hotLeads*,ids*,limit*,ownerUserId*,page*,search*,sortBy*,sortOrder*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {

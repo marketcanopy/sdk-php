@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class CancelSchedulingBooking implements AdditionalDataHolder, Parsable 
+class FormPaymentProductInput implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,12 +15,17 @@ class CancelSchedulingBooking implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $reason Why the booking is being cancelled. Optional here, but Cal requires a reason, so one naming who cancelled is substituted when this is absent.
+     * @var float|null $maxPerPerson The maxPerPerson property
     */
-    private ?string $reason = null;
+    private ?float $maxPerPerson = null;
     
     /**
-     * Instantiates a new CancelSchedulingBooking and sets the default values.
+     * @var string|null $productId The productId property
+    */
+    private ?string $productId = null;
+    
+    /**
+     * Instantiates a new FormPaymentProductInput and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -29,10 +34,10 @@ class CancelSchedulingBooking implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return CancelSchedulingBooking
+     * @return FormPaymentProductInput
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): CancelSchedulingBooking {
-        return new CancelSchedulingBooking();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): FormPaymentProductInput {
+        return new FormPaymentProductInput();
     }
 
     /**
@@ -50,16 +55,25 @@ class CancelSchedulingBooking implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
+            'maxPerPerson' => fn(ParseNode $n) => $o->setMaxPerPerson($n->getFloatValue()),
+            'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
         ];
     }
 
     /**
-     * Gets the reason property value. Why the booking is being cancelled. Optional here, but Cal requires a reason, so one naming who cancelled is substituted when this is absent.
+     * Gets the maxPerPerson property value. The maxPerPerson property
+     * @return float|null
+    */
+    public function getMaxPerPerson(): ?float {
+        return $this->maxPerPerson;
+    }
+
+    /**
+     * Gets the productId property value. The productId property
      * @return string|null
     */
-    public function getReason(): ?string {
-        return $this->reason;
+    public function getProductId(): ?string {
+        return $this->productId;
     }
 
     /**
@@ -67,7 +81,8 @@ class CancelSchedulingBooking implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeStringValue('reason', $this->getReason());
+        $writer->writeFloatValue('maxPerPerson', $this->getMaxPerPerson());
+        $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -80,11 +95,19 @@ class CancelSchedulingBooking implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the reason property value. Why the booking is being cancelled. Optional here, but Cal requires a reason, so one naming who cancelled is substituted when this is absent.
-     * @param string|null $value Value to set for the reason property.
+     * Sets the maxPerPerson property value. The maxPerPerson property
+     * @param float|null $value Value to set for the maxPerPerson property.
     */
-    public function setReason(?string $value): void {
-        $this->reason = $value;
+    public function setMaxPerPerson(?float $value): void {
+        $this->maxPerPerson = $value;
+    }
+
+    /**
+     * Sets the productId property value. The productId property
+     * @param string|null $value Value to set for the productId property.
+    */
+    public function setProductId(?string $value): void {
+        $this->productId = $value;
     }
 
 }

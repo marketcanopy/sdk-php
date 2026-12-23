@@ -296,4 +296,23 @@ class AdminAuditEvent_action extends Enum {
     public const SITE_HOSTING_CONTENT_DELETED = "site.hosting.content_deleted";
     public const SITE_HOSTING_CHANGED = "site.hosting.changed";
     public const CONTACT_EXPORTED = "contact.exported";
+    public const VAULT_ORGANIZATION_SET_UP = "vault.organization.set_up";
+    public const VAULT_ORGANIZATION_POLICY_CHANGED = "vault.organization.policy_changed";
+    public const VAULT_RECOVERY_GROUP_REPLACED = "vault.recovery_group.replaced";
+    public const VAULT_CERTIFICATES_ADDED = "vault.certificates.added";
+    public const VAULT_RECOVERY_STARTED = "vault.recovery.started";
+    public const VAULT_RECOVERY_OPENED = "vault.recovery.opened";
+    public const VAULT_RECOVERY_APPROVED = "vault.recovery.approved";
+    public const VAULT_RECOVERY_DECLINED = "vault.recovery.declined";
+    public const VAULT_RECOVERY_FINISHED = "vault.recovery.finished";
+    public const VAULT_ACCOUNT_REPLACED = "vault.account.replaced";
+    public const VAULT_ACCOUNT_ESCROW_REPLACED = "vault.account.escrow_replaced";
+    public const VAULT_ACCOUNT_STARTED_OVER = "vault.account.started_over";
+    public const VAULT_DEVICE_ADDED = "vault.device.added";
+    public const VAULT_DEVICE_REMOVED = "vault.device.removed";
+    public const VAULT_VAULT_RECOVERED = "vault.vault.recovered";
+    public const VAULT_VAULT_RESUMED = "vault.vault.resumed";
+    public const VAULT_VAULT_CAUGHT_UP = "vault.vault.caught_up";
+    public const VAULT_VAULT_DELETED = "vault.vault.deleted";
+    public const VAULT_SWITCHES_CHANGED = "vault.switches.changed";
 }

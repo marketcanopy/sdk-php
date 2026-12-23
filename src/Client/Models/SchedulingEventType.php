@@ -75,6 +75,11 @@ class SchedulingEventType implements AdditionalDataHolder, Parsable
     private ?float $minimumBookingNotice = null;
     
     /**
+     * @var SchedulingEventTypePayment|null $payment Absent when nothing is paid when booking
+    */
+    private ?SchedulingEventTypePayment $payment = null;
+    
+    /**
      * @var string|null $title The title property
     */
     private ?string $title = null;
@@ -170,6 +175,7 @@ class SchedulingEventType implements AdditionalDataHolder, Parsable
             'lengthInMinutes' => fn(ParseNode $n) => $o->setLengthInMinutes($n->getFloatValue()),
             'listed' => fn(ParseNode $n) => $o->setListed($n->getBooleanValue()),
             'minimumBookingNotice' => fn(ParseNode $n) => $o->setMinimumBookingNotice($n->getFloatValue()),
+            'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([SchedulingEventTypePayment::class, 'createFromDiscriminatorValue'])),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
         ];
     }
@@ -223,6 +229,14 @@ class SchedulingEventType implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the payment property value. Absent when nothing is paid when booking
+     * @return SchedulingEventTypePayment|null
+    */
+    public function getPayment(): ?SchedulingEventTypePayment {
+        return $this->payment;
+    }
+
+    /**
      * Gets the title property value. The title property
      * @return string|null
     */
@@ -247,6 +261,7 @@ class SchedulingEventType implements AdditionalDataHolder, Parsable
         $writer->writeFloatValue('lengthInMinutes', $this->getLengthInMinutes());
         $writer->writeBooleanValue('listed', $this->getListed());
         $writer->writeFloatValue('minimumBookingNotice', $this->getMinimumBookingNotice());
+        $writer->writeObjectValue('payment', $this->getPayment());
         $writer->writeStringValue('title', $this->getTitle());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -353,6 +368,14 @@ class SchedulingEventType implements AdditionalDataHolder, Parsable
     */
     public function setMinimumBookingNotice(?float $value): void {
         $this->minimumBookingNotice = $value;
+    }
+
+    /**
+     * Sets the payment property value. Absent when nothing is paid when booking
+     * @param SchedulingEventTypePayment|null $value Value to set for the payment property.
+    */
+    public function setPayment(?SchedulingEventTypePayment $value): void {
+        $this->payment = $value;
     }
 
     /**

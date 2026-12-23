@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class CarrierAppointmentBrowserCredentialField implements AdditionalDataHolder, Parsable 
+class OrganizationConversationsTopics implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,29 +15,25 @@ class CarrierAppointmentBrowserCredentialField implements AdditionalDataHolder, 
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $alias The alias the playbook refers to, e.g. `username`
+     * @var bool|null $enabled Sort every conversation by what the customer asked, with the utility model, charged to the organization.
     */
-    private ?string $alias = null;
+    private ?bool $enabled = null;
     
     /**
-     * @var string|null $dataKey For an inline credential: the key inside the credential's encrypted data
-    */
-    private ?string $dataKey = null;
-    
-    /**
-     * Instantiates a new CarrierAppointmentBrowserCredentialField and sets the default values.
+     * Instantiates a new OrganizationConversationsTopics and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
+        $this->setEnabled(false);
     }
 
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return CarrierAppointmentBrowserCredentialField
+     * @return OrganizationConversationsTopics
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): CarrierAppointmentBrowserCredentialField {
-        return new CarrierAppointmentBrowserCredentialField();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): OrganizationConversationsTopics {
+        return new OrganizationConversationsTopics();
     }
 
     /**
@@ -49,19 +45,11 @@ class CarrierAppointmentBrowserCredentialField implements AdditionalDataHolder, 
     }
 
     /**
-     * Gets the alias property value. The alias the playbook refers to, e.g. `username`
-     * @return string|null
+     * Gets the enabled property value. Sort every conversation by what the customer asked, with the utility model, charged to the organization.
+     * @return bool|null
     */
-    public function getAlias(): ?string {
-        return $this->alias;
-    }
-
-    /**
-     * Gets the dataKey property value. For an inline credential: the key inside the credential's encrypted data
-     * @return string|null
-    */
-    public function getDataKey(): ?string {
-        return $this->dataKey;
+    public function getEnabled(): ?bool {
+        return $this->enabled;
     }
 
     /**
@@ -71,8 +59,7 @@ class CarrierAppointmentBrowserCredentialField implements AdditionalDataHolder, 
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'alias' => fn(ParseNode $n) => $o->setAlias($n->getStringValue()),
-            'dataKey' => fn(ParseNode $n) => $o->setDataKey($n->getStringValue()),
+            'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
         ];
     }
 
@@ -81,8 +68,7 @@ class CarrierAppointmentBrowserCredentialField implements AdditionalDataHolder, 
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeStringValue('alias', $this->getAlias());
-        $writer->writeStringValue('dataKey', $this->getDataKey());
+        $writer->writeBooleanValue('enabled', $this->getEnabled());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -95,19 +81,11 @@ class CarrierAppointmentBrowserCredentialField implements AdditionalDataHolder, 
     }
 
     /**
-     * Sets the alias property value. The alias the playbook refers to, e.g. `username`
-     * @param string|null $value Value to set for the alias property.
+     * Sets the enabled property value. Sort every conversation by what the customer asked, with the utility model, charged to the organization.
+     * @param bool|null $value Value to set for the enabled property.
     */
-    public function setAlias(?string $value): void {
-        $this->alias = $value;
-    }
-
-    /**
-     * Sets the dataKey property value. For an inline credential: the key inside the credential's encrypted data
-     * @param string|null $value Value to set for the dataKey property.
-    */
-    public function setDataKey(?string $value): void {
-        $this->dataKey = $value;
+    public function setEnabled(?bool $value): void {
+        $this->enabled = $value;
     }
 
 }

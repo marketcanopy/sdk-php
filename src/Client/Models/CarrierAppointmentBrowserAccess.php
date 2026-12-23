@@ -21,16 +21,6 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     private ?DateTime $connectionUpdatedAt = null;
     
     /**
-     * @var ObjectId|null $credentialId Saved organization credential id
-    */
-    private ?ObjectId $credentialId = null;
-    
-    /**
-     * @var array<CarrierAppointmentBrowserCredentialField>|null $fields The fields property
-    */
-    private ?array $fields = null;
-    
-    /**
      * @var CarrierAppointmentBrowserAccess_inputs|null $inputs Values for the playbook's named appointment inputs (producer code, agency id). Not secrets.
     */
     private ?CarrierAppointmentBrowserAccess_inputs $inputs = null;
@@ -56,9 +46,9 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     private ?CarrierAppointmentBrowserAccess_loginStatus $loginStatus = null;
     
     /**
-     * @var CarrierAppointmentBrowserAccess_source|null $source The source property
+     * @var ObjectId|null $signInId The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
     */
-    private ?CarrierAppointmentBrowserAccess_source $source = null;
+    private ?ObjectId $signInId = null;
     
     /**
      * Instantiates a new CarrierAppointmentBrowserAccess and sets the default values.
@@ -94,14 +84,6 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the credentialId property value. Saved organization credential id
-     * @return ObjectId|null
-    */
-    public function getCredentialId(): ?ObjectId {
-        return $this->credentialId;
-    }
-
-    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -109,23 +91,13 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'connectionUpdatedAt' => fn(ParseNode $n) => $o->setConnectionUpdatedAt($n->getDateTimeValue()),
-            'credentialId' => fn(ParseNode $n) => $o->setCredentialId($n->getObjectValue([ObjectId::class, 'createFromDiscriminatorValue'])),
-            'fields' => fn(ParseNode $n) => $o->setFields($n->getCollectionOfObjectValues([CarrierAppointmentBrowserCredentialField::class, 'createFromDiscriminatorValue'])),
             'inputs' => fn(ParseNode $n) => $o->setInputs($n->getObjectValue([CarrierAppointmentBrowserAccess_inputs::class, 'createFromDiscriminatorValue'])),
             'instructions' => fn(ParseNode $n) => $o->setInstructions($n->getStringValue()),
             'lastLoginError' => fn(ParseNode $n) => $o->setLastLoginError($n->getStringValue()),
             'lastVerifiedAt' => fn(ParseNode $n) => $o->setLastVerifiedAt($n->getDateTimeValue()),
             'loginStatus' => fn(ParseNode $n) => $o->setLoginStatus($n->getEnumValue(CarrierAppointmentBrowserAccess_loginStatus::class)),
-            'source' => fn(ParseNode $n) => $o->setSource($n->getEnumValue(CarrierAppointmentBrowserAccess_source::class)),
+            'signInId' => fn(ParseNode $n) => $o->setSignInId($n->getObjectValue([ObjectId::class, 'createFromDiscriminatorValue'])),
         ];
-    }
-
-    /**
-     * Gets the fields property value. The fields property
-     * @return array<CarrierAppointmentBrowserCredentialField>|null
-    */
-    public function getFields(): ?array {
-        return $this->fields;
     }
 
     /**
@@ -169,11 +141,11 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the source property value. The source property
-     * @return CarrierAppointmentBrowserAccess_source|null
+     * Gets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+     * @return ObjectId|null
     */
-    public function getSource(): ?CarrierAppointmentBrowserAccess_source {
-        return $this->source;
+    public function getSignInId(): ?ObjectId {
+        return $this->signInId;
     }
 
     /**
@@ -182,14 +154,12 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeDateTimeValue('connectionUpdatedAt', $this->getConnectionUpdatedAt());
-        $writer->writeObjectValue('credentialId', $this->getCredentialId());
-        $writer->writeCollectionOfObjectValues('fields', $this->getFields());
         $writer->writeObjectValue('inputs', $this->getInputs());
         $writer->writeStringValue('instructions', $this->getInstructions());
         $writer->writeStringValue('lastLoginError', $this->getLastLoginError());
         $writer->writeDateTimeValue('lastVerifiedAt', $this->getLastVerifiedAt());
         $writer->writeEnumValue('loginStatus', $this->getLoginStatus());
-        $writer->writeEnumValue('source', $this->getSource());
+        $writer->writeObjectValue('signInId', $this->getSignInId());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -207,22 +177,6 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     */
     public function setConnectionUpdatedAt(?DateTime $value): void {
         $this->connectionUpdatedAt = $value;
-    }
-
-    /**
-     * Sets the credentialId property value. Saved organization credential id
-     * @param ObjectId|null $value Value to set for the credentialId property.
-    */
-    public function setCredentialId(?ObjectId $value): void {
-        $this->credentialId = $value;
-    }
-
-    /**
-     * Sets the fields property value. The fields property
-     * @param array<CarrierAppointmentBrowserCredentialField>|null $value Value to set for the fields property.
-    */
-    public function setFields(?array $value): void {
-        $this->fields = $value;
     }
 
     /**
@@ -266,11 +220,11 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the source property value. The source property
-     * @param CarrierAppointmentBrowserAccess_source|null $value Value to set for the source property.
+     * Sets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+     * @param ObjectId|null $value Value to set for the signInId property.
     */
-    public function setSource(?CarrierAppointmentBrowserAccess_source $value): void {
-        $this->source = $value;
+    public function setSignInId(?ObjectId $value): void {
+        $this->signInId = $value;
     }
 
 }

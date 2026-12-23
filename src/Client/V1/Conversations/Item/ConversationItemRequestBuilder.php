@@ -11,12 +11,18 @@ use MarketCanopy\Sdk\Client\V1\Conversations\Item\Block\BlockRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Close\CloseRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\EmailReply\EmailReplyRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\HandBackToAgent\HandBackToAgentRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\Item\Macros\MacrosRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\Item\Merge\MergeRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\Item\MergeCandidates\MergeCandidatesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Messages\MessagesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Notes\NotesRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Pin\PinRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Promote\PromoteRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Read\ReadRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Reopen\ReopenRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\Item\SideConversations\SideConversationsRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\Item\Split\SplitRequestBuilder;
+use MarketCanopy\Sdk\Client\V1\Conversations\Item\Triage\TriageRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Unblock\UnblockRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Unpin\UnpinRequestBuilder;
 use MarketCanopy\Sdk\Client\V1\Conversations\Item\Unread\UnreadRequestBuilder;
@@ -59,6 +65,27 @@ class ConversationItemRequestBuilder extends BaseRequestBuilder
     }
     
     /**
+     * The macros property
+    */
+    public function macros(): MacrosRequestBuilder {
+        return new MacrosRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The merge property
+    */
+    public function merge(): MergeRequestBuilder {
+        return new MergeRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The mergeCandidates property
+    */
+    public function mergeCandidates(): MergeCandidatesRequestBuilder {
+        return new MergeCandidatesRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
      * The messages property
     */
     public function messages(): MessagesRequestBuilder {
@@ -98,6 +125,27 @@ class ConversationItemRequestBuilder extends BaseRequestBuilder
     */
     public function reopen(): ReopenRequestBuilder {
         return new ReopenRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The sideConversations property
+    */
+    public function sideConversations(): SideConversationsRequestBuilder {
+        return new SideConversationsRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The split property
+    */
+    public function split(): SplitRequestBuilder {
+        return new SplitRequestBuilder($this->pathParameters, $this->requestAdapter);
+    }
+    
+    /**
+     * The triage property
+    */
+    public function triage(): TriageRequestBuilder {
+        return new TriageRequestBuilder($this->pathParameters, $this->requestAdapter);
     }
     
     /**

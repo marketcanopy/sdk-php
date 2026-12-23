@@ -30,6 +30,11 @@ class UpdateLeadSource implements AdditionalDataHolder, Parsable
     private ?string $gclid = null;
     
     /**
+     * @var string|null $landingUrl The first page of the visit, without its query string
+    */
+    private ?string $landingUrl = null;
+    
+    /**
      * @var string|null $msclkid Microsoft Ads click ID (msclkid) captured for attribution
     */
     private ?string $msclkid = null;
@@ -99,6 +104,7 @@ class UpdateLeadSource implements AdditionalDataHolder, Parsable
             'channel' => fn(ParseNode $n) => $o->setChannel($n->getEnumValue(UpdateLeadSource_channel::class)),
             'embedId' => fn(ParseNode $n) => $o->setEmbedId($n->getStringValue()),
             'gclid' => fn(ParseNode $n) => $o->setGclid($n->getStringValue()),
+            'landingUrl' => fn(ParseNode $n) => $o->setLandingUrl($n->getStringValue()),
             'msclkid' => fn(ParseNode $n) => $o->setMsclkid($n->getStringValue()),
             'originOrgId' => fn(ParseNode $n) => $o->setOriginOrgId($n->getStringValue()),
             'referrerUrl' => fn(ParseNode $n) => $o->setReferrerUrl($n->getStringValue()),
@@ -112,6 +118,14 @@ class UpdateLeadSource implements AdditionalDataHolder, Parsable
     */
     public function getGclid(): ?string {
         return $this->gclid;
+    }
+
+    /**
+     * Gets the landingUrl property value. The first page of the visit, without its query string
+     * @return string|null
+    */
+    public function getLandingUrl(): ?string {
+        return $this->landingUrl;
     }
 
     /**
@@ -154,6 +168,7 @@ class UpdateLeadSource implements AdditionalDataHolder, Parsable
         $writer->writeEnumValue('channel', $this->getChannel());
         $writer->writeStringValue('embedId', $this->getEmbedId());
         $writer->writeStringValue('gclid', $this->getGclid());
+        $writer->writeStringValue('landingUrl', $this->getLandingUrl());
         $writer->writeStringValue('msclkid', $this->getMsclkid());
         $writer->writeStringValue('originOrgId', $this->getOriginOrgId());
         $writer->writeStringValue('referrerUrl', $this->getReferrerUrl());
@@ -191,6 +206,14 @@ class UpdateLeadSource implements AdditionalDataHolder, Parsable
     */
     public function setGclid(?string $value): void {
         $this->gclid = $value;
+    }
+
+    /**
+     * Sets the landingUrl property value. The first page of the visit, without its query string
+     * @param string|null $value Value to set for the landingUrl property.
+    */
+    public function setLandingUrl(?string $value): void {
+        $this->landingUrl = $value;
     }
 
     /**

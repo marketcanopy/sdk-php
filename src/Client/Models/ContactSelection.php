@@ -26,6 +26,11 @@ class ContactSelection implements AdditionalDataHolder, Parsable
     private ?string $filterId = null;
     
     /**
+     * @var bool|null $hotLeads Only what the Hot leads list shows
+    */
+    private ?bool $hotLeads = null;
+    
+    /**
      * @var string|null $ownerUserId Owner filter: a member id, me or none
     */
     private ?string $ownerUserId = null;
@@ -83,6 +88,7 @@ class ContactSelection implements AdditionalDataHolder, Parsable
                 $this->setContactIds($val);
             },
             'filterId' => fn(ParseNode $n) => $o->setFilterId($n->getStringValue()),
+            'hotLeads' => fn(ParseNode $n) => $o->setHotLeads($n->getBooleanValue()),
             'ownerUserId' => fn(ParseNode $n) => $o->setOwnerUserId($n->getStringValue()),
             'search' => fn(ParseNode $n) => $o->setSearch($n->getStringValue()),
         ];
@@ -94,6 +100,14 @@ class ContactSelection implements AdditionalDataHolder, Parsable
     */
     public function getFilterId(): ?string {
         return $this->filterId;
+    }
+
+    /**
+     * Gets the hotLeads property value. Only what the Hot leads list shows
+     * @return bool|null
+    */
+    public function getHotLeads(): ?bool {
+        return $this->hotLeads;
     }
 
     /**
@@ -119,6 +133,7 @@ class ContactSelection implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfPrimitiveValues('contactIds', $this->getContactIds());
         $writer->writeStringValue('filterId', $this->getFilterId());
+        $writer->writeBooleanValue('hotLeads', $this->getHotLeads());
         $writer->writeStringValue('ownerUserId', $this->getOwnerUserId());
         $writer->writeStringValue('search', $this->getSearch());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -146,6 +161,14 @@ class ContactSelection implements AdditionalDataHolder, Parsable
     */
     public function setFilterId(?string $value): void {
         $this->filterId = $value;
+    }
+
+    /**
+     * Sets the hotLeads property value. Only what the Hot leads list shows
+     * @param bool|null $value Value to set for the hotLeads property.
+    */
+    public function setHotLeads(?bool $value): void {
+        $this->hotLeads = $value;
     }
 
     /**

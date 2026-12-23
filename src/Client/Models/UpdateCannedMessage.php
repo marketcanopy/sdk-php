@@ -10,12 +10,17 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateCannedMessage implements AdditionalDataHolder, Parsable 
 {
     /**
+     * @var UpdateCannedMessage_actions|null $actions Ticket changes made in the same click (a macro). `null` on an update removes them.
+    */
+    private ?UpdateCannedMessage_actions $actions = null;
+    
+    /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $body Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+     * @var string|null $body Message body inserted into the composer. Placeholders such as {{first_name}} are filled in when the message is used on a conversation. Required unless `actions` changes something.
     */
     private ?string $body = null;
     
@@ -51,6 +56,14 @@ class UpdateCannedMessage implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the actions property value. Ticket changes made in the same click (a macro). `null` on an update removes them.
+     * @return UpdateCannedMessage_actions|null
+    */
+    public function getActions(): ?UpdateCannedMessage_actions {
+        return $this->actions;
+    }
+
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return array<string, mixed>|null
     */
@@ -59,7 +72,7 @@ class UpdateCannedMessage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+     * Gets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are filled in when the message is used on a conversation. Required unless `actions` changes something.
      * @return string|null
     */
     public function getBody(): ?string {
@@ -73,6 +86,7 @@ class UpdateCannedMessage implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'actions' => fn(ParseNode $n) => $o->setActions($n->getObjectValue([UpdateCannedMessage_actions::class, 'createFromDiscriminatorValue'])),
             'body' => fn(ParseNode $n) => $o->setBody($n->getStringValue()),
             'label' => fn(ParseNode $n) => $o->setLabel($n->getStringValue()),
             'shortcut' => fn(ParseNode $n) => $o->setShortcut($n->getStringValue()),
@@ -109,11 +123,20 @@ class UpdateCannedMessage implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('actions', $this->getActions());
         $writer->writeStringValue('body', $this->getBody());
         $writer->writeStringValue('label', $this->getLabel());
         $writer->writeStringValue('shortcut', $this->getShortcut());
         $writer->writeCollectionOfEnumValues('types', $this->getTypes());
         $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the actions property value. Ticket changes made in the same click (a macro). `null` on an update removes them.
+     * @param UpdateCannedMessage_actions|null $value Value to set for the actions property.
+    */
+    public function setActions(?UpdateCannedMessage_actions $value): void {
+        $this->actions = $value;
     }
 
     /**
@@ -125,7 +148,7 @@ class UpdateCannedMessage implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are stored verbatim.
+     * Sets the body property value. Message body inserted into the composer. Placeholders such as {{first_name}} are filled in when the message is used on a conversation. Required unless `actions` changes something.
      * @param string|null $value Value to set for the body property.
     */
     public function setBody(?string $value): void {
