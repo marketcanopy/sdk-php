@@ -300,6 +300,8 @@ class AdminAuditEvent_action extends Enum {
     public const VAULT_ORGANIZATION_POLICY_CHANGED = "vault.organization.policy_changed";
     public const VAULT_RECOVERY_GROUP_REPLACED = "vault.recovery_group.replaced";
     public const VAULT_CERTIFICATES_ADDED = "vault.certificates.added";
+    public const VAULT_MACHINE_ADDED = "vault.machine.added";
+    public const VAULT_MACHINE_REMOVED = "vault.machine.removed";
     public const VAULT_RECOVERY_STARTED = "vault.recovery.started";
     public const VAULT_RECOVERY_OPENED = "vault.recovery.opened";
     public const VAULT_RECOVERY_APPROVED = "vault.recovery.approved";
@@ -314,5 +316,15 @@ class AdminAuditEvent_action extends Enum {
     public const VAULT_VAULT_RESUMED = "vault.vault.resumed";
     public const VAULT_VAULT_CAUGHT_UP = "vault.vault.caught_up";
     public const VAULT_VAULT_DELETED = "vault.vault.deleted";
+    public const VAULT_AGENT_REQUEST_APPROVED = "vault.agent_request.approved";
+    public const VAULT_AGENT_REQUEST_DECLINED = "vault.agent_request.declined";
     public const VAULT_SWITCHES_CHANGED = "vault.switches.changed";
+    public const SIGN_IN_APP_CREATED = "sign_in_app.created";
+    public const SIGN_IN_APP_UPDATED = "sign_in_app.updated";
+    public const SIGN_IN_APP_DELETED = "sign_in_app.deleted";
+    public const SIGN_IN_APP_KEY_ADDED = "sign_in_app.key_added";
+    public const SIGN_IN_APP_KEY_REMOVED = "sign_in_app.key_removed";
+    public const SIGN_IN_APP_CUSTOMER_SAVED = "sign_in_app.customer_saved";
+    public const SIGN_IN_APP_CUSTOMER_REPLACED = "sign_in_app.customer_replaced";
+    public const SIGN_IN_APP_CUSTOMER_REMOVED = "sign_in_app.customer_removed";
 }

@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Enum;
 
 class LeadScoreReasonKind extends Enum {
     public const ASKED_FOR_CONTACT = "asked_for_contact";
+    public const PAYMENT_UNFINISHED = "payment_unfinished";
     public const FORM_SUBMITTED = "form_submitted";
     public const QUOTE_ENGAGED = "quote_engaged";
     public const FORM_UNFINISHED = "form_unfinished";

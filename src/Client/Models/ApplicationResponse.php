@@ -86,6 +86,11 @@ class ApplicationResponse implements AdditionalDataHolder, Parsable
     private ?string $leadId = null;
     
     /**
+     * @var ApplicationNextStep|null $nextStep Why an open application needs someone, and what to do. Absent when it is bought or closed, or the person is not scored. Sort by `nextStep` for who to contact first.
+    */
+    private ?ApplicationNextStep $nextStep = null;
+    
+    /**
      * @var string|null $organizationId The organizationId property
     */
     private ?string $organizationId = null;
@@ -267,6 +272,7 @@ class ApplicationResponse implements AdditionalDataHolder, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'lastSectionKey' => fn(ParseNode $n) => $o->setLastSectionKey($n->getStringValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
+            'nextStep' => fn(ParseNode $n) => $o->setNextStep($n->getObjectValue([ApplicationNextStep::class, 'createFromDiscriminatorValue'])),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'paymentPlan' => fn(ParseNode $n) => $o->setPaymentPlan($n->getObjectValue([PaymentPlanSummary::class, 'createFromDiscriminatorValue'])),
             'product' => fn(ParseNode $n) => $o->setProduct($n->getObjectValue([InsuranceProduct::class, 'createFromDiscriminatorValue'])),
@@ -321,6 +327,14 @@ class ApplicationResponse implements AdditionalDataHolder, Parsable
     */
     public function getLeadId(): ?string {
         return $this->leadId;
+    }
+
+    /**
+     * Gets the nextStep property value. Why an open application needs someone, and what to do. Absent when it is bought or closed, or the person is not scored. Sort by `nextStep` for who to contact first.
+     * @return ApplicationNextStep|null
+    */
+    public function getNextStep(): ?ApplicationNextStep {
+        return $this->nextStep;
     }
 
     /**
@@ -446,6 +460,7 @@ class ApplicationResponse implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('lastSectionKey', $this->getLastSectionKey());
         $writer->writeStringValue('leadId', $this->getLeadId());
+        $writer->writeObjectValue('nextStep', $this->getNextStep());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeObjectValue('paymentPlan', $this->getPaymentPlan());
         $writer->writeObjectValue('product', $this->getProduct());
@@ -580,6 +595,14 @@ class ApplicationResponse implements AdditionalDataHolder, Parsable
     */
     public function setLeadId(?string $value): void {
         $this->leadId = $value;
+    }
+
+    /**
+     * Sets the nextStep property value. Why an open application needs someone, and what to do. Absent when it is bought or closed, or the person is not scored. Sort by `nextStep` for who to contact first.
+     * @param ApplicationNextStep|null $value Value to set for the nextStep property.
+    */
+    public function setNextStep(?ApplicationNextStep $value): void {
+        $this->nextStep = $value;
     }
 
     /**

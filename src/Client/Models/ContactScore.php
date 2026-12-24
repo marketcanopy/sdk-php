@@ -36,6 +36,11 @@ class ContactScore implements AdditionalDataHolder, Parsable
     private ?float $fit = null;
     
     /**
+     * @var DateTime|null $purchasedAt When the person last bought. Set only while they ask for nothing else, so they are a customer and not a lead: show this instead of the score.
+    */
+    private ?DateTime $purchasedAt = null;
+    
+    /**
      * @var array<ContactScoreReason>|null $reasons What the score is made of, largest first
     */
     private ?array $reasons = null;
@@ -109,6 +114,7 @@ class ContactScore implements AdditionalDataHolder, Parsable
             'askedUntil' => fn(ParseNode $n) => $o->setAskedUntil($n->getDateTimeValue()),
             'band' => fn(ParseNode $n) => $o->setBand($n->getEnumValue(LeadScoreBand::class)),
             'fit' => fn(ParseNode $n) => $o->setFit($n->getFloatValue()),
+            'purchasedAt' => fn(ParseNode $n) => $o->setPurchasedAt($n->getDateTimeValue()),
             'reasons' => fn(ParseNode $n) => $o->setReasons($n->getCollectionOfObjectValues([ContactScoreReason::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getDateTimeValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getFloatValue()),
@@ -121,6 +127,14 @@ class ContactScore implements AdditionalDataHolder, Parsable
     */
     public function getFit(): ?float {
         return $this->fit;
+    }
+
+    /**
+     * Gets the purchasedAt property value. When the person last bought. Set only while they ask for nothing else, so they are a customer and not a lead: show this instead of the score.
+     * @return DateTime|null
+    */
+    public function getPurchasedAt(): ?DateTime {
+        return $this->purchasedAt;
     }
 
     /**
@@ -156,6 +170,7 @@ class ContactScore implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('askedUntil', $this->getAskedUntil());
         $writer->writeEnumValue('band', $this->getBand());
         $writer->writeFloatValue('fit', $this->getFit());
+        $writer->writeDateTimeValue('purchasedAt', $this->getPurchasedAt());
         $writer->writeCollectionOfObjectValues('reasons', $this->getReasons());
         $writer->writeDateTimeValue('updatedAt', $this->getUpdatedAt());
         $writer->writeFloatValue('value', $this->getValue());
@@ -200,6 +215,14 @@ class ContactScore implements AdditionalDataHolder, Parsable
     */
     public function setFit(?float $value): void {
         $this->fit = $value;
+    }
+
+    /**
+     * Sets the purchasedAt property value. When the person last bought. Set only while they ask for nothing else, so they are a customer and not a lead: show this instead of the score.
+     * @param DateTime|null $value Value to set for the purchasedAt property.
+    */
+    public function setPurchasedAt(?DateTime $value): void {
+        $this->purchasedAt = $value;
     }
 
     /**

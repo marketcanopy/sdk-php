@@ -126,6 +126,11 @@ class Application implements AdditionalDataHolder, Parsable
     private ?string $leadId = null;
     
     /**
+     * @var ApplicationNextStep|null $nextStep The nextStep property
+    */
+    private ?ApplicationNextStep $nextStep = null;
+    
+    /**
      * @var string|null $organizationId Organization ID (tenant boundary)
     */
     private ?string $organizationId = null;
@@ -334,6 +339,7 @@ class Application implements AdditionalDataHolder, Parsable
             'lastDialerOutcome' => fn(ParseNode $n) => $o->setLastDialerOutcome($n->getEnumValue(Application_lastDialerOutcome::class)),
             'lastSectionKey' => fn(ParseNode $n) => $o->setLastSectionKey($n->getStringValue()),
             'leadId' => fn(ParseNode $n) => $o->setLeadId($n->getStringValue()),
+            'nextStep' => fn(ParseNode $n) => $o->setNextStep($n->getObjectValue([ApplicationNextStep::class, 'createFromDiscriminatorValue'])),
             'organizationId' => fn(ParseNode $n) => $o->setOrganizationId($n->getStringValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'publicEditUnlockedAt' => fn(ParseNode $n) => $o->setPublicEditUnlockedAt($n->getObjectValue([Application_publicEditUnlockedAt::class, 'createFromDiscriminatorValue'])),
@@ -417,6 +423,14 @@ class Application implements AdditionalDataHolder, Parsable
     */
     public function getLeadId(): ?string {
         return $this->leadId;
+    }
+
+    /**
+     * Gets the nextStep property value. The nextStep property
+     * @return ApplicationNextStep|null
+    */
+    public function getNextStep(): ?ApplicationNextStep {
+        return $this->nextStep;
     }
 
     /**
@@ -526,6 +540,7 @@ class Application implements AdditionalDataHolder, Parsable
         $writer->writeEnumValue('lastDialerOutcome', $this->getLastDialerOutcome());
         $writer->writeStringValue('lastSectionKey', $this->getLastSectionKey());
         $writer->writeStringValue('leadId', $this->getLeadId());
+        $writer->writeObjectValue('nextStep', $this->getNextStep());
         $writer->writeStringValue('organizationId', $this->getOrganizationId());
         $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeObjectValue('publicEditUnlockedAt', $this->getPublicEditUnlockedAt());
@@ -721,6 +736,14 @@ class Application implements AdditionalDataHolder, Parsable
     */
     public function setLeadId(?string $value): void {
         $this->leadId = $value;
+    }
+
+    /**
+     * Sets the nextStep property value. The nextStep property
+     * @param ApplicationNextStep|null $value Value to set for the nextStep property.
+    */
+    public function setNextStep(?ApplicationNextStep $value): void {
+        $this->nextStep = $value;
     }
 
     /**

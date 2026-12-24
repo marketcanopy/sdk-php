@@ -76,7 +76,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     private ?array $hosts = null;
     
     /**
-     * @var string|null $location Human-readable meeting location
+     * @var string|null $location The join link, the address, or the phone number to call; see `hostingKind`
     */
     private ?string $location = null;
     
@@ -267,7 +267,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the location property value. Human-readable meeting location
+     * Gets the location property value. The join link, the address, or the phone number to call; see `hostingKind`
      * @return string|null
     */
     public function getLocation(): ?string {
@@ -454,7 +454,7 @@ class SchedulingBooking implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the location property value. Human-readable meeting location
+     * Sets the location property value. The join link, the address, or the phone number to call; see `hostingKind`
      * @param string|null $value Value to set for the location property.
     */
     public function setLocation(?string $value): void {

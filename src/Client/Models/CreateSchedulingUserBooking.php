@@ -26,6 +26,11 @@ class CreateSchedulingUserBooking implements AdditionalDataHolder, Parsable
     private ?string $attendeeName = null;
     
     /**
+     * @var string|null $attendeePhone The attendee's phone number. Required when the host calls the attendee (`attendeePhoneRequired`).
+    */
+    private ?string $attendeePhone = null;
+    
+    /**
      * @var string|null $attendeeTimeZone The attendee's IANA timezone
     */
     private ?string $attendeeTimeZone = null;
@@ -101,6 +106,14 @@ class CreateSchedulingUserBooking implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the attendeePhone property value. The attendee's phone number. Required when the host calls the attendee (`attendeePhoneRequired`).
+     * @return string|null
+    */
+    public function getAttendeePhone(): ?string {
+        return $this->attendeePhone;
+    }
+
+    /**
      * Gets the attendeeTimeZone property value. The attendee's IANA timezone
      * @return string|null
     */
@@ -125,6 +138,7 @@ class CreateSchedulingUserBooking implements AdditionalDataHolder, Parsable
         return  [
             'attendeeEmail' => fn(ParseNode $n) => $o->setAttendeeEmail($n->getStringValue()),
             'attendeeName' => fn(ParseNode $n) => $o->setAttendeeName($n->getStringValue()),
+            'attendeePhone' => fn(ParseNode $n) => $o->setAttendeePhone($n->getStringValue()),
             'attendeeTimeZone' => fn(ParseNode $n) => $o->setAttendeeTimeZone($n->getStringValue()),
             'eventTypeId' => fn(ParseNode $n) => $o->setEventTypeId($n->getStringValue()),
             'guests' => function (ParseNode $n) {
@@ -189,6 +203,7 @@ class CreateSchedulingUserBooking implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('attendeeEmail', $this->getAttendeeEmail());
         $writer->writeStringValue('attendeeName', $this->getAttendeeName());
+        $writer->writeStringValue('attendeePhone', $this->getAttendeePhone());
         $writer->writeStringValue('attendeeTimeZone', $this->getAttendeeTimeZone());
         $writer->writeStringValue('eventTypeId', $this->getEventTypeId());
         $writer->writeCollectionOfPrimitiveValues('guests', $this->getGuests());
@@ -221,6 +236,14 @@ class CreateSchedulingUserBooking implements AdditionalDataHolder, Parsable
     */
     public function setAttendeeName(?string $value): void {
         $this->attendeeName = $value;
+    }
+
+    /**
+     * Sets the attendeePhone property value. The attendee's phone number. Required when the host calls the attendee (`attendeePhoneRequired`).
+     * @param string|null $value Value to set for the attendeePhone property.
+    */
+    public function setAttendeePhone(?string $value): void {
+        $this->attendeePhone = $value;
     }
 
     /**

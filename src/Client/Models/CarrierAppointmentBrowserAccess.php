@@ -46,7 +46,7 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     private ?CarrierAppointmentBrowserAccess_loginStatus $loginStatus = null;
     
     /**
-     * @var ObjectId|null $signInId The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+     * @var ObjectId|null $signInId The saved sign-in of the organization
     */
     private ?ObjectId $signInId = null;
     
@@ -141,7 +141,7 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+     * Gets the signInId property value. The saved sign-in of the organization
      * @return ObjectId|null
     */
     public function getSignInId(): ?ObjectId {
@@ -220,7 +220,7 @@ class CarrierAppointmentBrowserAccess implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the signInId property value. The saved sign-in of the organization. Absent on an appointment that still reads the deployment 1Password vault; choose a sign-in to move it.
+     * Sets the signInId property value. The saved sign-in of the organization
      * @param ObjectId|null $value Value to set for the signInId property.
     */
     public function setSignInId(?ObjectId $value): void {

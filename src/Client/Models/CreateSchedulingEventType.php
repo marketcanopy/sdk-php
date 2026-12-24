@@ -15,6 +15,11 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $address Where you meet. Required when hostingKind is in_person.
+    */
+    private ?string $address = null;
+    
+    /**
      * @var float|null $afterEventBuffer Buffer after, in minutes
     */
     private ?float $afterEventBuffer = null;
@@ -65,6 +70,11 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     private ?SchedulingEventTypePayment $payment = null;
     
     /**
+     * @var string|null $phoneNumber With hostingKind phone: the number the attendee calls. Left out, you call the attendee, who is then asked for a number.
+    */
+    private ?string $phoneNumber = null;
+    
+    /**
      * @var string|null $title The title property
     */
     private ?string $title = null;
@@ -93,6 +103,14 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     */
     public function getAdditionalData(): ?array {
         return $this->additionalData;
+    }
+
+    /**
+     * Gets the address property value. Where you meet. Required when hostingKind is in_person.
+     * @return string|null
+    */
+    public function getAddress(): ?string {
+        return $this->address;
     }
 
     /**
@@ -142,6 +160,7 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'address' => fn(ParseNode $n) => $o->setAddress($n->getStringValue()),
             'afterEventBuffer' => fn(ParseNode $n) => $o->setAfterEventBuffer($n->getFloatValue()),
             'beforeEventBuffer' => fn(ParseNode $n) => $o->setBeforeEventBuffer($n->getFloatValue()),
             'conferencingProvider' => fn(ParseNode $n) => $o->setConferencingProvider($n->getEnumValue(CreateSchedulingEventType_conferencingProvider::class)),
@@ -152,6 +171,7 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
             'listed' => fn(ParseNode $n) => $o->setListed($n->getBooleanValue()),
             'minimumBookingNotice' => fn(ParseNode $n) => $o->setMinimumBookingNotice($n->getFloatValue()),
             'payment' => fn(ParseNode $n) => $o->setPayment($n->getObjectValue([SchedulingEventTypePayment::class, 'createFromDiscriminatorValue'])),
+            'phoneNumber' => fn(ParseNode $n) => $o->setPhoneNumber($n->getStringValue()),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
         ];
     }
@@ -197,6 +217,14 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the phoneNumber property value. With hostingKind phone: the number the attendee calls. Left out, you call the attendee, who is then asked for a number.
+     * @return string|null
+    */
+    public function getPhoneNumber(): ?string {
+        return $this->phoneNumber;
+    }
+
+    /**
      * Gets the title property value. The title property
      * @return string|null
     */
@@ -209,6 +237,7 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('address', $this->getAddress());
         $writer->writeFloatValue('afterEventBuffer', $this->getAfterEventBuffer());
         $writer->writeFloatValue('beforeEventBuffer', $this->getBeforeEventBuffer());
         $writer->writeEnumValue('conferencingProvider', $this->getConferencingProvider());
@@ -219,6 +248,7 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('listed', $this->getListed());
         $writer->writeFloatValue('minimumBookingNotice', $this->getMinimumBookingNotice());
         $writer->writeObjectValue('payment', $this->getPayment());
+        $writer->writeStringValue('phoneNumber', $this->getPhoneNumber());
         $writer->writeStringValue('title', $this->getTitle());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -229,6 +259,14 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the address property value. Where you meet. Required when hostingKind is in_person.
+     * @param string|null $value Value to set for the address property.
+    */
+    public function setAddress(?string $value): void {
+        $this->address = $value;
     }
 
     /**
@@ -309,6 +347,14 @@ class CreateSchedulingEventType implements AdditionalDataHolder, Parsable
     */
     public function setPayment(?SchedulingEventTypePayment $value): void {
         $this->payment = $value;
+    }
+
+    /**
+     * Sets the phoneNumber property value. With hostingKind phone: the number the attendee calls. Left out, you call the attendee, who is then asked for a number.
+     * @param string|null $value Value to set for the phoneNumber property.
+    */
+    public function setPhoneNumber(?string $value): void {
+        $this->phoneNumber = $value;
     }
 
     /**
