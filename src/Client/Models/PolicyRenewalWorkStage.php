@@ -12,4 +12,6 @@ class PolicyRenewalWorkStage extends Enum {
     public const RENEWED = "renewed";
     public const LOST = "lost";
     public const NOT_RENEWING = "not_renewing";
+    public const CANCELLATION_PENDING = "cancellation_pending";
+    public const CANCELED = "canceled";
 }

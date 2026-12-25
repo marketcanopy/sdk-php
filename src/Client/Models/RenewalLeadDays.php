@@ -25,6 +25,11 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     private ?float $carrierCancelNoticeDays = null;
     
     /**
+     * @var float|null $declineRetryLimit How many times a declined renewal card is charged again (1, 3 and 7 days after each decline), counting every declined attempt for the term; 0 retries none. Never on or after the day the carrier must be told to cancel. Unset inherits from the template, then 3.
+    */
+    private ?float $declineRetryLimit = null;
+    
+    /**
      * @var float|null $noticeLeadDays Days before the charge that the renewal notice is sent (0 sends none). Unset inherits from the template, then the organization.
     */
     private ?float $noticeLeadDays = null;
@@ -75,6 +80,14 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the declineRetryLimit property value. How many times a declined renewal card is charged again (1, 3 and 7 days after each decline), counting every declined attempt for the term; 0 retries none. Never on or after the day the carrier must be told to cancel. Unset inherits from the template, then 3.
+     * @return float|null
+    */
+    public function getDeclineRetryLimit(): ?float {
+        return $this->declineRetryLimit;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
@@ -83,6 +96,7 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
         return  [
             'billingLeadDays' => fn(ParseNode $n) => $o->setBillingLeadDays($n->getFloatValue()),
             'carrierCancelNoticeDays' => fn(ParseNode $n) => $o->setCarrierCancelNoticeDays($n->getFloatValue()),
+            'declineRetryLimit' => fn(ParseNode $n) => $o->setDeclineRetryLimit($n->getFloatValue()),
             'noticeLeadDays' => fn(ParseNode $n) => $o->setNoticeLeadDays($n->getFloatValue()),
             'payByLeadDays' => fn(ParseNode $n) => $o->setPayByLeadDays($n->getFloatValue()),
         ];
@@ -111,6 +125,7 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeFloatValue('billingLeadDays', $this->getBillingLeadDays());
         $writer->writeFloatValue('carrierCancelNoticeDays', $this->getCarrierCancelNoticeDays());
+        $writer->writeFloatValue('declineRetryLimit', $this->getDeclineRetryLimit());
         $writer->writeFloatValue('noticeLeadDays', $this->getNoticeLeadDays());
         $writer->writeFloatValue('payByLeadDays', $this->getPayByLeadDays());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -138,6 +153,14 @@ class RenewalLeadDays implements AdditionalDataHolder, Parsable
     */
     public function setCarrierCancelNoticeDays(?float $value): void {
         $this->carrierCancelNoticeDays = $value;
+    }
+
+    /**
+     * Sets the declineRetryLimit property value. How many times a declined renewal card is charged again (1, 3 and 7 days after each decline), counting every declined attempt for the term; 0 retries none. Never on or after the day the carrier must be told to cancel. Unset inherits from the template, then 3.
+     * @param float|null $value Value to set for the declineRetryLimit property.
+    */
+    public function setDeclineRetryLimit(?float $value): void {
+        $this->declineRetryLimit = $value;
     }
 
     /**

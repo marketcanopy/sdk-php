@@ -25,6 +25,11 @@ class CreateFieldSet implements AdditionalDataHolder, Parsable
     private ?string $description = null;
     
     /**
+     * @var FieldSetDocumentIntakeDto|null $documentIntake Set to offer filling in the form from uploaded documents (ADR 0764).
+    */
+    private ?FieldSetDocumentIntakeDto $documentIntake = null;
+    
+    /**
      * @var CreateFieldSet_entityType|null $entityType Entity type this FieldSet applies to (null = general/any)
     */
     private ?CreateFieldSet_entityType $entityType = null;
@@ -122,6 +127,14 @@ class CreateFieldSet implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the documentIntake property value. Set to offer filling in the form from uploaded documents (ADR 0764).
+     * @return FieldSetDocumentIntakeDto|null
+    */
+    public function getDocumentIntake(): ?FieldSetDocumentIntakeDto {
+        return $this->documentIntake;
+    }
+
+    /**
      * Gets the entityType property value. Entity type this FieldSet applies to (null = general/any)
      * @return CreateFieldSet_entityType|null
     */
@@ -138,6 +151,7 @@ class CreateFieldSet implements AdditionalDataHolder, Parsable
         return  [
             'conditions' => fn(ParseNode $n) => $o->setConditions($n->getCollectionOfObjectValues([FieldSetConditionRuleDto::class, 'createFromDiscriminatorValue'])),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'documentIntake' => fn(ParseNode $n) => $o->setDocumentIntake($n->getObjectValue([FieldSetDocumentIntakeDto::class, 'createFromDiscriminatorValue'])),
             'entityType' => fn(ParseNode $n) => $o->setEntityType($n->getEnumValue(CreateFieldSet_entityType::class)),
             'groups' => fn(ParseNode $n) => $o->setGroups($n->getCollectionOfObjectValues([FieldSetGroupDto::class, 'createFromDiscriminatorValue'])),
             'isTemplate' => fn(ParseNode $n) => $o->setIsTemplate($n->getBooleanValue()),
@@ -239,6 +253,7 @@ class CreateFieldSet implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('conditions', $this->getConditions());
         $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeObjectValue('documentIntake', $this->getDocumentIntake());
         $writer->writeEnumValue('entityType', $this->getEntityType());
         $writer->writeCollectionOfObjectValues('groups', $this->getGroups());
         $writer->writeBooleanValue('isTemplate', $this->getIsTemplate());
@@ -275,6 +290,14 @@ class CreateFieldSet implements AdditionalDataHolder, Parsable
     */
     public function setDescription(?string $value): void {
         $this->description = $value;
+    }
+
+    /**
+     * Sets the documentIntake property value. Set to offer filling in the form from uploaded documents (ADR 0764).
+     * @param FieldSetDocumentIntakeDto|null $value Value to set for the documentIntake property.
+    */
+    public function setDocumentIntake(?FieldSetDocumentIntakeDto $value): void {
+        $this->documentIntake = $value;
     }
 
     /**

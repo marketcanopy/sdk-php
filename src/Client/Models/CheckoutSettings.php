@@ -20,6 +20,11 @@ class CheckoutSettings implements AdditionalDataHolder, Parsable
     private ?bool $inlinePayment = null;
     
     /**
+     * @var bool|null $onlinePayment Set to false to show the quote without taking a payment, even when the storefront takes payments. An agent follows up instead (ADR 0763).
+    */
+    private ?bool $onlinePayment = null;
+    
+    /**
      * @var bool|null $singleStep Render contact + all dynamic sections on a single page with one Submit, instead of the step-per-section wizard.
     */
     private ?bool $singleStep = null;
@@ -56,6 +61,7 @@ class CheckoutSettings implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'inlinePayment' => fn(ParseNode $n) => $o->setInlinePayment($n->getBooleanValue()),
+            'onlinePayment' => fn(ParseNode $n) => $o->setOnlinePayment($n->getBooleanValue()),
             'singleStep' => fn(ParseNode $n) => $o->setSingleStep($n->getBooleanValue()),
         ];
     }
@@ -66,6 +72,14 @@ class CheckoutSettings implements AdditionalDataHolder, Parsable
     */
     public function getInlinePayment(): ?bool {
         return $this->inlinePayment;
+    }
+
+    /**
+     * Gets the onlinePayment property value. Set to false to show the quote without taking a payment, even when the storefront takes payments. An agent follows up instead (ADR 0763).
+     * @return bool|null
+    */
+    public function getOnlinePayment(): ?bool {
+        return $this->onlinePayment;
     }
 
     /**
@@ -82,6 +96,7 @@ class CheckoutSettings implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('inlinePayment', $this->getInlinePayment());
+        $writer->writeBooleanValue('onlinePayment', $this->getOnlinePayment());
         $writer->writeBooleanValue('singleStep', $this->getSingleStep());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -100,6 +115,14 @@ class CheckoutSettings implements AdditionalDataHolder, Parsable
     */
     public function setInlinePayment(?bool $value): void {
         $this->inlinePayment = $value;
+    }
+
+    /**
+     * Sets the onlinePayment property value. Set to false to show the quote without taking a payment, even when the storefront takes payments. An agent follows up instead (ADR 0763).
+     * @param bool|null $value Value to set for the onlinePayment property.
+    */
+    public function setOnlinePayment(?bool $value): void {
+        $this->onlinePayment = $value;
     }
 
     /**

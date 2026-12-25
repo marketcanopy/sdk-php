@@ -81,6 +81,11 @@ class UserMe implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
+     * @var array<InviteDelivery>|null $invites Only in the answer to `POST /users` with `inviteChannels`: whether each invite went out.
+    */
+    private ?array $invites = null;
+    
+    /**
      * @var bool|null $isPrimaryAdmin Whether this user is the primary administrator of the active organization.
     */
     private ?bool $isPrimaryAdmin = null;
@@ -309,6 +314,7 @@ class UserMe implements AdditionalDataHolder, Parsable
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
             'homeOrganization' => fn(ParseNode $n) => $o->setHomeOrganization($n->getObjectValue([UserHomeOrganization::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'invites' => fn(ParseNode $n) => $o->setInvites($n->getCollectionOfObjectValues([InviteDelivery::class, 'createFromDiscriminatorValue'])),
             'isPrimaryAdmin' => fn(ParseNode $n) => $o->setIsPrimaryAdmin($n->getBooleanValue()),
             'jobTitle' => fn(ParseNode $n) => $o->setJobTitle($n->getStringValue()),
             'language' => fn(ParseNode $n) => $o->setLanguage($n->getStringValue()),
@@ -355,6 +361,14 @@ class UserMe implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the invites property value. Only in the answer to `POST /users` with `inviteChannels`: whether each invite went out.
+     * @return array<InviteDelivery>|null
+    */
+    public function getInvites(): ?array {
+        return $this->invites;
     }
 
     /**
@@ -543,6 +557,7 @@ class UserMe implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('firstName', $this->getFirstName());
         $writer->writeObjectValue('homeOrganization', $this->getHomeOrganization());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeCollectionOfObjectValues('invites', $this->getInvites());
         $writer->writeBooleanValue('isPrimaryAdmin', $this->getIsPrimaryAdmin());
         $writer->writeStringValue('jobTitle', $this->getJobTitle());
         $writer->writeStringValue('language', $this->getLanguage());
@@ -677,6 +692,14 @@ class UserMe implements AdditionalDataHolder, Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the invites property value. Only in the answer to `POST /users` with `inviteChannels`: whether each invite went out.
+     * @param array<InviteDelivery>|null $value Value to set for the invites property.
+    */
+    public function setInvites(?array $value): void {
+        $this->invites = $value;
     }
 
     /**

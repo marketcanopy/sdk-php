@@ -56,6 +56,11 @@ class FieldSet implements AdditionalDataHolder, Parsable
     private ?string $description = null;
     
     /**
+     * @var FieldSetDocumentIntake|null $documentIntake Set to offer filling in the form from uploaded documents. Absent means the form is only filled in by hand.
+    */
+    private ?FieldSetDocumentIntake $documentIntake = null;
+    
+    /**
      * @var FieldSet_entityType|null $entityType Entity type this FieldSet applies to (null = general/any)
     */
     private ?FieldSet_entityType $entityType = null;
@@ -226,6 +231,14 @@ class FieldSet implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the documentIntake property value. Set to offer filling in the form from uploaded documents. Absent means the form is only filled in by hand.
+     * @return FieldSetDocumentIntake|null
+    */
+    public function getDocumentIntake(): ?FieldSetDocumentIntake {
+        return $this->documentIntake;
+    }
+
+    /**
      * Gets the entityType property value. Entity type this FieldSet applies to (null = general/any)
      * @return FieldSet_entityType|null
     */
@@ -248,6 +261,7 @@ class FieldSet implements AdditionalDataHolder, Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getDateTimeValue()),
             'createdBy' => fn(ParseNode $n) => $o->setCreatedBy($n->getStringValue()),
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'documentIntake' => fn(ParseNode $n) => $o->setDocumentIntake($n->getObjectValue([FieldSetDocumentIntake::class, 'createFromDiscriminatorValue'])),
             'entityType' => fn(ParseNode $n) => $o->setEntityType($n->getEnumValue(FieldSet_entityType::class)),
             'groups' => fn(ParseNode $n) => $o->setGroups($n->getCollectionOfObjectValues([FieldSetGroup::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
@@ -400,6 +414,7 @@ class FieldSet implements AdditionalDataHolder, Parsable
         $writer->writeDateTimeValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('createdBy', $this->getCreatedBy());
         $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeObjectValue('documentIntake', $this->getDocumentIntake());
         $writer->writeEnumValue('entityType', $this->getEntityType());
         $writer->writeCollectionOfObjectValues('groups', $this->getGroups());
         $writer->writeStringValue('id', $this->getId());
@@ -489,6 +504,14 @@ class FieldSet implements AdditionalDataHolder, Parsable
     */
     public function setDescription(?string $value): void {
         $this->description = $value;
+    }
+
+    /**
+     * Sets the documentIntake property value. Set to offer filling in the form from uploaded documents. Absent means the form is only filled in by hand.
+     * @param FieldSetDocumentIntake|null $value Value to set for the documentIntake property.
+    */
+    public function setDocumentIntake(?FieldSetDocumentIntake $value): void {
+        $this->documentIntake = $value;
     }
 
     /**

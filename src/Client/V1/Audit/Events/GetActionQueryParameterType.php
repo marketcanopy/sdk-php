@@ -50,6 +50,8 @@ class GetActionQueryParameterType extends Enum {
     public const COMMERCE_SEAT_REPLACED = "commerce.seat.replaced";
     public const COMMERCE_LIMIT_GRANT_SET = "commerce.limit_grant.set";
     public const COMMERCE_LIMIT_GRANT_REMOVED = "commerce.limit_grant.removed";
+    public const COMMERCE_PROMOTION_CREATED = "commerce.promotion.created";
+    public const COMMERCE_PROMOTION_UPDATED = "commerce.promotion.updated";
     public const CATALOG_PRODUCT_CHANGED = "catalog.product.changed";
     public const CATALOG_SEEDED = "catalog.seeded";
     public const CATALOG_RELEASED = "catalog.released";
@@ -297,9 +299,12 @@ class GetActionQueryParameterType extends Enum {
     public const SITE_HOSTING_CHANGED = "site.hosting.changed";
     public const CONTACT_EXPORTED = "contact.exported";
     public const VAULT_ORGANIZATION_SET_UP = "vault.organization.set_up";
+    public const VAULT_ORGANIZATION_SET_ASIDE = "vault.organization.set_aside";
     public const VAULT_ORGANIZATION_POLICY_CHANGED = "vault.organization.policy_changed";
     public const VAULT_RECOVERY_GROUP_REPLACED = "vault.recovery_group.replaced";
     public const VAULT_CERTIFICATES_ADDED = "vault.certificates.added";
+    public const VAULT_CERTIFICATES_NAMES_DELETED = "vault.certificates.names_deleted";
+    public const VAULT_CERTIFICATES_BROUGHT_BACK = "vault.certificates.brought_back";
     public const VAULT_MACHINE_ADDED = "vault.machine.added";
     public const VAULT_MACHINE_REMOVED = "vault.machine.removed";
     public const VAULT_RECOVERY_STARTED = "vault.recovery.started";

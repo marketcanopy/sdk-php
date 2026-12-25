@@ -30,6 +30,11 @@ class CreateUser implements AdditionalDataHolder, Parsable
     private ?string $firstName = null;
     
     /**
+     * @var array<CreateUser_inviteChannels>|null $inviteChannels Invite the person to set their own password, by email, by text to `mobile`, or both. Give this or `password`, not both.
+    */
+    private ?array $inviteChannels = null;
+    
+    /**
      * @var string|null $jobTitle Job title shown after the name in outbound emails (e.g. "Producer").
     */
     private ?string $jobTitle = null;
@@ -55,7 +60,7 @@ class CreateUser implements AdditionalDataHolder, Parsable
     private ?string $officeId = null;
     
     /**
-     * @var string|null $password Min 8 chars, must contain uppercase, lowercase, number, and special char
+     * @var string|null $password The password to set now. Min 8 chars, must contain uppercase, lowercase, number, and special char. Give this or `inviteChannels`, not both.
     */
     private ?string $password = null;
     
@@ -125,6 +130,7 @@ class CreateUser implements AdditionalDataHolder, Parsable
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'faxNumber' => fn(ParseNode $n) => $o->setFaxNumber($n->getStringValue()),
             'firstName' => fn(ParseNode $n) => $o->setFirstName($n->getStringValue()),
+            'inviteChannels' => fn(ParseNode $n) => $o->setInviteChannels($n->getCollectionOfEnumValues(CreateUser_inviteChannels::class)),
             'jobTitle' => fn(ParseNode $n) => $o->setJobTitle($n->getStringValue()),
             'lastName' => fn(ParseNode $n) => $o->setLastName($n->getStringValue()),
             'middleName' => fn(ParseNode $n) => $o->setMiddleName($n->getStringValue()),
@@ -143,6 +149,14 @@ class CreateUser implements AdditionalDataHolder, Parsable
     */
     public function getFirstName(): ?string {
         return $this->firstName;
+    }
+
+    /**
+     * Gets the inviteChannels property value. Invite the person to set their own password, by email, by text to `mobile`, or both. Give this or `password`, not both.
+     * @return array<CreateUser_inviteChannels>|null
+    */
+    public function getInviteChannels(): ?array {
+        return $this->inviteChannels;
     }
 
     /**
@@ -186,7 +200,7 @@ class CreateUser implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the password property value. Min 8 chars, must contain uppercase, lowercase, number, and special char
+     * Gets the password property value. The password to set now. Min 8 chars, must contain uppercase, lowercase, number, and special char. Give this or `inviteChannels`, not both.
      * @return string|null
     */
     public function getPassword(): ?string {
@@ -225,6 +239,7 @@ class CreateUser implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('email', $this->getEmail());
         $writer->writeStringValue('faxNumber', $this->getFaxNumber());
         $writer->writeStringValue('firstName', $this->getFirstName());
+        $writer->writeCollectionOfEnumValues('inviteChannels', $this->getInviteChannels());
         $writer->writeStringValue('jobTitle', $this->getJobTitle());
         $writer->writeStringValue('lastName', $this->getLastName());
         $writer->writeStringValue('middleName', $this->getMiddleName());
@@ -270,6 +285,14 @@ class CreateUser implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the inviteChannels property value. Invite the person to set their own password, by email, by text to `mobile`, or both. Give this or `password`, not both.
+     * @param array<CreateUser_inviteChannels>|null $value Value to set for the inviteChannels property.
+    */
+    public function setInviteChannels(?array $value): void {
+        $this->inviteChannels = $value;
+    }
+
+    /**
      * Sets the jobTitle property value. Job title shown after the name in outbound emails (e.g. "Producer").
      * @param string|null $value Value to set for the jobTitle property.
     */
@@ -310,7 +333,7 @@ class CreateUser implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the password property value. Min 8 chars, must contain uppercase, lowercase, number, and special char
+     * Sets the password property value. The password to set now. Min 8 chars, must contain uppercase, lowercase, number, and special char. Give this or `inviteChannels`, not both.
      * @param string|null $value Value to set for the password property.
     */
     public function setPassword(?string $value): void {
